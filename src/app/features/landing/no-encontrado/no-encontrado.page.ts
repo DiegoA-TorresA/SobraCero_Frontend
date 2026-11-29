@@ -13,8 +13,8 @@ import { LandingHeaderComponent } from '../components/landing-header.component';
       <p class="ne__codigo" aria-hidden="true">4<span>🥐</span>4</p>
       <h1>Página no encontrada</h1>
       <p class="texto-suave">
-        Esta página ya no está disponible, como el pan de ayer. Pero hay ofertas frescas
-        esperándote.
+         La página que buscas no existe o fue movida, como el pan de ayer. Pero hay ofertas
+        frescas esperándote.
       </p>
       <div class="ne__ctas">
         @if (sesion.autenticado()) {
