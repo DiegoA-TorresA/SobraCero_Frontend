@@ -1,6 +1,7 @@
 import { RevelarDirective } from '@shared/ui/revelar.directive';
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { I18nService } from '@core/i18n/i18n.service';
 
 /** US23 — Registro desde la landing: llamada final. */
 @Component({
@@ -11,16 +12,16 @@ import { RouterLink } from '@angular/router';
       <div class="contenedor">
         <div class="cta__caja" appRevelar>
           <div>
-            <h2 id="cta-titulo">Ahorra hoy y evita que se pierda comida.</h2>
-            <p>Crear tu cuenta toma menos de un minuto.</p>
+            <h2 id="cta-titulo">{{ i18n.t('cta.titulo') }}</h2>
+            <p>{{ i18n.t('cta.sub') }}</p>
           </div>
           <div class="cta__botones">
-            <a class="btn btn--primario cta__btn" routerLink="/autenticacion/registro"
-              >Crear mi cuenta gratis</a
-            >
-            <a class="btn btn--secundario cta__btn" routerLink="/autenticacion/login"
-              >Ya tengo cuenta</a
-            >
+            <a class="btn btn--primario cta__btn" routerLink="/autenticacion/registro">{{
+              i18n.t('cta.crear')
+            }}</a>
+            <a class="btn btn--secundario cta__btn" routerLink="/autenticacion/login">{{
+              i18n.t('cta.yaTengo')
+            }}</a>
           </div>
         </div>
       </div>
@@ -84,4 +85,6 @@ import { RouterLink } from '@angular/router';
     }
   `,
 })
-export class CtaFinalComponent {}
+export class CtaFinalComponent {
+  protected readonly i18n = inject(I18nService);
+}

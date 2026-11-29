@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { I18nService } from '@core/i18n/i18n.service';
 
 @Component({
   selector: 'app-landing-footer',
@@ -9,33 +10,31 @@ import { RouterLink } from '@angular/router';
       <div class="contenedor lf__grid">
         <div>
           <p class="lf__logo">🍃 Sobra<strong>Cero</strong></p>
-          <p class="lf__mision">
-            Hacemos que rescatar un alimento sea más fácil que desecharlo. Lima Metropolitana.
-          </p>
+          <p class="lf__mision">{{ i18n.t('footer.mision') }}</p>
         </div>
-        <nav aria-label="Plataforma">
-          <p class="lf__titulo">Plataforma</p>
-          <a routerLink="/" fragment="como-funciona">Cómo funciona</a>
-          <a routerLink="/nuestro-impacto">Nuestro impacto</a>
-          <a routerLink="/autenticacion/login">Iniciar sesión</a>
-          <a routerLink="/terminos">Términos y condiciones</a>
+        <nav [attr.aria-label]="i18n.t('footer.plataforma')">
+          <p class="lf__titulo">{{ i18n.t('footer.plataforma') }}</p>
+          <a routerLink="/" fragment="como-funciona">{{ i18n.t('footer.comoFunciona') }}</a>
+          <a routerLink="/nuestro-impacto">{{ i18n.t('footer.nuestroImpacto') }}</a>
+          <a routerLink="/autenticacion/login">{{ i18n.t('footer.login') }}</a>
+          <a routerLink="/terminos">{{ i18n.t('footer.terminos') }}</a>
         </nav>
-        <nav aria-label="Únete">
-          <p class="lf__titulo">Únete</p>
-          <a routerLink="/autenticacion/registro" [queryParams]="{ rol: 'CONSUMIDOR' }"
-            >Soy consumidor</a
-          >
-          <a routerLink="/autenticacion/registro" [queryParams]="{ rol: 'COMERCIO' }"
-            >Tengo un comercio</a
-          >
-          <a routerLink="/autenticacion/registro" [queryParams]="{ rol: 'ORGANIZACION' }"
-            >Soy una organización social</a
-          >
+        <nav [attr.aria-label]="i18n.t('footer.unete')">
+          <p class="lf__titulo">{{ i18n.t('footer.unete') }}</p>
+          <a routerLink="/autenticacion/registro" [queryParams]="{ rol: 'CONSUMIDOR' }">{{
+            i18n.t('footer.soyConsumidor')
+          }}</a>
+          <a routerLink="/autenticacion/registro" [queryParams]="{ rol: 'COMERCIO' }">{{
+            i18n.t('footer.tengoComercio')
+          }}</a>
+          <a routerLink="/autenticacion/registro" [queryParams]="{ rol: 'ORGANIZACION' }">{{
+            i18n.t('footer.soyOng')
+          }}</a>
         </nav>
       </div>
       <div class="contenedor lf__legal">
-        <span>© {{ anio }} SobraCero · Proyecto académico UPC</span>
-        <a routerLink="/terminos">Términos y condiciones de servicio</a>
+        <span>© {{ anio }} {{ i18n.t('footer.legal') }}</span>
+        <a routerLink="/terminos">{{ i18n.t('footer.terminosLargo') }}</a>
       </div>
     </footer>
   `,
@@ -104,5 +103,6 @@ import { RouterLink } from '@angular/router';
   `,
 })
 export class LandingFooterComponent {
+  protected readonly i18n = inject(I18nService);
   protected readonly anio = new Date().getFullYear();
 }

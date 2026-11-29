@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { I18nService } from '@core/i18n/i18n.service';
 import { LandingFooterComponent } from '../components/landing-footer.component';
 import { LandingHeaderComponent } from '../components/landing-header.component';
 
@@ -15,90 +16,61 @@ import { LandingHeaderComponent } from '../components/landing-header.component';
     <app-landing-header />
     <main class="legal" aria-labelledby="legal-titulo">
       <div class="contenedor legal__contenido">
-        <p class="legal__eyebrow">Marco legal y compromiso ético</p>
-        <h1 id="legal-titulo">Términos y Condiciones de Servicio</h1>
-        <p class="legal__actualizacion">
-          Última actualización: noviembre de 2026 · Plataforma SobraCero (Lima Metropolitana, Perú)
-        </p>
+        <p class="legal__eyebrow">{{ i18n.t('legal.eyebrow') }}</p>
+        <h1 id="legal-titulo">{{ i18n.t('legal.titulo') }}</h1>
+        <p class="legal__actualizacion">{{ i18n.t('legal.actualizacion') }}</p>
 
         <section class="legal__seccion">
-          <h2>1. Propósito de la plataforma y alcance</h2>
-          <p>
-            SobraCero es una plataforma web orientada a reducir el desperdicio de alimentos en Lima
-            Metropolitana mediante un canal dual: permite a comercios validados vender excedentes
-            aptos para consumo con descuento y, si no se reservan dentro de la ventana establecida,
-            derivarlos automáticamente a organizaciones sociales verificadas.
-          </p>
+          <h2>{{ i18n.t('legal.s1.titulo') }}</h2>
+          <p>{{ i18n.t('legal.s1.p') }}</p>
         </section>
 
         <section class="legal__seccion">
-          <h2>2. Responsabilidad de los usuarios y seguridad alimentaria</h2>
+          <h2>{{ i18n.t('legal.s2.titulo') }}</h2>
           <ul>
             <li>
-              <strong>Comercios:</strong> garantizan que todo alimento publicado se encuentra en
-              buen estado, apto para el consumo humano y con información veraz sobre cantidad,
-              precio original, precio con descuento y fecha exacta de vencimiento.
+              <strong>{{ i18n.t('legal.s2.li1Label') }}</strong> {{ i18n.t('legal.s2.li1') }}
             </li>
             <li>
-              <strong>Consumidores:</strong> se comprometen a recoger las reservas confirmadas
-              dentro de la ventana horaria indicada presentando su código único de reserva.
+              <strong>{{ i18n.t('legal.s2.li2Label') }}</strong> {{ i18n.t('legal.s2.li2') }}
             </li>
             <li>
-              <strong>Organizaciones sociales:</strong> validan su identidad institucional y
-              confirman la recepción efectiva de las donaciones mediante el código de recojo, en
-              concordancia con la <strong>Ley N.° 30498</strong> (Ley que promueve la donación de
-              alimentos y facilita el transporte de donaciones).
+              <strong>{{ i18n.t('legal.s2.li3Label') }}</strong> {{ i18n.t('legal.s2.li3') }}
             </li>
           </ul>
         </section>
 
         <section class="legal__seccion">
-          <h2>3. Compromiso ético profesional (ACM/IEEE y CIP)</h2>
-          <p>
-            El diseño, desarrollo y operación de SobraCero se rigen por los principios del
-            <strong>Código de Ética y Práctica Profesional de Ingeniería de Software ACM/IEEE</strong>
-            y del <strong>Código de Ética del Colegio de Ingenieros del Perú (CIP)</strong>:
-          </p>
+          <h2>{{ i18n.t('legal.s3.titulo') }}</h2>
+          <p>{{ i18n.t('legal.s3.p') }}</p>
           <ul>
             <li>
-              <strong>Interés público y sostenibilidad:</strong> priorizar el bienestar social, la
-              inocuidad alimentaria y la reducción verificable de desperdicios y emisiones de CO₂.
+              <strong>{{ i18n.t('legal.s3.li1Label') }}</strong> {{ i18n.t('legal.s3.li1') }}
             </li>
             <li>
-              <strong>Transparencia e integridad:</strong> mostrar información exacta y sin engaños
-              (sin paquetes ocultos sin descripción), métricas reales y trazabilidad auditable de
-              cada transacción y donación.
+              <strong>{{ i18n.t('legal.s3.li2Label') }}</strong> {{ i18n.t('legal.s3.li2') }}
             </li>
             <li>
-              <strong>Calidad, accesibilidad e inclusión:</strong> diseñar interfaces accesibles
-              (estándares ARIA) y comprensibles para todos los segmentos de usuarios.
+              <strong>{{ i18n.t('legal.s3.li3Label') }}</strong> {{ i18n.t('legal.s3.li3') }}
             </li>
           </ul>
         </section>
 
         <section class="legal__seccion">
-          <h2>4. Protección de datos personales y seguridad</h2>
-          <p>
-            Los datos personales proporcionados durante el registro y uso de la plataforma son
-            tratados conforme a la <strong>Ley N.° 29733</strong> (Ley de Protección de Datos
-            Personales del Perú). El acceso se protege mediante contraseñas cifradas y tokens JWT,
-            aplicando control de acceso por roles y evitando compartir información personal con
-            terceros sin autorización.
-          </p>
+          <h2>{{ i18n.t('legal.s4.titulo') }}</h2>
+          <p>{{ i18n.t('legal.s4.p') }}</p>
         </section>
 
         <section class="legal__seccion">
-          <h2>5. Pagos simulados y carácter académico</h2>
-          <p>
-            La pasarela de pagos integrada en el entorno actual opera en modo de demostración
-            académica y no realiza cargos financieros reales. Al utilizar SobraCero, el usuario
-            declara conocer estas condiciones y hacer un uso responsable de la plataforma.
-          </p>
+          <h2>{{ i18n.t('legal.s5.titulo') }}</h2>
+          <p>{{ i18n.t('legal.s5.p') }}</p>
         </section>
 
         <div class="legal__acciones">
-          <a class="btn btn--primario" routerLink="/">Volver al inicio</a>
-          <a class="btn btn--secundario" routerLink="/autenticacion/registro">Crear cuenta</a>
+          <a class="btn btn--primario" routerLink="/">{{ i18n.t('legal.volver') }}</a>
+          <a class="btn btn--secundario" routerLink="/autenticacion/registro">{{
+            i18n.t('legal.crearCuenta')
+          }}</a>
         </div>
       </div>
     </main>
@@ -164,4 +136,6 @@ import { LandingHeaderComponent } from '../components/landing-header.component';
     }
   `,
 })
-export class TerminosPage {}
+export class TerminosPage {
+  protected readonly i18n = inject(I18nService);
+}
