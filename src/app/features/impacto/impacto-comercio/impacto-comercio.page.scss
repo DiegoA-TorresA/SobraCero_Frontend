@@ -56,8 +56,8 @@ h2 {
   margin-bottom: 1rem;
 }
 .distintivo--ok {
-  background: linear-gradient(135deg, #ecfdf5, #d1fae5);
-  border-color: #6ee7b7;
+  background: linear-gradient(135deg, var(--tinte-verde-bg), var(--tinte-verde-bg-fuerte));
+  border-color: var(--tinte-verde-borde-fuerte);
 }
 .medalla {
   font-size: 3.5rem;
