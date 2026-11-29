@@ -1,0 +1,58 @@
+import { Component, inject } from '@angular/core';
+import { I18nService } from '@core/i18n/i18n.service';
+
+/** Selector compacto y accesible de idioma (es_419 / en_US). */
+@Component({
+  selector: 'app-selector-idioma',
+  template: `
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button
+        type="button"
+        [class.activo]="i18n.idioma() === 'es-419'"
+        [attr.aria-pressed]="i18n.idioma() === 'es-419'"
+        (click)="i18n.cambiar('es-419')"
+        title="Español (Latinoamérica)"
+      >
+        ES
+      </button>
+      <button
+        type="button"
+        [class.activo]="i18n.idioma() === 'en-US'"
+        [attr.aria-pressed]="i18n.idioma() === 'en-US'"
+        (click)="i18n.cambiar('en-US')"
+        title="English (US)"
+      >
+        EN
+      </button>
+    </div>
+  `,
+  styles: `
+    .lang {
+      display: inline-flex;
+      padding: 2px;
+      border-radius: 999px;
+      border: 1px solid var(--borde);
+      background: var(--gris-claro);
+    }
+    button {
+      min-width: 34px;
+      height: 28px;
+      padding: 0 0.5rem;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--texto-suave);
+      font: 700 0.75rem/1 var(--fuente);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    button.activo {
+      background: var(--superficie);
+      color: var(--verde-oscuro);
+      box-shadow: var(--sombra-1);
+    }
+  `,
+})
+export class SelectorIdiomaComponent {
+  protected readonly i18n = inject(I18nService);
+}
