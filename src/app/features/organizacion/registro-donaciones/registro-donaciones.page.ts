@@ -121,6 +121,11 @@ const fechaHora = new Intl.DateTimeFormat('es-PE', { dateStyle: 'short', timeSty
       font-size: 1.375rem;
       font-weight: 800;
     }
+    @media (max-width: 480px) {
+      .resumen {
+        grid-template-columns: 1fr;
+      }
+    }
     .caja {
       padding: 0;
     }
