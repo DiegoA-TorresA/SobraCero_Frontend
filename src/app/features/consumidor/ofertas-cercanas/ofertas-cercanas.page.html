@@ -73,6 +73,16 @@
 
 @if (!ubicacion() || ofertas.isLoading()) {
   <app-spinner texto="Buscando ofertas cerca de ti…" />
+} @else if (ofertas.error()) {
+  <app-empty-state
+    icono="⚠️"
+    titulo="No pudimos cargar las ofertas"
+    texto="Revisa tu conexión e inténtalo de nuevo."
+  >
+    <button type="button" class="btn btn--primario" (click)="ofertas.reload()">
+      Reintentar
+    </button>
+  </app-empty-state>
 } @else {
   <div class="resultados" [class.resultados--mapa]="vista() === 'mapa'">
     <div class="resultados__lista">
