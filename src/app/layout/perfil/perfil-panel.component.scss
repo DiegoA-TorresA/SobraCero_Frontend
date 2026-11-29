@@ -257,6 +257,72 @@ dialog.pp::backdrop {
     opacity: 0.5;
   }
 }
+/* Interruptor de modo oscuro */
+.pp__tema {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 52px;
+  margin: 0 0 0.75rem;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--superficie);
+  color: var(--texto);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color 150ms ease;
+}
+.pp__tema-icono {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+.pp__tema-texto {
+  display: grid;
+  flex: 1;
+}
+.pp__tema-titulo {
+  font-weight: 600;
+}
+.pp__tema-estado {
+  font-size: 0.8125rem;
+  color: var(--texto-suave);
+}
+.pp__interruptor {
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 24px;
+  border-radius: 12px;
+  background: var(--borde);
+  transition: background-color var(--dur-ui) var(--ease-out);
+}
+.pp__interruptor::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  transition: transform var(--dur-ui) var(--ease-out);
+}
+.pp__tema[aria-checked='true'] .pp__interruptor {
+  background: var(--verde);
+}
+.pp__tema[aria-checked='true'] .pp__interruptor::after {
+  transform: translateX(20px);
+}
+@media (hover: hover) and (pointer: fine) {
+  .pp__tema:hover {
+    border-color: var(--verde);
+  }
+}
 .pp__acciones {
   display: grid;
   gap: 0.5rem;
