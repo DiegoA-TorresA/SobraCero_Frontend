@@ -12,6 +12,13 @@
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#13222f" />
     <meta name="color-scheme" content="light dark" />
+    <script>
+      /* Aplica el tema elegido en el perfil antes de pintar la página (evita un parpadeo). */
+      try {
+        var tema = localStorage.getItem('sobracero.tema');
+        if (tema === 'claro' || tema === 'oscuro') document.documentElement.dataset.tema = tema;
+      } catch (e) {}
+    </script>
     <link
       rel="icon"
       href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍃</text></svg>"
