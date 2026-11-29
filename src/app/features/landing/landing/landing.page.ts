@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { Meta, Title } from '@angular/platform-browser';
 import { ComoFuncionaComponent } from '../components/como-funciona.component';
 import { CtaFinalComponent } from '../components/cta-final.component';
 import { DiferenciadoresComponent } from '../components/diferenciadores.component';
@@ -41,4 +42,16 @@ import { ProblemaComponent } from '../components/problema.component';
     <app-landing-footer />
   `,
 })
-export class LandingPage {}
+export class LandingPage {
+  private readonly titulo = inject(Title);
+  private readonly meta = inject(Meta);
+
+  constructor() {
+    this.titulo.setTitle('SobraCero | Rescata alimentos y ahorra');
+    this.meta.updateTag({
+      name: 'description',
+      content:
+        'SobraCero conecta comercios con consumidores para rescatar alimentos en buen estado con descuento y reducir el desperdicio.',
+    });
+  }
+}
