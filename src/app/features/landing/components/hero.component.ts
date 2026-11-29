@@ -45,8 +45,8 @@ const RESORTE = 'cubic-bezier(0.34, 1.56, 0.64, 1)';
             >
           </div>
           <ul class="hero__garantias">
-            <li>✓ Producto identificado, sin cajas sorpresa</li>
-            <li>✓ Fecha y hora exactas de vencimiento</li>
+            <li><span aria-hidden="true">✓</span> Producto identificado, sin cajas sorpresa</li>
+            <li><span aria-hidden="true">✓</span> Fecha y hora exactas de vencimiento</li>
           </ul>
         </div>
 
