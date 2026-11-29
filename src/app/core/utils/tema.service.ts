@@ -1,5 +1,6 @@
 import { DOCUMENT } from '@angular/common';
-import { Injectable, computed, inject, signal } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
+import { BehaviorSubject, Observable, map } from 'rxjs';
 
 export type Tema = 'claro' | 'oscuro';
 
@@ -19,29 +20,41 @@ export class TemaService {
     '(prefers-color-scheme: dark)',
   );
 
-  private readonly sistemaOscuro = signal(this.consultaSistema?.matches ?? false);
-  private readonly elegido = signal<Tema | null>(this.leer());
+  private elegido: Tema | null = this.leer();
+  private readonly temaActual = new BehaviorSubject<Tema>(this.calcular());
 
-  /** Tema que se está viendo ahora mismo. */
-  readonly tema = computed<Tema>(
-    () => this.elegido() ?? (this.sistemaOscuro() ? 'oscuro' : 'claro'),
-  );
-  readonly oscuro = computed(() => this.tema() === 'oscuro');
+  /** Tema actual como Observable (RxJS), para quien quiera suscribirse. */
+  readonly tema$: Observable<Tema> = this.temaActual.asObservable();
+  readonly oscuro$: Observable<boolean> = this.tema$.pipe(map((t) => t === 'oscuro'));
 
   constructor() {
-    this.consultaSistema?.addEventListener('change', (e) => this.sistemaOscuro.set(e.matches));
-    this.aplicar(this.elegido());
+    this.consultaSistema?.addEventListener('change', () => this.temaActual.next(this.calcular()));
+    this.aplicar(this.elegido);
+  }
+
+  /** Tema que se está viendo ahora mismo. */
+  tema(): Tema {
+    return this.temaActual.value;
+  }
+
+  oscuro(): boolean {
+    return this.tema() === 'oscuro';
   }
 
   alternar(): void {
     const nuevo: Tema = this.oscuro() ? 'claro' : 'oscuro';
-    this.elegido.set(nuevo);
+    this.elegido = nuevo;
     this.aplicar(nuevo);
+    this.temaActual.next(nuevo);
     try {
       localStorage.setItem(CLAVE_TEMA, nuevo);
     } catch {
       /* almacenamiento no disponible: el cambio vale solo para esta visita */
     }
+  }
+
+  private calcular(): Tema {
+    return this.elegido ?? (this.consultaSistema?.matches ? 'oscuro' : 'claro');
   }
 
   private aplicar(tema: Tema | null): void {
