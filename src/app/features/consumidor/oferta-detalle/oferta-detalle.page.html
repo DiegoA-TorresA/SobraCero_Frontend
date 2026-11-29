@@ -19,7 +19,7 @@
   @switch (paso()) {
     @case ('oferta') {
       <article class="detalle">
-        <div class="detalle__foto" aria-hidden="true">🛍️</div>
+        <div class="detalle__foto" aria-hidden="true">{{ emoji() }}</div>
         <div class="tarjeta detalle__info">
           <span class="chip-desc">-{{ o.precioOriginal | descuento: o.precioDescuento }}%</span>
           <h1>{{ o.titulo }}</h1>
@@ -89,6 +89,10 @@
               Reservar por {{ total() | soles }}
             </button>
             <p class="ahorro">Ahorras {{ ahorro() | soles }} 🎉</p>
+            <p class="impacto-estimado">
+              🌱 Rescatas {{ pesoTotalKg() | kg }} de comida (≈ {{ co2EvitadoKg() | kg }} de CO₂
+              evitados)
+            </p>
           } @else {
             <p class="no-disponible">Esta oferta ya no está disponible para reservar.</p>
           }
@@ -156,7 +160,10 @@
             (click)="copiarCodigo(r.codigo)"
             title="Copiar código"
           >
-            {{ r.codigo }}
+            <span>{{ r.codigo }}</span>
+            <span class="codigo__ayuda">
+              {{ copiado() ? '✓ Copiado al portapapeles' : 'Toca para copiar el código' }}
+            </span>
           </button>
           <p class="texto-alerta">
             Recoge {{ r.recojoDesde | fechaExacta }} – {{ r.recojoHasta | fechaExacta: 'hora' }}
