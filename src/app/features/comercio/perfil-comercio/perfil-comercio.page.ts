@@ -122,8 +122,8 @@ import { AvisoCuentaComponent } from '../components/aviso-cuenta.component';
       font-weight: 600;
     }
     .plan--premium {
-      background: #fff7ed;
-      border-color: #fed7aa;
+      background: var(--tinte-naranja-bg);
+      border-color: var(--tinte-naranja-borde);
     }
     .plan ul {
       padding-left: 0;
