@@ -94,7 +94,7 @@ const fechaHora = new Intl.DateTimeFormat('es-PE', { dateStyle: 'short', timeSty
           </tbody>
         </table>
       </div>
-      @if (!filas.value()![0].deducible) {
+      @if (hayNoDeducibles()) {
         <p class="aviso">
           Tu organización aún no tiene la calificación SUNAT registrada: las donaciones no figuran
           como deducibles para el donante.
@@ -163,6 +163,10 @@ export class RegistroDonacionesPage {
       unidades: l.reduce((s, f) => s + f.cantidad, 0),
     };
   });
+
+  protected readonly hayNoDeducibles = computed(() =>
+    (this.filas.value() ?? []).some((f) => !f.deducible),
+  );
 
   formatear(iso: string): string {
     return fechaHora.format(aDate(iso));
