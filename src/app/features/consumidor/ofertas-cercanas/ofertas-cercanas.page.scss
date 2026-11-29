@@ -21,9 +21,49 @@
   box-shadow: var(--sombra-1);
 }
 
+.busqueda {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.875rem;
+}
+.busqueda__icono {
+  position: absolute;
+  left: 0.875rem;
+  font-size: 0.9375rem;
+  pointer-events: none;
+}
+.busqueda__input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.5rem 2.5rem 0.5rem 2.5rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--superficie);
+  color: var(--texto);
+  font: inherit;
+}
+.busqueda__input:focus {
+  outline: 2px solid var(--verde);
+  outline-offset: -1px;
+}
+.busqueda__limpiar {
+  position: absolute;
+  right: 0.5rem;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--texto-suave);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
 .filtros {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.75rem;
   align-items: end;
   margin-bottom: 1rem;
@@ -46,6 +86,12 @@
   background: #eff6ff;
   color: #1e40af;
   font-size: 0.875rem;
+}
+@media (prefers-color-scheme: dark) {
+  .aviso-ubicacion {
+    background: #172554;
+    color: #bfdbfe;
+  }
 }
 
 .conteo {
@@ -78,7 +124,7 @@
 
 @media (min-width: 768px) {
   .filtros {
-    grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) auto;
   }
 }
 @media (min-width: 1100px) {

@@ -12,9 +12,11 @@ import { EstadoBadgeComponent } from '@shared/ui/estado-badge.component';
 import { PageHeaderComponent } from '@shared/ui/page-header.component';
 import { SpinnerComponent } from '@shared/ui/spinner.component';
 
+type FiltroHistorial = 'todas' | 'RECOGIDA' | 'NO_RECOGIDA';
+
 /**
  * PARTE 3 · US09 + US10 — Mis reservas con el código de reserva.
- * Por recoger: estado PAGADA. Historial: RECOGIDA y NO_RECOGIDA.
+ * Por recoger: estado PAGADA. Historial: RECOGIDA y NO_RECOGIDA (filtrable por estado).
  * Avisa en rojo cuando faltan 30 minutos o menos para que cierre la ventana (mismo umbral que el recordatorio del backend).
  */
 @Component({
@@ -37,6 +39,8 @@ export class MisReservasPage {
 
   protected readonly reservas = rxResource({ stream: () => this.api.mias() });
   protected readonly pestana = signal<'activas' | 'historial'>('activas');
+  protected readonly filtroHistorial = signal<FiltroHistorial>('todas');
+  protected readonly codigoCopiado = signal<string | null>(null);
 
   protected readonly activas = computed(() =>
     (this.reservas.value() ?? []).filter((r) => r.estado === 'PAGADA'),
@@ -44,24 +48,46 @@ export class MisReservasPage {
   protected readonly historial = computed(() =>
     (this.reservas.value() ?? []).filter((r) => r.estado !== 'PAGADA'),
   );
+  protected readonly recogidas = computed(() =>
+    this.historial().filter((r) => r.estado === 'RECOGIDA'),
+  );
+  protected readonly noRecogidas = computed(() =>
+    this.historial().filter((r) => r.estado === 'NO_RECOGIDA'),
+  );
+  protected readonly historialFiltrado = computed(() => {
+    const f = this.filtroHistorial();
+    if (f === 'todas') return this.historial();
+    return this.historial().filter((r) => r.estado === f);
+  });
   protected readonly lista = computed(() =>
-    this.pestana() === 'activas' ? this.activas() : this.historial(),
+    this.pestana() === 'activas' ? this.activas() : this.historialFiltrado(),
   );
 
-  /** Totales para el resumen "Mi ahorro" (US32, adelanto). */
+  /** Totales para el resumen "Mi ahorro". */
   protected readonly ahorroRecogidas = computed(() =>
-    (this.reservas.value() ?? [])
-      .filter((r) => r.estado === 'RECOGIDA')
-      .reduce((s, r) => s + r.monto, 0),
+    this.recogidas().reduce((s, r) => s + r.monto, 0),
   );
 
   minutosRestantes(r: ReservaVista): number {
     return minutosHasta(r.recojoHasta);
   }
 
+  urlMapa(r: ReservaVista): string {
+    const destino = [r.comercioNombre, r.comercioDireccion, 'Lima, Perú']
+      .filter(Boolean)
+      .join(', ');
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(destino)}`;
+  }
+
   copiar(codigo: string): void {
     navigator.clipboard?.writeText(codigo).then(
-      () => this.notificador.info(`Código ${codigo} copiado`),
+      () => {
+        this.codigoCopiado.set(codigo);
+        this.notificador.info(`Código ${codigo} copiado`);
+        setTimeout(() => {
+          if (this.codigoCopiado() === codigo) this.codigoCopiado.set(null);
+        }, 2500);
+      },
       () => {},
     );
   }

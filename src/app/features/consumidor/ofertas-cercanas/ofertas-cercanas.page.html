@@ -24,6 +24,30 @@
   </div>
 </app-page-header>
 
+<app-guia-consumidor />
+
+<div class="busqueda">
+  <span class="busqueda__icono" aria-hidden="true">🔎</span>
+  <input
+    type="search"
+    class="busqueda__input"
+    placeholder="Buscar por producto o comercio (ej. pan, menú, pastelería)…"
+    aria-label="Buscar ofertas por producto o comercio"
+    [ngModel]="busqueda()"
+    (ngModelChange)="busqueda.set($event)"
+  />
+  @if (busqueda()) {
+    <button
+      type="button"
+      class="busqueda__limpiar"
+      aria-label="Borrar búsqueda"
+      (click)="busqueda.set('')"
+    >
+      ×
+    </button>
+  }
+</div>
+
 <section class="filtros" aria-label="Filtros">
   <label class="filtro">
     <span>Distancia</span>
@@ -56,6 +80,15 @@
       <option value="todas">Cualquier hora</option>
       <option value="tarde">Hasta las 6 p. m.</option>
       <option value="noche">Después de las 6 p. m.</option>
+    </select>
+  </label>
+  <label class="filtro">
+    <span>Ordenar por</span>
+    <select [ngModel]="orden()" (ngModelChange)="orden.set($event)">
+      <option value="distancia">Más cercanas</option>
+      <option value="precio">Menor precio</option>
+      <option value="descuento">Mayor descuento</option>
+      <option value="cierre">Cierra pronto</option>
     </select>
   </label>
   @if (hayFiltros()) {

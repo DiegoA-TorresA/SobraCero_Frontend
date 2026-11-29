@@ -17,6 +17,7 @@ import { OfertasApiService, ReservasApiService } from '@core/api';
 import { MetodoPago, ReservaVista } from '@core/models';
 import { mensajeDeError } from '@core/utils/errores';
 import { minutosHasta } from '@core/utils/fechas';
+import { NotificadorService } from '@core/utils/notificador.service';
 import { FechaExactaPipe } from '@shared/pipes/fecha-exacta.pipe';
 import { KgPipe } from '@shared/pipes/kg.pipe';
 import { PorcentajeDescuentoPipe } from '@shared/pipes/porcentaje-descuento.pipe';
@@ -29,6 +30,19 @@ interface OpcionPago {
   nombre: string;
   icono: string;
 }
+
+const EMOJI_CATEGORIA: Record<string, string> = {
+  Panadería: '🥖',
+  'Comida preparada': '🍲',
+  Lácteos: '🥛',
+  'Frutas y verduras': '🥕',
+  Abarrotes: '🥫',
+  Postres: '🍰',
+  Bebidas: '🧃',
+};
+
+/** Factor de CO2 evitado por kilo de alimento rescatado (mismo factor que el backend). */
+const FACTOR_CO2_POR_KG = 2.5;
 
 /**
  * PARTE 3 · US07 + US08 + US09 — Detalle de la oferta, reserva y pago en línea.
@@ -51,6 +65,7 @@ interface OpcionPago {
 export class OfertaDetallePage {
   private readonly ofertasApi = inject(OfertasApiService);
   private readonly reservasApi = inject(ReservasApiService);
+  private readonly notificador = inject(NotificadorService);
 
   /** :id de la URL (withComponentInputBinding). */
   readonly id = input.required<string>();
@@ -82,6 +97,7 @@ export class OfertaDetallePage {
   protected readonly pagando = signal(false);
   protected readonly errorPago = signal<string | null>(null);
   protected readonly reserva = signal<ReservaVista | null>(null);
+  protected readonly copiado = signal(false);
   private readonly codigoEl = viewChild<ElementRef<HTMLElement>>('codigoEl');
 
   constructor() {
@@ -92,6 +108,10 @@ export class OfertaDetallePage {
     });
   }
 
+  protected readonly emoji = computed(() => {
+    const cat = this.oferta.value()?.categoria;
+    return (cat && EMOJI_CATEGORIA[cat]) || '🛍️';
+  });
   protected readonly total = computed(
     () => (this.oferta.value()?.precioDescuento ?? 0) * this.cantidad(),
   );
@@ -99,6 +119,11 @@ export class OfertaDetallePage {
     const o = this.oferta.value();
     return o ? (o.precioOriginal - o.precioDescuento) * this.cantidad() : 0;
   });
+  protected readonly pesoTotalKg = computed(() => {
+    const o = this.oferta.value();
+    return o ? o.pesoUnitarioKg * this.cantidad() : 0;
+  });
+  protected readonly co2EvitadoKg = computed(() => this.pesoTotalKg() * FACTOR_CO2_POR_KG);
   protected readonly minutosParaCerrar = computed(() => {
     const o = this.oferta.value();
     return o ? minutosHasta(o.recojoHasta) : 0;
@@ -140,6 +165,13 @@ export class OfertaDetallePage {
   }
 
   copiarCodigo(codigo: string): void {
-    navigator.clipboard?.writeText(codigo).catch(() => {});
+    navigator.clipboard?.writeText(codigo).then(
+      () => {
+        this.copiado.set(true);
+        this.notificador.info(`Código ${codigo} copiado`);
+        setTimeout(() => this.copiado.set(false), 2500);
+      },
+      () => {},
+    );
   }
 }

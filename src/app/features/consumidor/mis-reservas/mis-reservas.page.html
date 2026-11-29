@@ -7,6 +7,23 @@
   </button>
 </app-page-header>
 
+@if (!reservas.isLoading() && (reservas.value()?.length ?? 0) > 0) {
+  <section class="resumen-kpi" aria-label="Resumen de mis reservas">
+    <div class="kpi">
+      <span class="kpi__etiqueta">Por recoger</span>
+      <strong class="kpi__valor">{{ activas().length }}</strong>
+    </div>
+    <div class="kpi">
+      <span class="kpi__etiqueta">Recogidas</span>
+      <strong class="kpi__valor kpi__valor--verde">{{ recogidas().length }}</strong>
+    </div>
+    <div class="kpi">
+      <span class="kpi__etiqueta">Rescatado</span>
+      <strong class="kpi__valor kpi__valor--verde">{{ ahorroRecogidas() | soles }}</strong>
+    </div>
+  </section>
+}
+
 <div class="pestanas" role="tablist">
   <button
     type="button"
@@ -27,6 +44,35 @@
     Historial <span class="cuenta">{{ historial().length }}</span>
   </button>
 </div>
+
+@if (pestana() === 'historial' && historial().length > 0) {
+  <div class="filtros-historial" role="group" aria-label="Filtrar historial por estado">
+    <button
+      type="button"
+      class="chip-filtro"
+      [class.chip-filtro--activo]="filtroHistorial() === 'todas'"
+      (click)="filtroHistorial.set('todas')"
+    >
+      Todas ({{ historial().length }})
+    </button>
+    <button
+      type="button"
+      class="chip-filtro"
+      [class.chip-filtro--activo]="filtroHistorial() === 'RECOGIDA'"
+      (click)="filtroHistorial.set('RECOGIDA')"
+    >
+      Recogidas ({{ recogidas().length }})
+    </button>
+    <button
+      type="button"
+      class="chip-filtro"
+      [class.chip-filtro--activo]="filtroHistorial() === 'NO_RECOGIDA'"
+      (click)="filtroHistorial.set('NO_RECOGIDA')"
+    >
+      No recogidas ({{ noRecogidas().length }})
+    </button>
+  </div>
+}
 
 @if (reservas.isLoading()) {
   <app-spinner />
@@ -54,7 +100,19 @@
               · ¡cierra en {{ minutosRestantes(r) }} min!
             }
           </p>
-          <p class="monto">{{ r.monto | soles }}</p>
+          <div class="reserva__pie">
+            <p class="monto">{{ r.monto | soles }}</p>
+            @if (r.estado === 'PAGADA') {
+              <a
+                class="enlace enlace-mapa"
+                [href]="urlMapa(r)"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                📍 Cómo llegar
+              </a>
+            }
+          </div>
         </div>
         @if (r.estado === 'PAGADA') {
           <button
@@ -63,7 +121,9 @@
             (click)="copiar(r.codigo)"
             [attr.aria-label]="'Código de reserva ' + r.codigo + '. Copiar'"
           >
-            <span class="codigo__etiqueta">Código de reserva</span>
+            <span class="codigo__etiqueta">
+              {{ codigoCopiado() === r.codigo ? '✓ Copiado' : 'Código de reserva' }}
+            </span>
             <span class="codigo__valor">{{ r.codigo }}</span>
           </button>
         } @else {
@@ -78,6 +138,16 @@
           texto="Reserva una oferta cerca de ti y aparecerá aquí con tu código."
         >
           <a class="btn btn--primario" routerLink="/consumidor/ofertas">Buscar ofertas</a>
+        </app-empty-state>
+      } @else if (filtroHistorial() !== 'todas') {
+        <app-empty-state
+          icono="🔎"
+          titulo="No hay reservas con este estado"
+          texto="Prueba cambiando el filtro para ver todo tu historial."
+        >
+          <button type="button" class="btn btn--secundario" (click)="filtroHistorial.set('todas')">
+            Ver todo el historial
+          </button>
         </app-empty-state>
       } @else {
         <app-empty-state icono="📜" titulo="Aún no tienes historial" />
