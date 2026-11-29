@@ -44,6 +44,7 @@ export class ShellComponent {
   );
   /** Panel de perfil (modal en escritorio, panel inferior en celular). */
   protected readonly perfilAbierto = signal(false);
+  protected readonly anio = new Date().getFullYear();
 
   constructor() {
     this.notis.iniciarSondeo(inject(DestroyRef));

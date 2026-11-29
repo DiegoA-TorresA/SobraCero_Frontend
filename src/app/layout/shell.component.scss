@@ -132,6 +132,23 @@
   max-width: 1200px;
   margin: 0 auto;
 }
+.app-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--borde);
+  font-size: 0.8125rem;
+  color: var(--texto-suave);
+}
+.app-footer a {
+  color: var(--verde-oscuro);
+  font-weight: 600;
+  text-decoration: none;
+}
 
 .inferior {
   position: fixed;

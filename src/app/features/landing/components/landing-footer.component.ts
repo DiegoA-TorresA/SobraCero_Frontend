@@ -18,6 +18,7 @@ import { RouterLink } from '@angular/router';
           <a routerLink="/" fragment="como-funciona">Cómo funciona</a>
           <a routerLink="/nuestro-impacto">Nuestro impacto</a>
           <a routerLink="/autenticacion/login">Iniciar sesión</a>
+          <a routerLink="/terminos">Términos y condiciones</a>
         </nav>
         <nav aria-label="Únete">
           <p class="lf__titulo">Únete</p>
@@ -32,7 +33,10 @@ import { RouterLink } from '@angular/router';
           >
         </nav>
       </div>
-      <div class="contenedor lf__legal">© {{ anio }} SobraCero · Proyecto académico UPC</div>
+      <div class="contenedor lf__legal">
+        <span>© {{ anio }} SobraCero · Proyecto académico UPC</span>
+        <a routerLink="/terminos">Términos y condiciones de servicio</a>
+      </div>
     </footer>
   `,
   styles: `
@@ -78,11 +82,19 @@ import { RouterLink } from '@angular/router';
       }
     }
     .lf__legal {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
       margin-top: 2.5rem;
       padding-top: 1.5rem;
       border-top: 1px solid #1f3a2e;
       font-size: 0.875rem;
       color: #9ca3af;
+    }
+    .lf__legal a {
+      color: #6ee7b7;
+      text-decoration: none;
     }
     @media (min-width: 768px) {
       .lf__grid {

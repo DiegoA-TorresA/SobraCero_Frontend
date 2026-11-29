@@ -123,7 +123,12 @@
 
     <label class="check">
       <input type="checkbox" formControlName="aceptaTerminos" />
-      Acepto los términos de uso y la política de privacidad.
+      <span>
+        Acepto los
+        <a routerLink="/terminos" target="_blank" rel="noopener noreferrer"
+          >términos de uso y la política de privacidad</a
+        >.
+      </span>
     </label>
     @if (form.controls.aceptaTerminos.touched && form.controls.aceptaTerminos.invalid) {
       <small class="error">Debes aceptar los términos para continuar.</small>
