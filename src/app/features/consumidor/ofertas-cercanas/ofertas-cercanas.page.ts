@@ -66,7 +66,7 @@ export class OfertasCercanasPage implements OnInit {
       if (desc < min) return false;
       if (franja !== 'todas') {
         const hora = aDate(o.recojoHasta).getHours();
-        if (franja === 'tarde' && hora > 18) return false;
+        if (franja === 'tarde' && hora >= 18) return false;
         if (franja === 'noche' && hora < 18) return false;
       }
       return true;
