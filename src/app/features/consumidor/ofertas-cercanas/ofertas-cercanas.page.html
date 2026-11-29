@@ -86,7 +86,7 @@
 } @else {
   <div class="resultados" [class.resultados--mapa]="vista() === 'mapa'">
     <div class="resultados__lista">
-      <p class="conteo">
+      <p class="conteo" aria-live="polite">
         {{ filtradas().length }} {{ filtradas().length === 1 ? 'oferta' : 'ofertas' }} a
         {{ etiquetaRadio(radioKm()) }} o menos
       </p>
