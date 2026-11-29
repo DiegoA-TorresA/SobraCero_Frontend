@@ -34,6 +34,29 @@
   --cta-caja-bg: #fff7ed;
   --cta-caja-borde: #fed7aa;
 
+  /* Tintes para avisos, insignias y tarjetas (antes eran colores fijos en cada componente) */
+  --tinte-verde-bg: #ecfdf5;
+  --tinte-verde-bg-suave: #f0fdf4;
+  --tinte-verde-bg-fuerte: #d1fae5;
+  --tinte-verde-borde: #a7f3d0;
+  --tinte-verde-borde-fuerte: #6ee7b7;
+  --tinte-verde-texto: #065f46;
+  --tinte-naranja-bg: #fff7ed;
+  --tinte-naranja-bg-fuerte: #ffedd5;
+  --tinte-naranja-borde: #fed7aa;
+  --tinte-naranja-texto: #9a3412;
+  --tinte-rojo-bg: #fef2f2;
+  --tinte-rojo-bg-fuerte: #fee2e2;
+  --tinte-rojo-borde: #fecaca;
+  --tinte-rojo-texto: #991b1b;
+  --tinte-rojo-texto-fuerte: #b91c1c;
+  --tinte-azul-bg: #eff6ff;
+  --tinte-azul-bg-fuerte: #dbeafe;
+  --tinte-azul-texto: #1e40af;
+  --tinte-gris-texto: #374151;
+  --tinte-gris-texto-suave: #4b5563;
+  --foto-oferta-bg: linear-gradient(160deg, #fef3c7, #fde68a);
+
   --radio: 10px;
   --radio-lg: 16px;
   --sombra-1: 0 1px 2px rgba(17, 24, 39, 0.06), 0 1px 3px rgba(17, 24, 39, 0.08);
@@ -51,37 +74,66 @@
   color-scheme: light;
 }
 
-/* Modo oscuro según preferencia del navegador */
+/* Modo oscuro: sigue la preferencia del sistema, salvo que el usuario elija otro tema
+   desde su perfil (atributo data-tema en <html>, ver core/utils/tema.service.ts). */
+@mixin tema-oscuro {
+  --fondo: #0b151e;
+  --superficie: #13222f;
+  --borde: #223749;
+  --texto: #f1f5f9;
+  --texto-suave: #94a3b8;
+  --gris-claro: #1c2e3d;
+  --blanco: #13222f;
+
+  --verde-oscuro: #34d399;
+  --naranja-oscuro: #fb923c;
+
+  --lh-bg: rgba(11, 21, 30, 0.94);
+  --eyebrow-bg: rgba(16, 185, 129, 0.16);
+  --hero-grad-verde: rgba(16, 185, 129, 0.22);
+  --hero-grad-naranja: rgba(255, 152, 0, 0.16);
+  --paso-dona-bg: rgba(16, 185, 129, 0.14);
+  --paso-dona-borde: rgba(16, 185, 129, 0.35);
+  --seg-comercio-bg: rgba(255, 152, 0, 0.1);
+  --seg-comercio-borde: rgba(255, 152, 0, 0.25);
+  --seg-org-bg: rgba(16, 185, 129, 0.1);
+  --seg-org-borde: rgba(16, 185, 129, 0.25);
+  --propia-bg: rgba(16, 185, 129, 0.16);
+  --cta-caja-bg: rgba(255, 152, 0, 0.1);
+  --cta-caja-borde: rgba(255, 152, 0, 0.3);
+
+  --sombra-1: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --sombra-2: 0 8px 24px rgba(0, 0, 0, 0.6);
+
+  --tinte-verde-bg: rgba(16, 185, 129, 0.14);
+  --tinte-verde-bg-suave: rgba(16, 185, 129, 0.1);
+  --tinte-verde-bg-fuerte: rgba(16, 185, 129, 0.22);
+  --tinte-verde-borde: rgba(16, 185, 129, 0.35);
+  --tinte-verde-borde-fuerte: rgba(16, 185, 129, 0.5);
+  --tinte-verde-texto: #6ee7b7;
+  --tinte-naranja-bg: rgba(255, 152, 0, 0.12);
+  --tinte-naranja-bg-fuerte: rgba(255, 152, 0, 0.2);
+  --tinte-naranja-borde: rgba(255, 152, 0, 0.3);
+  --tinte-naranja-texto: #fdba74;
+  --tinte-rojo-bg: rgba(239, 68, 68, 0.14);
+  --tinte-rojo-bg-fuerte: rgba(239, 68, 68, 0.22);
+  --tinte-rojo-borde: rgba(239, 68, 68, 0.35);
+  --tinte-rojo-texto: #fecaca;
+  --tinte-rojo-texto-fuerte: #fca5a5;
+  --tinte-azul-bg: #172554;
+  --tinte-azul-bg-fuerte: rgba(59, 130, 246, 0.22);
+  --tinte-azul-texto: #bfdbfe;
+  --tinte-gris-texto: #cbd5e1;
+  --tinte-gris-texto-suave: #94a3b8;
+  --foto-oferta-bg: linear-gradient(160deg, #1f3329, #293923);
+  color-scheme: dark;
+}
+:root[data-tema='oscuro'] {
+  @include tema-oscuro;
+}
 @media (prefers-color-scheme: dark) {
-  :root {
-    --fondo: #0b151e;
-    --superficie: #13222f;
-    --borde: #223749;
-    --texto: #f1f5f9;
-    --texto-suave: #94a3b8;
-    --gris-claro: #1c2e3d;
-    --blanco: #13222f;
-
-    --verde-oscuro: #34d399;
-    --naranja-oscuro: #fb923c;
-
-    --lh-bg: rgba(11, 21, 30, 0.94);
-    --eyebrow-bg: rgba(16, 185, 129, 0.16);
-    --hero-grad-verde: rgba(16, 185, 129, 0.22);
-    --hero-grad-naranja: rgba(255, 152, 0, 0.16);
-    --paso-dona-bg: rgba(16, 185, 129, 0.14);
-    --paso-dona-borde: rgba(16, 185, 129, 0.35);
-    --seg-comercio-bg: rgba(255, 152, 0, 0.1);
-    --seg-comercio-borde: rgba(255, 152, 0, 0.25);
-    --seg-org-bg: rgba(16, 185, 129, 0.1);
-    --seg-org-borde: rgba(16, 185, 129, 0.25);
-    --propia-bg: rgba(16, 185, 129, 0.16);
-    --cta-caja-bg: rgba(255, 152, 0, 0.1);
-    --cta-caja-borde: rgba(255, 152, 0, 0.3);
-
-    --sombra-1: 0 1px 3px rgba(0, 0, 0, 0.4);
-    --sombra-2: 0 8px 24px rgba(0, 0, 0, 0.6);
-    color-scheme: dark;
+  :root:not([data-tema='claro']) {
+    @include tema-oscuro;
   }
 }
 
@@ -192,7 +244,7 @@ img {
 .btn--peligro {
   background: var(--superficie);
   color: var(--rojo);
-  border-color: #fecaca;
+  border-color: var(--tinte-rojo-borde);
 }
 /* Hover solo en dispositivos con mouse: en táctil se quedaría "pegado" tras el toque */
 @media (hover: hover) and (pointer: fine) {
@@ -207,7 +259,7 @@ img {
     color: var(--verde-oscuro);
   }
   .btn--peligro:hover:not(:disabled) {
-    background: #fef2f2;
+    background: var(--tinte-rojo-bg);
   }
 }
 .btn--sm {

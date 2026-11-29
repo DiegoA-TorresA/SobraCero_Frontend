@@ -42,24 +42,24 @@ const ETIQUETA: Record<string, string> = {
       letter-spacing: 0.02em;
     }
     .badge--verde {
-      background: #d1fae5;
-      color: #065f46;
+      background: var(--tinte-verde-bg-fuerte);
+      color: var(--tinte-verde-texto);
     }
     .badge--naranja {
-      background: #ffedd5;
-      color: #9a3412;
+      background: var(--tinte-naranja-bg-fuerte);
+      color: var(--tinte-naranja-texto);
     }
     .badge--rojo {
-      background: #fee2e2;
-      color: #991b1b;
+      background: var(--tinte-rojo-bg-fuerte);
+      color: var(--tinte-rojo-texto);
     }
     .badge--gris {
       background: var(--gris-claro);
-      color: #374151;
+      color: var(--tinte-gris-texto);
     }
     .badge--azul {
-      background: #dbeafe;
-      color: #1e40af;
+      background: var(--tinte-azul-bg-fuerte);
+      color: var(--tinte-azul-texto);
     }
   `,
 })

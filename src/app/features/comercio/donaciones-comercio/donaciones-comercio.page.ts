@@ -134,7 +134,7 @@ import { SpinnerComponent } from '@shared/ui/spinner.component';
       padding: 0.875rem;
       border: 2px dashed var(--verde);
       border-radius: var(--radio);
-      background: #ecfdf5;
+      background: var(--tinte-verde-bg);
       text-align: center;
     }
     .codigo span {

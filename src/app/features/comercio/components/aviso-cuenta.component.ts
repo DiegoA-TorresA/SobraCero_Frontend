@@ -31,14 +31,14 @@ import { Comercio } from '@core/models';
       line-height: 1.5;
     }
     .aviso--pendiente {
-      background: #fff7ed;
-      color: #9a3412;
-      border: 1px solid #fed7aa;
+      background: var(--tinte-naranja-bg);
+      color: var(--tinte-naranja-texto);
+      border: 1px solid var(--tinte-naranja-borde);
     }
     .aviso--rechazada {
-      background: #fef2f2;
-      color: #991b1b;
-      border: 1px solid #fecaca;
+      background: var(--tinte-rojo-bg);
+      color: var(--tinte-rojo-texto);
+      border: 1px solid var(--tinte-rojo-borde);
     }
   `,
 })

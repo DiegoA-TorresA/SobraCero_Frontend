@@ -23,16 +23,16 @@ import { Component, input } from '@angular/core';
       border: 1px solid var(--borde);
     }
     .tm--verde {
-      background: #ecfdf5;
-      border-color: #a7f3d0;
+      background: var(--tinte-verde-bg);
+      border-color: var(--tinte-verde-borde);
     }
     .tm--naranja {
-      background: #fff7ed;
-      border-color: #fed7aa;
+      background: var(--tinte-naranja-bg);
+      border-color: var(--tinte-naranja-borde);
     }
     .tm--rojo {
-      background: #fef2f2;
-      border-color: #fecaca;
+      background: var(--tinte-rojo-bg);
+      border-color: var(--tinte-rojo-borde);
     }
     .tm__etiqueta {
       margin: 0;
@@ -51,7 +51,7 @@ import { Component, input } from '@angular/core';
       color: var(--verde-oscuro);
     }
     .tm--rojo .tm__valor {
-      color: #b91c1c;
+      color: var(--tinte-rojo-texto-fuerte);
     }
     .tm__detalle {
       margin: 0.25rem 0 0;
