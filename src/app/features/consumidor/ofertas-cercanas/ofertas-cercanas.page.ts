@@ -8,6 +8,7 @@ import { Coordenadas, obtenerUbicacion } from '@core/utils/geolocalizacion';
 import { EmptyStateComponent } from '@shared/ui/empty-state.component';
 import { PageHeaderComponent } from '@shared/ui/page-header.component';
 import { SpinnerComponent } from '@shared/ui/spinner.component';
+import { GuiaConsumidorComponent } from '../components/guia-consumidor.component';
 import { MapaOfertasComponent } from '../components/mapa-ofertas.component';
 import { TarjetaOfertaComponent } from '../components/tarjeta-oferta.component';
 
@@ -33,6 +34,7 @@ function normalizarTexto(texto: string): string {
     PageHeaderComponent,
     SpinnerComponent,
     EmptyStateComponent,
+    GuiaConsumidorComponent,
     MapaOfertasComponent,
     TarjetaOfertaComponent,
   ],
