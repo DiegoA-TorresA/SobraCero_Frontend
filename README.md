@@ -86,3 +86,17 @@ npm run build
 ## 📝 Estándar de Commits (Conventional Commits)
 
 Todos los commits siguen **Conventional Commits**: `<tipo>(<alcance>): <descripción en minúsculas>` (`feat`, `fix`, `chore`, `docs`, `style`, `refactor`).
+
+---
+
+## Despliegue
+
+La app está publicada en GitHub Pages desde la rama `gh-pages`. Para actualizarla se compila con:
+
+```bash
+npx ng build --base-href /SobraCero_Frontend/
+```
+
+y se sube el contenido de `dist/sobracero-frontend/browser` a la rama `gh-pages`.
+
+El backend está en Render con el plan gratuito, así que si nadie lo ha usado por un rato la primera petición puede demorar cerca de un minuto en responder.

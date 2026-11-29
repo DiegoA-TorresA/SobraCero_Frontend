@@ -15,7 +15,10 @@ import { SpinnerComponent } from '@shared/ui/spinner.component';
   selector: 'app-perfil-organizacion-page',
   imports: [FormsModule, PageHeaderComponent, SpinnerComponent, EstadoBadgeComponent, KgPipe],
   template: `
-    <app-page-header titulo="Mi organización" />
+    <app-page-header
+      titulo="Mi organización"
+      subtitulo="Datos de tu organización y capacidad de recojo."
+    />
     @if (org.isLoading()) {
       <app-spinner />
     } @else if (org.value(); as o) {

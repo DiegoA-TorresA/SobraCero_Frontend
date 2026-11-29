@@ -60,6 +60,9 @@ import { TarjetaDonacionComponent } from '../components/tarjeta-donacion.compone
           (click)="filtro.set(f.valor)"
         >
           {{ f.texto }}
+          @if (!donaciones.isLoading()) {
+            ({{ conteos()[f.valor] ?? 0 }})
+          }
         </button>
       }
     </div>
@@ -149,6 +152,14 @@ export class MisRecojosPage {
     { valor: 'RECHAZADA', texto: 'Rechazadas' },
   ];
   protected readonly filtro = signal<EstadoDonacion | 'PENDIENTES'>('PENDIENTES');
+  protected readonly conteos = computed(() => {
+    const c: Record<string, number> = { PENDIENTES: 0 };
+    for (const d of this.donaciones.value() ?? []) {
+      if (d.estado === 'ACEPTADA') c['PENDIENTES']++;
+      c[d.estado] = (c[d.estado] ?? 0) + 1;
+    }
+    return c;
+  });
   protected readonly filtradas = computed(() => {
     const f = this.filtro();
     return (this.donaciones.value() ?? []).filter((d) =>
