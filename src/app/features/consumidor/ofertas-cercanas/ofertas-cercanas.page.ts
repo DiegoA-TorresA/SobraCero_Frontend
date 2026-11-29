@@ -12,10 +12,19 @@ import { MapaOfertasComponent } from '../components/mapa-ofertas.component';
 import { TarjetaOfertaComponent } from '../components/tarjeta-oferta.component';
 
 type FranjaRecojo = 'todas' | 'tarde' | 'noche';
+type OrdenOfertas = 'distancia' | 'precio' | 'descuento' | 'cierre';
+
+function normalizarTexto(texto: string): string {
+  return texto
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+}
 
 /**
  * PARTE 3 · US06 + US07 — Ofertas cercanas en mapa y lista.
- * El radio se consulta al backend (GET /api/ofertas/cercanas); categoría, descuento y horario se filtran aquí.
+ * El radio se consulta al backend (GET /api/ofertas/cercanas); búsqueda, categoría,
+ * descuento, horario y ordenamiento se aplican en tiempo real aquí.
  */
 @Component({
   selector: 'app-ofertas-cercanas-page',
@@ -40,9 +49,11 @@ export class OfertasCercanasPage implements OnInit {
   protected readonly ubicacion = signal<Coordenadas | null>(null);
   protected readonly aproximada = signal(false);
   protected readonly radioKm = signal(1);
+  protected readonly busqueda = signal('');
   protected readonly categoria = signal('');
   protected readonly descuentoMin = signal(0);
   protected readonly franja = signal<FranjaRecojo>('todas');
+  protected readonly orden = signal<OrdenOfertas>('distancia');
   protected readonly vista = signal<'lista' | 'mapa'>('lista');
   protected readonly seleccionada = signal<number | null>(null);
 
@@ -57,10 +68,17 @@ export class OfertasCercanasPage implements OnInit {
 
   protected readonly filtradas = computed<OfertaVista[]>(() => {
     const lista = this.ofertas.value() ?? [];
+    const termino = normalizarTexto(this.busqueda().trim());
     const cat = this.categoria();
     const min = this.descuentoMin();
     const franja = this.franja();
-    return lista.filter((o) => {
+    const criterio = this.orden();
+
+    const resultado = lista.filter((o) => {
+      if (termino) {
+        const campos = `${o.titulo} ${o.comercioNombre} ${o.categoria} ${o.descripcion ?? ''}`;
+        if (!normalizarTexto(campos).includes(termino)) return false;
+      }
       if (cat && o.categoria !== cat) return false;
       const desc = (1 - o.precioDescuento / o.precioOriginal) * 100;
       if (desc < min) return false;
@@ -71,10 +89,31 @@ export class OfertasCercanasPage implements OnInit {
       }
       return true;
     });
+
+    return [...resultado].sort((a, b) => {
+      switch (criterio) {
+        case 'precio':
+          return a.precioDescuento - b.precioDescuento;
+        case 'descuento': {
+          const descA = 1 - a.precioDescuento / a.precioOriginal;
+          const descB = 1 - b.precioDescuento / b.precioOriginal;
+          return descB - descA;
+        }
+        case 'cierre':
+          return aDate(a.recojoHasta).getTime() - aDate(b.recojoHasta).getTime();
+        default:
+          return a.distanciaKm - b.distanciaKm;
+      }
+    });
   });
 
   protected readonly hayFiltros = computed(
-    () => !!this.categoria() || this.descuentoMin() > 0 || this.franja() !== 'todas',
+    () =>
+      !!this.busqueda().trim() ||
+      !!this.categoria() ||
+      this.descuentoMin() > 0 ||
+      this.franja() !== 'todas' ||
+      this.orden() !== 'distancia',
   );
 
   async ngOnInit(): Promise<void> {
@@ -89,9 +128,11 @@ export class OfertasCercanasPage implements OnInit {
   }
 
   limpiarFiltros(): void {
+    this.busqueda.set('');
     this.categoria.set('');
     this.descuentoMin.set(0);
     this.franja.set('todas');
+    this.orden.set('distancia');
   }
 
   elegirEnMapa(id: number): void {
