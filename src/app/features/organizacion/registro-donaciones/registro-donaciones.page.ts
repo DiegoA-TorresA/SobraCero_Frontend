@@ -22,6 +22,9 @@ const fechaHora = new Intl.DateTimeFormat('es-PE', { dateStyle: 'short', timeSty
       titulo="Registro de donaciones"
       subtitulo="Donaciones recibidas y confirmadas, listas para sustentar ante SUNAT (Ley 30498)."
     >
+      <button type="button" class="btn btn--secundario btn--sm" (click)="filas.reload()">
+        ↻ Actualizar
+      </button>
       <button
         type="button"
         class="btn btn--primario"
