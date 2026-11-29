@@ -48,8 +48,8 @@ h2 {
   margin: 0.75rem 0 0;
   padding: 0.5rem 0.75rem;
   border-radius: 8px;
-  background: #fef2f2;
-  color: #991b1b;
+  background: var(--tinte-rojo-bg);
+  color: var(--tinte-rojo-texto);
   font-size: 0.875rem;
 }
 .solicitud__acciones {

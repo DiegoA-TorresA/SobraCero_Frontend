@@ -203,7 +203,7 @@ const RESORTE = 'cubic-bezier(0.34, 1.56, 0.64, 1)';
       width: 110px;
       flex-shrink: 0;
       font-size: 3rem;
-      background: linear-gradient(160deg, #fef3c7, #fde68a);
+      background: var(--foto-oferta-bg);
     }
     .demo-oferta__cuerpo {
       padding: 1rem 1.125rem;

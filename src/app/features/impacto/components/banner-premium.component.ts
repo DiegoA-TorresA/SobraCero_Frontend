@@ -25,8 +25,8 @@ import { Component, input } from '@angular/core';
       align-items: start;
       padding: 1.5rem;
       border-radius: var(--radio-lg);
-      background: linear-gradient(135deg, #fff7ed, #ffedd5);
-      border: 1px solid #fed7aa;
+      background: linear-gradient(135deg, var(--tinte-naranja-bg), var(--tinte-naranja-bg-fuerte));
+      border: 1px solid var(--tinte-naranja-borde);
     }
     .bp__icono {
       font-size: 2.25rem;

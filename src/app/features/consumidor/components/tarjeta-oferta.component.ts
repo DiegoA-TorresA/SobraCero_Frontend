@@ -61,7 +61,7 @@ const EMOJI_CATEGORIA: Record<string, string> = {
     @media (hover: hover) and (pointer: fine) {
       .to:hover {
         box-shadow: var(--sombra-2);
-        border-color: #a7f3d0;
+        border-color: var(--tinte-verde-borde);
       }
     }
     .to:active {
@@ -77,7 +77,7 @@ const EMOJI_CATEGORIA: Record<string, string> = {
       width: 92px;
       flex-shrink: 0;
       font-size: 2.25rem;
-      background: linear-gradient(160deg, #fef3c7, #fde68a);
+      background: var(--foto-oferta-bg);
     }
     .to__cuerpo {
       padding: 0.875rem 1rem;
@@ -133,7 +133,7 @@ const EMOJI_CATEGORIA: Record<string, string> = {
       margin: 0.25rem 0 0;
       font-size: 0.8125rem;
       font-weight: 600;
-      color: #4b5563;
+      color: var(--tinte-gris-texto-suave);
     }
     .to__recojo--urgente {
       color: var(--rojo);

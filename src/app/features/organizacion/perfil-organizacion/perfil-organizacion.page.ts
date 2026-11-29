@@ -114,12 +114,12 @@ import { SpinnerComponent } from '@shared/ui/spinner.component';
       margin: 0 0 1rem;
     }
     .aviso--pendiente {
-      background: #fff7ed;
-      color: #9a3412;
+      background: var(--tinte-naranja-bg);
+      color: var(--tinte-naranja-texto);
     }
     .aviso--rechazada {
-      background: #fef2f2;
-      color: #991b1b;
+      background: var(--tinte-rojo-bg);
+      color: var(--tinte-rojo-texto);
     }
     .impacto {
       display: grid;
@@ -130,8 +130,8 @@ import { SpinnerComponent } from '@shared/ui/spinner.component';
     .impacto > div {
       padding: 1rem;
       border-radius: var(--radio);
-      background: #ecfdf5;
-      border: 1px solid #a7f3d0;
+      background: var(--tinte-verde-bg);
+      border: 1px solid var(--tinte-verde-borde);
     }
     .impacto dt {
       font-size: 0.8125rem;

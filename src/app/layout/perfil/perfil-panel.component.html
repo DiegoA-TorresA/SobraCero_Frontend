@@ -68,6 +68,20 @@
         </div>
       }
 
+      <button
+        type="button"
+        class="pp__tema"
+        role="switch"
+        [attr.aria-checked]="tema.oscuro()"
+        (click)="tema.alternar()"
+      >
+        <span class="pp__tema-icono" aria-hidden="true">{{ tema.oscuro() ? '🌙' : '☀️' }}</span>
+        <span class="pp__tema-texto">
+          <span class="pp__tema-titulo">Modo oscuro</span>
+          <span class="pp__tema-estado">{{ tema.oscuro() ? 'Activado' : 'Desactivado' }}</span>
+        </span>
+        <span class="pp__interruptor" aria-hidden="true"></span>
+      </button>
       <div class="pp__acciones">
         <a
           class="btn btn--primario btn--bloque"

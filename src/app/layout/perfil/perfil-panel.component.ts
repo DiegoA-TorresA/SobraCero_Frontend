@@ -14,6 +14,7 @@ import {
 import { RouterLink } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { SesionService } from '@core/auth/sesion.service';
+import { TemaService } from '@core/utils/tema.service';
 import { EstadoBadgeComponent } from '@shared/ui/estado-badge.component';
 import { PerfilDatosService, ResumenPerfil } from './perfil-datos.service';
 
@@ -47,6 +48,7 @@ export class PerfilPanelComponent {
   readonly notificacionesSinLeer = input(0);
 
   protected readonly sesion = inject(SesionService);
+  protected readonly tema = inject(TemaService);
   private readonly datosSrv = inject(PerfilDatosService);
 
   private readonly dlg = viewChild.required<ElementRef<HTMLDialogElement>>('dlg');

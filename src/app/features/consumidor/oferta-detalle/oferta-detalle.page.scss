@@ -30,12 +30,7 @@
   min-height: 180px;
   border-radius: var(--radio-lg);
   font-size: 4.5rem;
-  background: linear-gradient(160deg, #fef3c7, #fde68a);
-}
-@media (prefers-color-scheme: dark) {
-  .detalle__foto {
-    background: linear-gradient(160deg, #1f3329, #293923);
-  }
+  background: var(--foto-oferta-bg);
 }
 .chip-desc {
   display: inline-block;
@@ -138,8 +133,8 @@ h1 {
 .no-disponible {
   padding: 0.75rem;
   border-radius: var(--radio);
-  background: #fef2f2;
-  color: #991b1b;
+  background: var(--tinte-rojo-bg);
+  color: var(--tinte-rojo-texto);
 }
 
 .pago {
@@ -186,16 +181,9 @@ h1 {
 .error-pago {
   padding: 0.75rem 1rem;
   border-radius: var(--radio);
-  background: #fef2f2;
-  color: #991b1b;
+  background: var(--tinte-rojo-bg);
+  color: var(--tinte-rojo-texto);
   font-weight: 600;
-}
-@media (prefers-color-scheme: dark) {
-  .no-disponible,
-  .error-pago {
-    background: #450a0a;
-    color: #fecaca;
-  }
 }
 .pago__acciones {
   display: grid;

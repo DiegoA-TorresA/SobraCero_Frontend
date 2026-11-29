@@ -146,8 +146,8 @@ const fechaHora = new Intl.DateTimeFormat('es-PE', { dateStyle: 'short', timeSty
       margin-top: 1rem;
       padding: 0.75rem 1rem;
       border-radius: var(--radio);
-      background: #fff7ed;
-      color: #9a3412;
+      background: var(--tinte-naranja-bg);
+      color: var(--tinte-naranja-texto);
       font-size: 0.875rem;
     }
   `,

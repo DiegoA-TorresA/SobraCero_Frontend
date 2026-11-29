@@ -65,8 +65,8 @@ import {
       border-radius: var(--radio);
     }
     .noti--nueva {
-      border-color: #a7f3d0;
-      background: #f0fdf4;
+      border-color: var(--tinte-verde-borde);
+      background: var(--tinte-verde-bg-suave);
     }
     .noti__punto {
       flex-shrink: 0;
