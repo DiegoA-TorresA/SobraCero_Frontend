@@ -41,7 +41,7 @@ import { EstadoBadgeComponent } from '@shared/ui/estado-badge.component';
             "
             target="_blank"
             rel="noopener"
-            >Cómo llegar</a
+            >Cómo llegar ↗</a
           >
         </p>
         @if (d().estado === 'COMPLETADA' && d().completadaEn) {
