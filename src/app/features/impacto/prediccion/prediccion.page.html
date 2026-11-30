@@ -1,18 +1,21 @@
 <app-page-header
-  titulo="Predicción de excedentes"
-  subtitulo="Anticipa cuánto te sobrará mañana y publícalo a tiempo, con vida útil suficiente para venderse."
+  [titulo]="'Predicción de excedentes' | t"
+  [subtitulo]="
+    'Anticipa cuánto te sobrará mañana y publícalo a tiempo, con vida útil suficiente para venderse.'
+      | t
+  "
 />
 
 @if (datos.isLoading()) {
-  <app-spinner texto="Analizando tu historial…" />
+  <app-spinner [texto]="'Analizando tu historial…' | t" />
 } @else if (datos.value(); as d) {
   @if (!d.premium) {
     <app-banner-premium />
   } @else if (d.prediccion; as p) {
     @if (!p.disponible) {
       <section class="tarjeta espera">
-        <h2>📊 Estamos aprendiendo de tu comercio</h2>
-        <p>{{ p.mensaje }}</p>
+        <h2>{{ '📊 Estamos aprendiendo de tu comercio' | t }}</h2>
+        <p>{{ p.mensaje | t }}</p>
         <div
           class="progreso"
           role="progressbar"
@@ -23,23 +26,29 @@
           <span [style.width.%]="(p.diasHistorial / minDias) * 100"></span>
         </div>
         <p class="texto-suave">
-          {{ p.diasHistorial }} de {{ minDias }} días con ofertas publicadas.
+          {{ p.diasHistorial }} {{ 'de' | t }} {{ minDias }}
+          {{ 'días con ofertas publicadas.' | t }}
         </p>
-        <a class="btn btn--primario" routerLink="/comercio/publicar">Publicar oferta</a>
+        <a class="btn btn--primario" routerLink="/comercio/publicar">{{ 'Publicar oferta' | t }}</a>
       </section>
     } @else {
       <section class="tarjeta">
         <div class="cab">
-          <h2>Para {{ p.fechaObjetivo ? (p.fechaObjetivo | fechaExacta: 'dia') : 'mañana' }}</h2>
-          <span class="texto-suave">Basado en {{ p.diasHistorial }} días de historial</span>
+          <h2>
+            {{ 'Para' | t }}
+            {{ (p.fechaObjetivo ? (p.fechaObjetivo | fechaExacta: 'dia') : 'mañana') | t }}
+          </h2>
+          <span class="texto-suave"
+            >{{ 'Basado en' | t }} {{ p.diasHistorial }} {{ 'días de historial' | t }}</span
+          >
         </div>
         <ul class="pred">
           @for (c of p.predicciones ?? []; track c.categoria) {
             <li>
               <div class="pred__fila">
-                <strong>{{ c.categoria }}</strong>
+                <strong>{{ c.categoria | t }}</strong>
                 <span
-                  >~{{ c.unidadesEsperadas }} unid. · descuento sugerido
+                  >~{{ c.unidadesEsperadas }} {{ 'unid. · descuento sugerido' | t }}
                   <b>{{ c.descuentoSugeridoPct }}%</b></span
                 >
               </div>
@@ -48,14 +57,18 @@
               </div>
             </li>
           } @empty {
-            <li class="texto-suave">No esperamos excedentes para ese día de la semana. 🎉</li>
+            <li class="texto-suave">
+              {{ 'No esperamos excedentes para ese día de la semana. 🎉' | t }}
+            </li>
           }
         </ul>
         <p class="nota">
-          Se calcula con el promedio de lo que te sobró los mismos días de la semana. Publica antes
-          del cierre para venderlo con más margen.
+          {{
+            'Se calcula con el promedio de lo que te sobró los mismos días de la semana. Publica antes del cierre para venderlo con más margen.'
+              | t
+          }}
         </p>
-        <a class="btn btn--primario" routerLink="/comercio/publicar">Publicar ahora</a>
+        <a class="btn btn--primario" routerLink="/comercio/publicar">{{ 'Publicar ahora' | t }}</a>
       </section>
     }
   }

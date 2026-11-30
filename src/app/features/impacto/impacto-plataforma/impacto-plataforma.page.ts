@@ -5,18 +5,21 @@ import { PageHeaderComponent } from '@shared/ui/page-header.component';
 import { SpinnerComponent } from '@shared/ui/spinner.component';
 import { fmtKg, fmtNum } from '../components/formato';
 import { TarjetaMetricaComponent } from '../components/tarjeta-metrica.component';
+import { TPipe } from '@shared/pipes/t.pipe';
 
 /** PARTE 6 · US20 — Panel de impacto agregado de la plataforma para el administrador. */
 @Component({
   selector: 'app-impacto-plataforma-page',
-  imports: [PageHeaderComponent, SpinnerComponent, TarjetaMetricaComponent],
+  imports: [TPipe, PageHeaderComponent, SpinnerComponent, TarjetaMetricaComponent],
   template: `
     <app-page-header
-      titulo="Impacto de la plataforma"
-      subtitulo="Indicadores del objetivo a tres años: kilos rescatados, CO₂ evitado y red de aliados."
+      [titulo]="'Impacto de la plataforma' | t"
+      [subtitulo]="
+        'Indicadores del objetivo a tres años: kilos rescatados, CO₂ evitado y red de aliados.' | t
+      "
     >
       <button type="button" class="btn btn--secundario btn--sm" (click)="impacto.reload()">
-        ↻ Actualizar
+        {{ '↻ Actualizar' | t }}
       </button>
     </app-page-header>
     @if (impacto.isLoading()) {
@@ -25,36 +28,45 @@ import { TarjetaMetricaComponent } from '../components/tarjeta-metrica.component
       <section class="tarjeta meta">
         <div class="meta__cab">
           <div>
-            <p class="texto-suave">Kilos rescatados</p>
+            <p class="texto-suave">{{ 'Kilos rescatados' | t }}</p>
             <p class="meta__valor">{{ f.kg(i.rescatadoKg) }}</p>
           </div>
           <p class="texto-suave">
-            Meta: <strong>{{ f.kg(i.metaKg) }}</strong>
+            {{ 'Meta:' | t }} <strong>{{ f.kg(i.metaKg) }}</strong>
           </p>
         </div>
         <div class="barra"><span [style.width.%]="avance()"></span></div>
-        <p class="meta__pct">{{ i.avanceMetaPct }}% de la meta</p>
+        <p class="meta__pct">{{ i.avanceMetaPct }}{{ '% de la meta' | t }}</p>
       </section>
       <div class="metricas">
         <app-tarjeta-metrica
           icono="🛒"
-          etiqueta="Vendido"
+          [etiqueta]="'Vendido' | t"
           [valor]="f.kg(i.vendidoKg)"
           tono="naranja"
         />
-        <app-tarjeta-metrica icono="🤝" etiqueta="Donado" [valor]="f.kg(i.donadoKg)" tono="verde" />
-        <app-tarjeta-metrica icono="🌍" etiqueta="CO₂ evitado" [valor]="f.kg(i.co2EvitadoKg)" />
+        <app-tarjeta-metrica
+          icono="🤝"
+          [etiqueta]="'Donado' | t"
+          [valor]="f.kg(i.donadoKg)"
+          tono="verde"
+        />
+        <app-tarjeta-metrica
+          icono="🌍"
+          [etiqueta]="'CO₂ evitado' | t"
+          [valor]="f.kg(i.co2EvitadoKg)"
+        />
         <app-tarjeta-metrica
           icono="🏪"
-          etiqueta="Comercios validados"
+          [etiqueta]="'Comercios validados' | t"
           [valor]="f.num(i.comerciosActivos)"
-          detalle="Meta: 300"
+          [detalle]="'Meta: 300' | t"
         />
         <app-tarjeta-metrica
           icono="🏠"
-          etiqueta="Organizaciones validadas"
+          [etiqueta]="'Organizaciones validadas' | t"
           [valor]="f.num(i.organizacionesActivas)"
-          detalle="Meta: 40"
+          [detalle]="'Meta: 40' | t"
         />
       </div>
     }

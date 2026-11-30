@@ -3,16 +3,17 @@ import { RouterLink } from '@angular/router';
 import { SesionService } from '@core/auth/sesion.service';
 import { I18nService } from '@core/i18n/i18n.service';
 import { SelectorIdiomaComponent } from '@shared/ui/selector-idioma.component';
+import { TPipe } from '@shared/pipes/t.pipe';
 
 /** Barra superior de las páginas públicas (Navigation Systems → Visitante). */
 @Component({
   selector: 'app-landing-header',
-  imports: [RouterLink, SelectorIdiomaComponent],
+  imports: [TPipe, RouterLink, SelectorIdiomaComponent],
   template: `
     <header class="lh" [class.lh--abierto]="abierto()">
       <div class="lh__barra contenedor">
         <a routerLink="/" class="lh__logo" (click)="abierto.set(false)"
-          >🍃 Sobra<strong>Cero</strong></a
+          >{{ '🍃 Sobra' | t }}<strong>Cero</strong></a
         >
 
         <button

@@ -2,27 +2,28 @@ import { RevelarDirective } from '@shared/ui/revelar.directive';
 import { Component } from '@angular/core';
 import { PASOS } from '../data/contenido-landing';
 import { SeccionTituloComponent } from './seccion-titulo.component';
+import { TPipe } from '@shared/pipes/t.pipe';
 
 /** US22 — Cómo funciona: los 4 pasos del canal dual. */
 @Component({
   selector: 'app-como-funciona',
-  imports: [RevelarDirective, SeccionTituloComponent],
+  imports: [TPipe, RevelarDirective, SeccionTituloComponent],
   template: `
     <section class="cf" id="como-funciona" aria-labelledby="cf-titulo">
       <div class="contenedor">
         <app-seccion-titulo
           idTitulo="cf-titulo"
-          eyebrow="Cómo funciona"
-          titulo="Una segunda oportunidad como venta, una tercera como donación"
-          bajada="Así llega cada excedente a una mesa en lugar de a la basura."
+          [eyebrow]="'Cómo funciona' | t"
+          [titulo]="'Una segunda oportunidad como venta, una tercera como donación' | t"
+          [bajada]="'Así llega cada excedente a una mesa en lugar de a la basura.' | t"
         />
         <ol class="cf__pasos" appRevelar="grupo">
           @for (p of pasos; track p.n) {
             <li class="paso" [class.paso--dona]="p.n === 4">
               <span class="paso__n">{{ p.n }}</span>
               <span class="paso__icono" aria-hidden="true">{{ p.icono }}</span>
-              <h3>{{ p.titulo }}</h3>
-              <p>{{ p.texto }}</p>
+              <h3>{{ p.titulo | t }}</h3>
+              <p>{{ p.texto | t }}</p>
             </li>
           }
         </ol>

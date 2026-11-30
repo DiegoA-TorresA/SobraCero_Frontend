@@ -1,16 +1,18 @@
 import { Component, input } from '@angular/core';
+import { TPipe } from '@shared/pipes/t.pipe';
 
 /** Métrica grande: <app-tarjeta-metrica icono="🌱" etiqueta="Kilos rescatados" valor="120 kg" detalle="..." tono="verde" /> */
 @Component({
+  imports: [TPipe],
   selector: 'app-tarjeta-metrica',
   template: `
     <div class="tm" [class]="'tm tm--' + tono()">
       <p class="tm__etiqueta">
-        <span aria-hidden="true">{{ icono() }}</span> {{ etiqueta() }}
+        <span aria-hidden="true">{{ icono() }}</span> {{ etiqueta() | t }}
       </p>
       <p class="tm__valor">{{ valor() }}</p>
       @if (detalle()) {
-        <p class="tm__detalle">{{ detalle() }}</p>
+        <p class="tm__detalle">{{ detalle() | t }}</p>
       }
     </div>
   `,

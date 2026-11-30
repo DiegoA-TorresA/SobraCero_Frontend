@@ -1,24 +1,24 @@
 <app-page-header
-  titulo="Mis reservas"
-  subtitulo="Muestra tu código en el local para recoger tu pedido."
+  [titulo]="'Mis reservas' | t"
+  [subtitulo]="'Muestra tu código en el local para recoger tu pedido.' | t"
 >
   <button type="button" class="btn btn--secundario btn--sm" (click)="reservas.reload()">
-    ↻ Actualizar
+    {{ '↻ Actualizar' | t }}
   </button>
 </app-page-header>
 
 @if (!reservas.isLoading() && (reservas.value()?.length ?? 0) > 0) {
-  <section class="resumen-kpi" aria-label="Resumen de mis reservas">
+  <section class="resumen-kpi" [attr.aria-label]="'Resumen de mis reservas' | t">
     <div class="kpi">
-      <span class="kpi__etiqueta">Por recoger</span>
+      <span class="kpi__etiqueta">{{ 'Por recoger' | t }}</span>
       <strong class="kpi__valor">{{ activas().length }}</strong>
     </div>
     <div class="kpi">
-      <span class="kpi__etiqueta">Recogidas</span>
+      <span class="kpi__etiqueta">{{ 'Recogidas' | t }}</span>
       <strong class="kpi__valor kpi__valor--verde">{{ recogidas().length }}</strong>
     </div>
     <div class="kpi">
-      <span class="kpi__etiqueta">Rescatado</span>
+      <span class="kpi__etiqueta">{{ 'Rescatado' | t }}</span>
       <strong class="kpi__valor kpi__valor--verde">{{ ahorroRecogidas() | soles }}</strong>
     </div>
   </section>
@@ -32,7 +32,7 @@
     [class.activa]="pestana() === 'activas'"
     (click)="pestana.set('activas')"
   >
-    Por recoger <span class="cuenta">{{ activas().length }}</span>
+    {{ 'Por recoger' | t }} <span class="cuenta">{{ activas().length }}</span>
   </button>
   <button
     type="button"
@@ -41,19 +41,23 @@
     [class.activa]="pestana() === 'historial'"
     (click)="pestana.set('historial')"
   >
-    Historial <span class="cuenta">{{ historial().length }}</span>
+    {{ 'Historial' | t }} <span class="cuenta">{{ historial().length }}</span>
   </button>
 </div>
 
 @if (pestana() === 'historial' && historial().length > 0) {
-  <div class="filtros-historial" role="group" aria-label="Filtrar historial por estado">
+  <div
+    class="filtros-historial"
+    role="group"
+    [attr.aria-label]="'Filtrar historial por estado' | t"
+  >
     <button
       type="button"
       class="chip-filtro"
       [class.chip-filtro--activo]="filtroHistorial() === 'todas'"
       (click)="filtroHistorial.set('todas')"
     >
-      Todas ({{ historial().length }})
+      {{ 'Todas (' | t }}{{ historial().length }})
     </button>
     <button
       type="button"
@@ -61,7 +65,7 @@
       [class.chip-filtro--activo]="filtroHistorial() === 'RECOGIDA'"
       (click)="filtroHistorial.set('RECOGIDA')"
     >
-      Recogidas ({{ recogidas().length }})
+      {{ 'Recogidas (' | t }}{{ recogidas().length }})
     </button>
     <button
       type="button"
@@ -69,7 +73,7 @@
       [class.chip-filtro--activo]="filtroHistorial() === 'NO_RECOGIDA'"
       (click)="filtroHistorial.set('NO_RECOGIDA')"
     >
-      No recogidas ({{ noRecogidas().length }})
+      {{ 'No recogidas (' | t }}{{ noRecogidas().length }})
     </button>
   </div>
 }
@@ -97,7 +101,7 @@
           >
             ⏰ {{ r.recojoDesde | fechaExacta }} – {{ r.recojoHasta | fechaExacta: 'hora' }}
             @if (r.estado === 'PAGADA' && minutosRestantes(r) > 0 && minutosRestantes(r) <= 30) {
-              · ¡cierra en {{ minutosRestantes(r) }} min!
+              {{ '· ¡cierra en' | t }} {{ minutosRestantes(r) }} {{ 'min!' | t }}
             }
           </p>
           <div class="reserva__pie">
@@ -109,7 +113,7 @@
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                📍 Cómo llegar
+                {{ '📍 Cómo llegar' | t }}
               </a>
             }
           </div>
@@ -119,10 +123,10 @@
             type="button"
             class="codigo"
             (click)="copiar(r.codigo)"
-            [attr.aria-label]="'Código de reserva ' + r.codigo + '. Copiar'"
+            [attr.aria-label]="('Código de reserva' | t) + ' ' + r.codigo + '. ' + ('Copiar' | t)"
           >
             <span class="codigo__etiqueta">
-              {{ codigoCopiado() === r.codigo ? '✓ Copiado' : 'Código de reserva' }}
+              {{ (codigoCopiado() === r.codigo ? '✓ Copiado' : 'Código de reserva') | t }}
             </span>
             <span class="codigo__valor">{{ r.codigo }}</span>
           </button>
@@ -134,31 +138,33 @@
       @if (pestana() === 'activas') {
         <app-empty-state
           icono="🧾"
-          titulo="No tienes reservas por recoger"
-          texto="Reserva una oferta cerca de ti y aparecerá aquí con tu código."
+          [titulo]="'No tienes reservas por recoger' | t"
+          [texto]="'Reserva una oferta cerca de ti y aparecerá aquí con tu código.' | t"
         >
-          <a class="btn btn--primario" routerLink="/consumidor/ofertas">Buscar ofertas</a>
+          <a class="btn btn--primario" routerLink="/consumidor/ofertas">{{
+            'Buscar ofertas' | t
+          }}</a>
         </app-empty-state>
       } @else if (filtroHistorial() !== 'todas') {
         <app-empty-state
           icono="🔎"
-          titulo="No hay reservas con este estado"
-          texto="Prueba cambiando el filtro para ver todo tu historial."
+          [titulo]="'No hay reservas con este estado' | t"
+          [texto]="'Prueba cambiando el filtro para ver todo tu historial.' | t"
         >
           <button type="button" class="btn btn--secundario" (click)="filtroHistorial.set('todas')">
-            Ver todo el historial
+            {{ 'Ver todo el historial' | t }}
           </button>
         </app-empty-state>
       } @else {
-        <app-empty-state icono="📜" titulo="Aún no tienes historial" />
+        <app-empty-state icono="📜" [titulo]="'Aún no tienes historial' | t" />
       }
     }
   </div>
 
   @if (ahorroRecogidas() > 0) {
     <p class="impacto">
-      🌱 Llevas {{ ahorroRecogidas() | soles }} en compras rescatadas. ¡Gracias por no dejar que se
-      pierda comida!
+      {{ '🌱 Llevas' | t }} {{ ahorroRecogidas() | soles }}
+      {{ 'en compras rescatadas. ¡Gracias por no dejar que se pierda comida!' | t }}
     </p>
   }
 }

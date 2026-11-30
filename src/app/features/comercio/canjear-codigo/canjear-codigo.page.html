@@ -1,11 +1,11 @@
 <app-page-header
-  titulo="Canjear código"
-  subtitulo="Pide al cliente su código de reserva y confírmalo aquí al entregar el pedido."
+  [titulo]="'Canjear código' | t"
+  [subtitulo]="'Pide al cliente su código de reserva y confírmalo aquí al entregar el pedido.' | t"
 />
 
 <div class="cc">
   <form class="tarjeta" (ngSubmit)="canjear()">
-    <label for="codigo" class="cc__label">Código de reserva</label>
+    <label for="codigo" class="cc__label">{{ 'Código de reserva' | t }}</label>
     <input
       id="codigo"
       class="cc__input"
@@ -13,7 +13,7 @@
       autocomplete="off"
       autocapitalize="characters"
       spellcheck="false"
-      placeholder="SC-XXXXX"
+      [placeholder]="'SC-XXXXX' | t"
       maxlength="8"
       [ngModel]="codigo()"
       (ngModelChange)="normalizar($event)"
@@ -23,7 +23,7 @@
       class="btn btn--primario btn--bloque"
       [disabled]="!codigo() || enviando()"
     >
-      {{ enviando() ? 'Verificando…' : 'Confirmar recojo' }}
+      {{ (enviando() ? 'Verificando…' : 'Confirmar recojo') | t }}
     </button>
 
     @if (error(); as e) {
@@ -31,15 +31,15 @@
     }
     @if (ultimo(); as r) {
       <div class="resultado resultado--ok" role="status">
-        <p class="resultado__titulo">✔ Recojo confirmado</p>
+        <p class="resultado__titulo">{{ '✔ Recojo confirmado' | t }}</p>
         <p>{{ r.cantidad }} × {{ r.ofertaTitulo }} · {{ r.monto | soles }}</p>
-        <p class="texto-suave">Código {{ r.codigo }}</p>
+        <p class="texto-suave">{{ 'Código' | t }} {{ r.codigo }}</p>
       </div>
     }
   </form>
 
   <section class="tarjeta">
-    <h2>Entregados en esta sesión</h2>
+    <h2>{{ 'Entregados en esta sesión' | t }}</h2>
     @for (r of canjeados(); track r.id) {
       <div class="fila">
         <span
@@ -48,7 +48,7 @@
         <span>{{ r.monto | soles }}</span>
       </div>
     } @empty {
-      <p class="texto-suave">Aún no confirmaste recojos.</p>
+      <p class="texto-suave">{{ 'Aún no confirmaste recojos.' | t }}</p>
     }
   </section>
 </div>

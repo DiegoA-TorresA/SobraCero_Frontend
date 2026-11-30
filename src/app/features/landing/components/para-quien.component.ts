@@ -3,28 +3,29 @@ import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { SEGMENTOS } from '../data/contenido-landing';
 import { SeccionTituloComponent } from './seccion-titulo.component';
+import { TPipe } from '@shared/pipes/t.pipe';
 
 /** US22 + US23 — Beneficios por segmento con registro directo (rol preseleccionado). */
 @Component({
   selector: 'app-para-quien',
-  imports: [RevelarDirective, RouterLink, SeccionTituloComponent],
+  imports: [TPipe, RevelarDirective, RouterLink, SeccionTituloComponent],
   template: `
     <section class="pq" id="para-quien" aria-labelledby="pq-titulo">
       <div class="contenedor">
         <app-seccion-titulo
           idTitulo="pq-titulo"
-          eyebrow="Para quién"
-          titulo="Todos ganan cuando la comida no se pierde"
+          [eyebrow]="'Para quién' | t"
+          [titulo]="'Todos ganan cuando la comida no se pierde' | t"
         />
         <div class="pq__grid" appRevelar="grupo">
           @for (s of segmentos; track s.rol) {
             <article class="seg" [class]="'seg seg--' + s.rol.toLowerCase()">
               <span class="seg__icono" aria-hidden="true">{{ s.icono }}</span>
-              <h3>{{ s.titulo }}</h3>
-              <p class="seg__lema">{{ s.lema }}</p>
+              <h3>{{ s.titulo | t }}</h3>
+              <p class="seg__lema">{{ s.lema | t }}</p>
               <ul>
                 @for (b of s.beneficios; track b) {
-                  <li>{{ b }}</li>
+                  <li>{{ b | t }}</li>
                 }
               </ul>
               <a
@@ -33,7 +34,7 @@ import { SeccionTituloComponent } from './seccion-titulo.component';
                 [class.btn--acento]="s.rol === 'COMERCIO'"
                 routerLink="/autenticacion/registro"
                 [queryParams]="{ rol: s.rol }"
-                >{{ s.cta }}</a
+                >{{ s.cta | t }}</a
               >
             </article>
           }

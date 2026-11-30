@@ -23,8 +23,8 @@ export const TRADUCCIONES: Record<Idioma, Record<string, string>> = {
     'hero.nadaSePierde': 'Nada se pierde.',
     'hero.ctaConsumidor': 'Pide tu oferta',
     'hero.ctaComercio': 'Tengo un comercio',
-    'hero.garantia1': '✓ Producto identificado, sin cajas sorpresa',
-    'hero.garantia2': '✓ Fecha y hora exactas de vencimiento',
+    'hero.garantia1': 'Producto identificado, sin cajas sorpresa',
+    'hero.garantia2': 'Fecha y hora exactas de vencimiento',
 
     // CTA Final
     'cta.titulo': 'Ahorra hoy y evita que se pierda comida.',
@@ -143,8 +143,8 @@ export const TRADUCCIONES: Record<Idioma, Record<string, string>> = {
     'hero.nadaSePierde': 'Nothing goes to waste.',
     'hero.ctaConsumidor': 'Explore offers',
     'hero.ctaComercio': 'I own a business',
-    'hero.garantia1': '✓ Identified products, no mystery bags',
-    'hero.garantia2': '✓ Exact expiration date and pickup window',
+    'hero.garantia1': 'Identified products, no mystery bags',
+    'hero.garantia2': 'Exact expiration date and pickup window',
 
     // CTA Final
     'cta.titulo': 'Save money today and prevent food waste.',
@@ -153,8 +153,7 @@ export const TRADUCCIONES: Record<Idioma, Record<string, string>> = {
     'cta.yaTengo': 'I already have an account',
 
     // Landing Footer
-    'footer.mision':
-      'We make rescuing food easier than throwing it away. Metropolitan Lima, Peru.',
+    'footer.mision': 'We make rescuing food easier than throwing it away. Metropolitan Lima, Peru.',
     'footer.plataforma': 'Platform',
     'footer.comoFunciona': 'How it works',
     'footer.nuestroImpacto': 'Our impact',
@@ -234,7 +233,8 @@ export const TRADUCCIONES: Record<Idioma, Record<string, string>> = {
     'legal.crearCuenta': 'Create account',
     // Server wake-up notice
     'servidor.despertando': 'Waking up the server…',
-    'servidor.despertandoSub': 'The first time can take up to a minute. Please keep this page open.',
+    'servidor.despertandoSub':
+      'The first time can take up to a minute. Please keep this page open.',
     'servidor.listo': 'Server ready!',
     'servidor.sinConexion': "We couldn't reach the server",
     'servidor.sinConexionSub': 'Check your connection and try again.',

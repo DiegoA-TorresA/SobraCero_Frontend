@@ -1,10 +1,11 @@
-<nav class="migas" aria-label="Ruta">
-  <a routerLink="/comercio/mis-ofertas">Mis ofertas</a> <span aria-hidden="true">›</span>
-  <span>Publicar</span>
+<nav class="migas" [attr.aria-label]="'Ruta' | t">
+  <a routerLink="/comercio/mis-ofertas">{{ 'Mis ofertas' | t }}</a>
+  <span aria-hidden="true">›</span>
+  <span>{{ 'Publicar' | t }}</span>
 </nav>
 <app-page-header
-  titulo="Publicar oferta"
-  subtitulo="Cuéntale a tus vecinos qué te sobró hoy. Toma menos de un minuto."
+  [titulo]="'Publicar oferta' | t"
+  [subtitulo]="'Cuéntale a tus vecinos qué te sobró hoy. Toma menos de un minuto.' | t"
 />
 
 @if (comercio.isLoading()) {
@@ -14,57 +15,63 @@
 
   <form class="tarjeta po" [formGroup]="form" (ngSubmit)="publicar()" novalidate>
     <fieldset [disabled]="!puedePublicar() || enviando()">
-      <h2>Producto</h2>
+      <h2>{{ 'Producto' | t }}</h2>
       <div class="campo">
-        <label for="titulo">Nombre del producto</label>
-        <input id="titulo" formControlName="titulo" placeholder="Ej. Pan francés (bolsa x10)" />
+        <label for="titulo">{{ 'Nombre del producto' | t }}</label>
+        <input
+          id="titulo"
+          formControlName="titulo"
+          [placeholder]="'Ej. Pan francés (bolsa x10)' | t"
+        />
         @if (invalido('titulo')) {
-          <small class="error">Escribe el nombre del producto.</small>
+          <small class="error">{{ 'Escribe el nombre del producto.' | t }}</small>
         }
       </div>
       <div class="fila">
         <div class="campo">
-          <label for="categoria">Categoría</label>
+          <label for="categoria">{{ 'Categoría' | t }}</label>
           <select id="categoria" formControlName="categoria">
-            <option value="" disabled>Selecciona…</option>
+            <option value="" disabled>{{ 'Selecciona…' | t }}</option>
             @for (c of categorias; track c) {
-              <option [value]="c">{{ c }}</option>
+              <option [value]="c">{{ c | t }}</option>
             }
           </select>
           @if (invalido('categoria')) {
-            <small class="error">Selecciona una categoría.</small>
+            <small class="error">{{ 'Selecciona una categoría.' | t }}</small>
           }
         </div>
         <div class="campo">
-          <label for="descripcion">Descripción <span class="texto-suave">(opcional)</span></label>
+          <label for="descripcion"
+            >{{ 'Descripción' | t }} <span class="texto-suave">{{ '(opcional)' | t }}</span></label
+          >
           <input
             id="descripcion"
             formControlName="descripcion"
-            placeholder="Ingredientes, alérgenos, tamaño…"
+            [placeholder]="'Ingredientes, alérgenos, tamaño…' | t"
           />
         </div>
       </div>
       <div class="fila">
         <div class="campo">
-          <label for="cantidad">Cantidad (unidades)</label>
+          <label for="cantidad">{{ 'Cantidad (unidades)' | t }}</label>
           <input id="cantidad" type="number" min="1" step="1" formControlName="cantidad" />
           @if (invalido('cantidad')) {
-            <small class="error">La cantidad debe ser al menos 1.</small>
+            <small class="error">{{ 'La cantidad debe ser al menos 1.' | t }}</small>
           }
         </div>
         <div class="campo">
-          <label for="peso">Peso por unidad (kg)</label>
+          <label for="peso">{{ 'Peso por unidad (kg)' | t }}</label>
           <input id="peso" type="number" min="0.01" step="0.05" formControlName="pesoUnitarioKg" />
           @if (invalido('pesoUnitarioKg')) {
-            <small class="error">Indica el peso por unidad (kg).</small>
+            <small class="error">{{ 'Indica el peso por unidad (kg).' | t }}</small>
           }
         </div>
       </div>
 
-      <h2>Precio</h2>
+      <h2>{{ 'Precio' | t }}</h2>
       <div class="fila">
         <div class="campo">
-          <label for="po">Precio original (S/)</label>
+          <label for="po">{{ 'Precio original (S/)' | t }}</label>
           <input
             id="po"
             type="number"
@@ -74,11 +81,11 @@
             placeholder="10.00"
           />
           @if (invalido('precioOriginal')) {
-            <small class="error">Indica el precio original.</small>
+            <small class="error">{{ 'Indica el precio original.' | t }}</small>
           }
         </div>
         <div class="campo">
-          <label for="pd">Precio con descuento (S/)</label>
+          <label for="pd">{{ 'Precio con descuento (S/)' | t }}</label>
           <input
             id="pd"
             type="number"
@@ -88,12 +95,12 @@
             placeholder="4.00"
           />
           @if (invalido('precioDescuento')) {
-            <small class="error">Indica el precio con descuento.</small>
+            <small class="error">{{ 'Indica el precio con descuento.' | t }}</small>
           }
         </div>
       </div>
       <div class="atajos">
-        <span class="texto-suave">Descuento rápido:</span>
+        <span class="texto-suave">{{ 'Descuento rápido:' | t }}</span>
         @for (p of [30, 50, 60, 70]; track p) {
           <button
             type="button"
@@ -105,54 +112,60 @@
           </button>
         }
         @if (descuentoPct(); as d) {
-          <span class="pct">= {{ d }}% de descuento</span>
+          <span class="pct">= {{ d }}{{ '% de descuento' | t }}</span>
         }
       </div>
       @if (form.hasError('precio') && form.controls.precioDescuento.touched) {
-        <small class="error">El precio con descuento debe ser menor al precio original.</small>
+        <small class="error">{{
+          'El precio con descuento debe ser menor al precio original.' | t
+        }}</small>
       }
 
-      <h2>Vencimiento y recojo</h2>
+      <h2>{{ 'Vencimiento y recojo' | t }}</h2>
       <div class="fila fila--3">
         <div class="campo">
-          <label for="vence">Fecha de vencimiento</label>
+          <label for="vence">{{ 'Fecha de vencimiento' | t }}</label>
           <input id="vence" type="date" [min]="hoy" formControlName="venceEl" />
           @if (invalido('venceEl')) {
-            <small class="error">Completa la fecha de vencimiento para publicar.</small>
+            <small class="error">{{ 'Completa la fecha de vencimiento para publicar.' | t }}</small>
           }
         </div>
         <div class="campo">
-          <label for="desde">Recojo desde</label>
+          <label for="desde">{{ 'Recojo desde' | t }}</label>
           <input id="desde" type="datetime-local" formControlName="recojoDesde" />
         </div>
         <div class="campo">
-          <label for="hasta">Recojo hasta</label>
+          <label for="hasta">{{ 'Recojo hasta' | t }}</label>
           <input id="hasta" type="datetime-local" formControlName="recojoHasta" />
         </div>
       </div>
       @if (form.hasError('ventana')) {
-        <small class="error">La hora límite debe ser posterior a la hora de inicio.</small>
+        <small class="error">{{
+          'La hora límite debe ser posterior a la hora de inicio.' | t
+        }}</small>
       }
       @if (form.hasError('ventanaPasada')) {
-        <small class="error">La ventana de recojo ya terminó.</small>
+        <small class="error">{{ 'La ventana de recojo ya terminó.' | t }}</small>
       }
       <p class="nota">
-        ℹ️ Si nadie lo reserva, 15 minutos antes del cierre se ofrece automáticamente como donación
-        a una organización cercana.
+        {{
+          'ℹ️ Si nadie lo reserva, 15 minutos antes del cierre se ofrece automáticamente como donación a una organización cercana.'
+            | t
+        }}
       </p>
 
       <div class="po__pie">
         <p class="texto-suave">
-          Total a rescatar: <strong>{{ pesoTotal().toFixed(1) }} kg</strong>
+          {{ 'Total a rescatar:' | t }} <strong>{{ pesoTotal().toFixed(1) }} kg</strong>
           @if (form.controls.precioDescuento.value != null && form.controls.cantidad.value) {
-            · ingresos posibles:
+            {{ '· ingresos posibles:' | t }}
             <strong>{{
               form.controls.precioDescuento.value! * form.controls.cantidad.value! | soles
             }}</strong>
           }
         </p>
         <button type="submit" class="btn btn--primario">
-          {{ enviando() ? 'Publicando…' : 'Publicar oferta' }}
+          {{ (enviando() ? 'Publicando…' : 'Publicar oferta') | t }}
         </button>
       </div>
     </fieldset>

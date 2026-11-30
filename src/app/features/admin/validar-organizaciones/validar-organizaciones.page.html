@@ -1,6 +1,9 @@
 <app-page-header
-  titulo="Validación de organizaciones"
-  subtitulo="Solo las organizaciones validadas reciben donaciones. Marca la calificación SUNAT si está vigente."
+  [titulo]="'Validación de organizaciones' | t"
+  [subtitulo]="
+    'Solo las organizaciones validadas reciben donaciones. Marca la calificación SUNAT si está vigente.'
+      | t
+  "
 />
 
 <app-filtro-estado [(valor)]="filtro" [conteos]="conteos()" />
@@ -16,20 +19,22 @@
             <h2>{{ o.nombre }}</h2>
             <app-estado-badge [estado]="o.estado" />
             @if (o.deducibleSunat) {
-              <span class="sunat">🧾 SUNAT</span>
+              <span class="sunat">{{ '🧾 SUNAT' | t }}</span>
             }
           </div>
           <dl class="datos">
             <div>
-              <dt>Dirección</dt>
+              <dt>{{ 'Dirección' | t }}</dt>
               <dd>{{ o.direccion ?? '—' }}</dd>
             </div>
             <div>
-              <dt>Capacidad diaria</dt>
-              <dd>{{ o.capacidadDiariaKg != null ? (o.capacidadDiariaKg | kg) : 'Sin límite' }}</dd>
+              <dt>{{ 'Capacidad diaria' | t }}</dt>
+              <dd>
+                {{ (o.capacidadDiariaKg != null ? (o.capacidadDiariaKg | kg) : 'Sin límite') | t }}
+              </dd>
             </div>
             <div>
-              <dt>Ubicación</dt>
+              <dt>{{ 'Ubicación' | t }}</dt>
               <dd>
                 <a
                   [href]="
@@ -44,19 +49,19 @@
                   "
                   target="_blank"
                   rel="noopener"
-                  >Ver en mapa</a
+                  >{{ 'Ver en mapa' | t }}</a
                 >
               </dd>
             </div>
             @if (o.creadoEn) {
               <div>
-                <dt>Solicitud</dt>
+                <dt>{{ 'Solicitud' | t }}</dt>
                 <dd>{{ o.creadoEn | fechaExacta }}</dd>
               </div>
             }
           </dl>
           @if (o.motivoRechazo) {
-            <p class="motivo">Motivo de rechazo: {{ o.motivoRechazo }}</p>
+            <p class="motivo">{{ 'Motivo de rechazo:' | t }} {{ o.motivoRechazo }}</p>
           }
         </div>
         <div class="solicitud__acciones">
@@ -66,7 +71,7 @@
             (click)="abrirValidacion(o)"
             [disabled]="procesando() === o.id"
           >
-            {{ o.estado === 'VALIDADA' ? 'Editar SUNAT' : '✔ Validar' }}
+            {{ (o.estado === 'VALIDADA' ? 'Editar SUNAT' : '✔ Validar') | t }}
           </button>
           @if (o.estado !== 'RECHAZADA') {
             <button
@@ -75,62 +80,70 @@
               (click)="abrirRechazo(o)"
               [disabled]="procesando() === o.id"
             >
-              ✖ Rechazar
+              {{ '✖ Rechazar' | t }}
             </button>
           }
         </div>
       </article>
     } @empty {
-      <app-empty-state icono="🤝" titulo="No hay organizaciones en esta lista" />
+      <app-empty-state icono="🤝" [titulo]="'No hay organizaciones en esta lista' | t" />
     }
   </div>
 }
 
-<app-dialogo titulo="Validar organización" [abierto]="!!aValidar()" (cerrar)="aValidar.set(null)">
+<app-dialogo
+  [titulo]="'Validar organización' | t"
+  [abierto]="!!aValidar()"
+  (cerrar)="aValidar.set(null)"
+>
   @if (aValidar(); as o) {
     <p>
-      Se habilitará a <strong>{{ o.nombre }}</strong> para recibir donaciones.
+      {{ 'Se habilitará a' | t }} <strong>{{ o.nombre }}</strong>
+      {{ 'para recibir donaciones.' | t }}
     </p>
     <label class="check">
       <input type="checkbox" [ngModel]="sunat()" (ngModelChange)="sunat.set($event)" />
-      Tiene calificación vigente como entidad perceptora de donaciones (SUNAT). Sus donaciones serán
-      deducibles.
+      {{
+        'Tiene calificación vigente como entidad perceptora de donaciones (SUNAT). Sus donaciones serán deducibles.'
+          | t
+      }}
     </label>
     <div class="dlg-acciones">
       <button type="button" class="btn btn--secundario" (click)="aValidar.set(null)">
-        Cancelar
+        {{ 'Cancelar' | t }}
       </button>
       <button type="button" class="btn btn--primario" (click)="confirmarValidacion()">
-        Validar
+        {{ 'Validar' | t }}
       </button>
     </div>
   }
 </app-dialogo>
 
 <app-dialogo
-  titulo="Rechazar organización"
+  [titulo]="'Rechazar organización' | t"
   [abierto]="!!aRechazar()"
   (cerrar)="aRechazar.set(null)"
 >
   @if (aRechazar(); as o) {
     <p>
-      Indica el motivo. <strong>{{ o.nombre }}</strong> lo verá en sus notificaciones.
+      {{ 'Indica el motivo.' | t }} <strong>{{ o.nombre }}</strong>
+      {{ 'lo verá en sus notificaciones.' | t }}
     </p>
     <div class="motivos">
       @for (m of motivosRapidos; track m) {
-        <button type="button" class="chip" (click)="motivo.set(m)">{{ m }}</button>
+        <button type="button" class="chip" (click)="motivo.set(m)">{{ m | t }}</button>
       }
     </div>
     <textarea
       rows="3"
       [ngModel]="motivo()"
       (ngModelChange)="motivo.set($event)"
-      placeholder="Motivo del rechazo"
-      aria-label="Motivo del rechazo"
+      [placeholder]="'Motivo del rechazo' | t"
+      [attr.aria-label]="'Motivo del rechazo' | t"
     ></textarea>
     <div class="dlg-acciones">
       <button type="button" class="btn btn--secundario" (click)="aRechazar.set(null)">
-        Cancelar
+        {{ 'Cancelar' | t }}
       </button>
       <button
         type="button"
@@ -138,7 +151,7 @@
         (click)="confirmarRechazo()"
         [disabled]="!motivo().trim()"
       >
-        Rechazar
+        {{ 'Rechazar' | t }}
       </button>
     </div>
   }

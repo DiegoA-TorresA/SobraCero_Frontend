@@ -1,10 +1,12 @@
 import { Component, ElementRef, effect, input, output, viewChild } from '@angular/core';
+import { TPipe } from '@shared/pipes/t.pipe';
 
 /**
  * Diálogo modal accesible basado en <dialog> nativo.
  * <app-dialogo [abierto]="abierto()" titulo="Rechazar" (cerrar)="abierto.set(false)"> ...contenido... </app-dialogo>
  */
 @Component({
+  imports: [TPipe],
   selector: 'app-dialogo',
   template: `
     <dialog
@@ -16,8 +18,13 @@ import { Component, ElementRef, effect, input, output, viewChild } from '@angula
     >
       <div class="dlg__caja">
         <header class="dlg__cabecera">
-          <h2 [id]="'dlg-' + id">{{ titulo() }}</h2>
-          <button type="button" class="dlg__x" (click)="cerrar.emit()" aria-label="Cerrar">
+          <h2 [id]="'dlg-' + id">{{ titulo() | t }}</h2>
+          <button
+            type="button"
+            class="dlg__x"
+            (click)="cerrar.emit()"
+            [attr.aria-label]="'Cerrar' | t"
+          >
             ×
           </button>
         </header>

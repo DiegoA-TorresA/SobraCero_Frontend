@@ -1,4 +1,5 @@
 import { Component, signal } from '@angular/core';
+import { TPipe } from '@shared/pipes/t.pipe';
 
 const CLAVE_GUIA = 'sobracero.guia-consumidor.oculta';
 
@@ -14,13 +15,19 @@ interface PasoGuia {
  * Se puede ocultar y la preferencia se recuerda en este navegador (localStorage).
  */
 @Component({
+  imports: [TPipe],
   selector: 'app-guia-consumidor',
   template: `
     @if (visible()) {
       <section class="guia" aria-labelledby="guia-titulo">
         <div class="guia__cabecera">
-          <h2 id="guia-titulo">¿Cómo funciona SobraCero?</h2>
-          <button type="button" class="guia__cerrar" (click)="ocultar()" aria-label="Ocultar guía">
+          <h2 id="guia-titulo">{{ '¿Cómo funciona SobraCero?' | t }}</h2>
+          <button
+            type="button"
+            class="guia__cerrar"
+            (click)="ocultar()"
+            [attr.aria-label]="'Ocultar guía' | t"
+          >
             ✕
           </button>
         </div>
@@ -30,19 +37,22 @@ interface PasoGuia {
               <span class="paso__numero" aria-hidden="true">{{ i + 1 }}</span>
               <span class="paso__icono" aria-hidden="true">{{ p.icono }}</span>
               <div>
-                <h3>{{ p.titulo }}</h3>
-                <p>{{ p.texto }}</p>
+                <h3>{{ p.titulo | t }}</h3>
+                <p>{{ p.texto | t }}</p>
               </div>
             </li>
           }
         </ol>
         <p class="guia__nota">
-          🤝 Lo que no se vende ni se recoge se dona a organizaciones sociales. ¡Nada se pierde!
+          {{
+            '🤝 Lo que no se vende ni se recoge se dona a organizaciones sociales. ¡Nada se pierde!'
+              | t
+          }}
         </p>
       </section>
     } @else {
       <button type="button" class="enlace guia__abrir" (click)="mostrar()">
-        ❔ ¿Cómo funciona?
+        {{ '❔ ¿Cómo funciona?' | t }}
       </button>
     }
   `,

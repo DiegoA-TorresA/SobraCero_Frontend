@@ -7,31 +7,42 @@ import { KgPipe } from '@shared/pipes/kg.pipe';
 import { EstadoBadgeComponent } from '@shared/ui/estado-badge.component';
 import { PageHeaderComponent } from '@shared/ui/page-header.component';
 import { SpinnerComponent } from '@shared/ui/spinner.component';
+import { TPipe } from '@shared/pipes/t.pipe';
+import { I18nService } from '@core/i18n/i18n.service';
 
 /**
  * PARTE 5 · US14 + US19 — Mi organización: capacidad diaria de recojo, calificación SUNAT e impacto recibido.
  */
 @Component({
   selector: 'app-perfil-organizacion-page',
-  imports: [FormsModule, PageHeaderComponent, SpinnerComponent, EstadoBadgeComponent, KgPipe],
+  imports: [
+    TPipe,
+    FormsModule,
+    PageHeaderComponent,
+    SpinnerComponent,
+    EstadoBadgeComponent,
+    KgPipe,
+  ],
   template: `
     <app-page-header
-      titulo="Mi organización"
-      subtitulo="Datos de tu organización y capacidad de recojo."
+      [titulo]="'Mi organización' | t"
+      [subtitulo]="'Datos de tu organización y capacidad de recojo.' | t"
     />
     @if (org.isLoading()) {
       <app-spinner />
     } @else if (org.value(); as o) {
       @if (o.estado === 'PENDIENTE') {
         <p class="aviso aviso--pendiente">
-          ⏳ Tu organización está en revisión. Recibirás donaciones cuando un administrador la
-          valide.
+          {{
+            '⏳ Tu organización está en revisión. Recibirás donaciones cuando un administrador la valide.'
+              | t
+          }}
         </p>
       } @else if (o.estado === 'RECHAZADA') {
         <p class="aviso aviso--rechazada">
-          Tu registro fue rechazado.
+          {{ 'Tu registro fue rechazado.' | t }}
           @if (o.motivoRechazo) {
-            Motivo: {{ o.motivoRechazo }}.
+            {{ 'Motivo:' | t }} {{ o.motivoRechazo }}.
           }
         </p>
       }
@@ -39,15 +50,15 @@ import { SpinnerComponent } from '@shared/ui/spinner.component';
       @if (impacto.value(); as i) {
         <dl class="impacto">
           <div>
-            <dt>Kilos recibidos</dt>
+            <dt>{{ 'Kilos recibidos' | t }}</dt>
             <dd>{{ i.recibidoKg | kg }}</dd>
           </div>
           <div>
-            <dt>Recojos completados</dt>
+            <dt>{{ 'Recojos completados' | t }}</dt>
             <dd>{{ i.donacionesCompletadas }}</dd>
           </div>
           <div>
-            <dt>CO₂ evitado</dt>
+            <dt>{{ 'CO₂ evitado' | t }}</dt>
             <dd>{{ i.co2EvitadoKg | kg }}</dd>
           </div>
         </dl>
@@ -61,20 +72,20 @@ import { SpinnerComponent } from '@shared/ui/spinner.component';
           </div>
           <dl class="datos">
             <div>
-              <dt>Dirección</dt>
+              <dt>{{ 'Dirección' | t }}</dt>
               <dd>{{ o.direccion ?? '—' }}</dd>
             </div>
             <div>
-              <dt>Ubicación</dt>
+              <dt>{{ 'Ubicación' | t }}</dt>
               <dd>{{ o.latitud.toFixed(5) }}, {{ o.longitud.toFixed(5) }}</dd>
             </div>
             <div>
-              <dt>Calificación SUNAT</dt>
+              <dt>{{ 'Calificación SUNAT' | t }}</dt>
               <dd>
                 @if (o.deducibleSunat) {
-                  <span class="ok">✔ Entidad perceptora: donaciones deducibles</span>
+                  <span class="ok">{{ '✔ Entidad perceptora: donaciones deducibles' | t }}</span>
                 } @else {
-                  <span class="texto-suave">Sin calificación registrada</span>
+                  <span class="texto-suave">{{ 'Sin calificación registrada' | t }}</span>
                 }
               </dd>
             </div>
@@ -82,26 +93,28 @@ import { SpinnerComponent } from '@shared/ui/spinner.component';
         </section>
 
         <form class="tarjeta" (ngSubmit)="guardar()">
-          <h2>Capacidad de recojo</h2>
+          <h2>{{ 'Capacidad de recojo' | t }}</h2>
           <p class="texto-suave">
-            Solo te ofreceremos donaciones que entren en tu capacidad diaria. Déjalo vacío si no
-            tienes límite.
+            {{
+              'Solo te ofreceremos donaciones que entren en tu capacidad diaria. Déjalo vacío si no tienes límite.'
+                | t
+            }}
           </p>
           <div class="campo">
-            <label for="cap">Kilos por día</label>
+            <label for="cap">{{ 'Kilos por día' | t }}</label>
             <input
               id="cap"
               name="cap"
               type="number"
               min="0"
               step="1"
-              placeholder="Sin límite"
+              [placeholder]="'Sin límite' | t"
               [ngModel]="capacidad()"
               (ngModelChange)="capacidad.set($event)"
             />
           </div>
           <button type="submit" class="btn btn--primario" [disabled]="guardando()">
-            {{ guardando() ? 'Guardando…' : 'Guardar capacidad' }}
+            {{ (guardando() ? 'Guardando…' : 'Guardar capacidad') | t }}
           </button>
         </form>
       </div>
@@ -191,6 +204,7 @@ import { SpinnerComponent } from '@shared/ui/spinner.component';
   `,
 })
 export class PerfilOrganizacionPage {
+  private readonly i18nTxt = inject(I18nService);
   private readonly orgApi = inject(OrganizacionesApiService);
   private readonly impactoApi = inject(ImpactoApiService);
   private readonly notificador = inject(NotificadorService);
@@ -221,7 +235,7 @@ export class PerfilOrganizacionPage {
         this.notificador.exito(
           valor === null
             ? 'Capacidad: sin límite.'
-            : `Capacidad actualizada a ${valor} kg por día.`,
+            : this.i18nTxt.f('Capacidad actualizada a {valor} kg por día.', { valor }),
         );
         this.guardando.set(false);
       },

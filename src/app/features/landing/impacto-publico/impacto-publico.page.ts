@@ -7,6 +7,7 @@ import { SpinnerComponent } from '@shared/ui/spinner.component';
 import { ContadorAnimadoComponent } from '../components/contador-animado.component';
 import { LandingFooterComponent } from '../components/landing-footer.component';
 import { LandingHeaderComponent } from '../components/landing-header.component';
+import { TPipe } from '@shared/pipes/t.pipe';
 
 /**
  * PARTE 2 · US20 (vista pública) — Impacto agregado de la plataforma.
@@ -15,6 +16,7 @@ import { LandingHeaderComponent } from '../components/landing-header.component';
 @Component({
   selector: 'app-impacto-publico-page',
   imports: [
+    TPipe,
     RouterLink,
     LandingHeaderComponent,
     LandingFooterComponent,

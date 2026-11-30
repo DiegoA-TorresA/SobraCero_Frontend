@@ -7,6 +7,7 @@ import { EmptyStateComponent } from '@shared/ui/empty-state.component';
 import { EstadoBadgeComponent } from '@shared/ui/estado-badge.component';
 import { PageHeaderComponent } from '@shared/ui/page-header.component';
 import { SpinnerComponent } from '@shared/ui/spinner.component';
+import { TPipe } from '@shared/pipes/t.pipe';
 
 /**
  * PARTE 4 · US04 (seguimiento) — Donaciones generadas por las ofertas del comercio.
@@ -15,6 +16,7 @@ import { SpinnerComponent } from '@shared/ui/spinner.component';
 @Component({
   selector: 'app-donaciones-comercio-page',
   imports: [
+    TPipe,
     PageHeaderComponent,
     SpinnerComponent,
     EmptyStateComponent,
@@ -24,11 +26,11 @@ import { SpinnerComponent } from '@shared/ui/spinner.component';
   ],
   template: `
     <app-page-header
-      titulo="Donaciones"
-      subtitulo="Lo que no vendiste y se derivó automáticamente a organizaciones sociales."
+      [titulo]="'Donaciones' | t"
+      [subtitulo]="'Lo que no vendiste y se derivó automáticamente a organizaciones sociales.' | t"
     >
       <button type="button" class="btn btn--secundario btn--sm" (click)="donaciones.reload()">
-        ↻ Actualizar
+        {{ '↻ Actualizar' | t }}
       </button>
     </app-page-header>
 
@@ -37,15 +39,15 @@ import { SpinnerComponent } from '@shared/ui/spinner.component';
     } @else {
       <dl class="resumen">
         <div>
-          <dt>Donaciones entregadas</dt>
+          <dt>{{ 'Donaciones entregadas' | t }}</dt>
           <dd>{{ totales().completadas }}</dd>
         </div>
         <div>
-          <dt>Kilos donados</dt>
+          <dt>{{ 'Kilos donados' | t }}</dt>
           <dd>{{ totales().kg | kg }}</dd>
         </div>
         <div>
-          <dt>Por recoger</dt>
+          <dt>{{ 'Por recoger' | t }}</dt>
           <dd>{{ totales().pendientes }}</dd>
         </div>
       </dl>
@@ -58,27 +60,32 @@ import { SpinnerComponent } from '@shared/ui/spinner.component';
                 <h2>{{ d.cantidad }} × {{ d.ofertaTitulo }}</h2>
                 <app-estado-badge [estado]="d.estado" />
               </div>
-              <p class="texto-suave">{{ d.categoria }} · {{ d.pesoKg | kg }}</p>
-              <p>🤝 {{ d.organizacionNombre ?? 'Organización asignada' }}</p>
+              <p class="texto-suave">{{ d.categoria | t }} · {{ d.pesoKg | kg }}</p>
+              <p>🤝 {{ d.organizacionNombre ?? 'Organización asignada' | t }}</p>
               @if (d.estado === 'COMPLETADA' && d.completadaEn) {
-                <p class="texto-suave">Recogida {{ d.completadaEn | fechaExacta }}</p>
+                <p class="texto-suave">{{ 'Recogida' | t }} {{ d.completadaEn | fechaExacta }}</p>
               } @else {
-                <p class="texto-suave">Recojo hasta {{ d.recojoHasta | fechaExacta }}</p>
+                <p class="texto-suave">
+                  {{ 'Recojo hasta' | t }} {{ d.recojoHasta | fechaExacta }}
+                </p>
               }
             </div>
             @if (d.estado === 'OFRECIDA' || d.estado === 'ACEPTADA') {
               <div class="codigo">
-                <span>Código de recojo</span>
+                <span>{{ 'Código de recojo' | t }}</span>
                 <strong>{{ d.codigo }}</strong>
-                <small>Dáselo a la organización cuando recoja.</small>
+                <small>{{ 'Dáselo a la organización cuando recoja.' | t }}</small>
               </div>
             }
           </article>
         } @empty {
           <app-empty-state
             icono="🤝"
-            titulo="Aún no hay donaciones"
-            texto="Cuando una oferta no se reserve antes del cierre, se ofrecerá aquí a una organización cercana."
+            [titulo]="'Aún no hay donaciones' | t"
+            [texto]="
+              'Cuando una oferta no se reserve antes del cierre, se ofrecerá aquí a una organización cercana.'
+                | t
+            "
           />
         }
       </div>

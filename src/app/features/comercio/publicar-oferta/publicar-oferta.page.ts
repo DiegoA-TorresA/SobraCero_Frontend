@@ -16,6 +16,8 @@ import { SolesPipe } from '@shared/pipes/soles.pipe';
 import { PageHeaderComponent } from '@shared/ui/page-header.component';
 import { SpinnerComponent } from '@shared/ui/spinner.component';
 import { AvisoCuentaComponent } from '../components/aviso-cuenta.component';
+import { TPipe } from '@shared/pipes/t.pipe';
+import { I18nService } from '@core/i18n/i18n.service';
 
 /** "YYYY-MM-DDTHH:mm" de hoy a la hora indicada, para <input type="datetime-local">. */
 function hoyALas(h: number): string {
@@ -51,6 +53,7 @@ function validarOferta(g: AbstractControl): ValidationErrors | null {
 @Component({
   selector: 'app-publicar-oferta-page',
   imports: [
+    TPipe,
     ReactiveFormsModule,
     RouterLink,
     PageHeaderComponent,
@@ -62,6 +65,7 @@ function validarOferta(g: AbstractControl): ValidationErrors | null {
   styleUrl: './publicar-oferta.page.scss',
 })
 export class PublicarOfertaPage {
+  private readonly i18nTxt = inject(I18nService);
   private readonly fb = inject(FormBuilder);
   private readonly ofertasApi = inject(OfertasApiService);
   private readonly router = inject(Router);
@@ -143,7 +147,9 @@ export class PublicarOfertaPage {
     this.enviando.set(true);
     this.ofertasApi.crear(body).subscribe({
       next: (o) => {
-        this.notificador.exito(`¡"${o.titulo}" ya está publicada!`);
+        this.notificador.exito(
+          this.i18nTxt.f('¡"{titulo}" ya está publicada!', { titulo: o.titulo }),
+        );
         this.router.navigateByUrl('/comercio/mis-ofertas');
       },
       error: () => this.enviando.set(false),

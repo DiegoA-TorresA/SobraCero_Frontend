@@ -2,27 +2,31 @@ import { RevelarDirective } from '@shared/ui/revelar.directive';
 import { Component } from '@angular/core';
 import { COMPARACION, DIFERENCIADORES } from '../data/contenido-landing';
 import { SeccionTituloComponent } from './seccion-titulo.component';
+import { TPipe } from '@shared/pipes/t.pipe';
 
 /** US24 — Diferenciadores y comparación con otras alternativas. */
 @Component({
   selector: 'app-diferenciadores',
-  imports: [RevelarDirective, SeccionTituloComponent],
+  imports: [TPipe, RevelarDirective, SeccionTituloComponent],
   template: `
     <section class="df" id="diferenciadores" aria-labelledby="df-titulo">
       <div class="contenedor">
         <app-seccion-titulo
           idTitulo="df-titulo"
-          eyebrow="Por qué SobraCero"
-          titulo="La única plataforma de ciclo completo en Lima"
-          bajada="Otras apps solo venden con descuento; los bancos de alimentos solo donan. Nosotros hacemos las dos cosas, en automático."
+          [eyebrow]="'Por qué SobraCero' | t"
+          [titulo]="'La única plataforma de ciclo completo en Lima' | t"
+          [bajada]="
+            'Otras apps solo venden con descuento; los bancos de alimentos solo donan. Nosotros hacemos las dos cosas, en automático.'
+              | t
+          "
         />
 
         <div class="df__cards" appRevelar="grupo">
           @for (d of diferenciadores; track d.titulo) {
             <article>
               <span aria-hidden="true">{{ d.icono }}</span>
-              <h3>{{ d.titulo }}</h3>
-              <p>{{ d.texto }}</p>
+              <h3>{{ d.titulo | t }}</h3>
+              <p>{{ d.texto | t }}</p>
             </article>
           }
         </div>
@@ -30,26 +34,28 @@ import { SeccionTituloComponent } from './seccion-titulo.component';
         <div class="tabla-scroll df__tabla" appRevelar>
           <table>
             <caption>
-              Comparación con otras alternativas
+              {{
+                'Comparación con otras alternativas' | t
+              }}
             </caption>
             <thead>
               <tr>
                 <th scope="col"></th>
                 @for (c of comparacion.columnas; track c; let i = $index) {
-                  <th scope="col" [class.propia]="i === 0">{{ c }}</th>
+                  <th scope="col" [class.propia]="i === 0">{{ c | t }}</th>
                 }
               </tr>
             </thead>
             <tbody>
               @for (f of comparacion.filas; track f.criterio) {
                 <tr>
-                  <th scope="row">{{ f.criterio }}</th>
+                  <th scope="row">{{ f.criterio | t }}</th>
                   @for (v of f.valores; track $index; let i = $index) {
                     <td [class.propia]="i === 0">
                       @if (v) {
-                        <span class="si" aria-label="Sí">✓</span>
+                        <span class="si" [attr.aria-label]="'Sí' | t">✓</span>
                       } @else {
-                        <span class="no" aria-label="No">—</span>
+                        <span class="no" [attr.aria-label]="'No' | t">—</span>
                       }
                     </td>
                   }

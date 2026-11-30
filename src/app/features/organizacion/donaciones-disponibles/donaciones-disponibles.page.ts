@@ -10,6 +10,8 @@ import { EmptyStateComponent } from '@shared/ui/empty-state.component';
 import { PageHeaderComponent } from '@shared/ui/page-header.component';
 import { SpinnerComponent } from '@shared/ui/spinner.component';
 import { TarjetaDonacionComponent } from '../components/tarjeta-donacion.component';
+import { TPipe } from '@shared/pipes/t.pipe';
+import { I18nService } from '@core/i18n/i18n.service';
 
 /**
  * PARTE 5 · US04 + US11 — Donaciones ofrecidas a la organización: aceptar o rechazar.
@@ -18,6 +20,7 @@ import { TarjetaDonacionComponent } from '../components/tarjeta-donacion.compone
 @Component({
   selector: 'app-donaciones-disponibles-page',
   imports: [
+    TPipe,
     RouterLink,
     PageHeaderComponent,
     SpinnerComponent,
@@ -28,11 +31,11 @@ import { TarjetaDonacionComponent } from '../components/tarjeta-donacion.compone
   ],
   template: `
     <app-page-header
-      titulo="Donaciones disponibles"
-      subtitulo="Excedentes no vendidos que se te ofrecen por cercanía y capacidad."
+      [titulo]="'Donaciones disponibles' | t"
+      [subtitulo]="'Excedentes no vendidos que se te ofrecen por cercanía y capacidad.' | t"
     >
       <button type="button" class="btn btn--secundario btn--sm" (click)="donaciones.reload()">
-        ↻ Actualizar
+        {{ '↻ Actualizar' | t }}
       </button>
     </app-page-header>
 
@@ -41,8 +44,9 @@ import { TarjetaDonacionComponent } from '../components/tarjeta-donacion.compone
     } @else {
       @if (ofrecidas().length) {
         <p class="resumen">
-          {{ ofrecidas().length }} {{ ofrecidas().length === 1 ? 'donación' : 'donaciones' }} ·
-          {{ kgOfrecidos() | kg }} en total
+          {{ ofrecidas().length }}
+          {{ (ofrecidas().length === 1 ? 'donación' : 'donaciones') | t }} ·
+          {{ kgOfrecidos() | kg }} {{ 'en total' | t }}
         </p>
       }
       <div class="lista">
@@ -54,7 +58,7 @@ import { TarjetaDonacionComponent } from '../components/tarjeta-donacion.compone
               (click)="aceptar(d)"
               [disabled]="procesando() === d.id"
             >
-              {{ procesando() === d.id ? 'Aceptando…' : 'Aceptar' }}
+              {{ (procesando() === d.id ? 'Aceptando…' : 'Aceptar') | t }}
             </button>
             <button
               type="button"
@@ -62,38 +66,46 @@ import { TarjetaDonacionComponent } from '../components/tarjeta-donacion.compone
               (click)="aRechazar.set(d)"
               [disabled]="procesando() === d.id"
             >
-              Rechazar
+              {{ 'Rechazar' | t }}
             </button>
           </app-tarjeta-donacion>
         } @empty {
           <app-empty-state
             icono="📦"
-            titulo="No hay donaciones nuevas"
-            texto="Te avisaremos en Notificaciones cuando un comercio cercano tenga excedentes para tu organización."
+            [titulo]="'No hay donaciones nuevas' | t"
+            [texto]="
+              'Te avisaremos en Notificaciones cuando un comercio cercano tenga excedentes para tu organización.'
+                | t
+            "
           >
-            <a class="btn btn--secundario" routerLink="/organizacion/recojos">Ver mis recojos</a>
+            <a class="btn btn--secundario" routerLink="/organizacion/recojos">{{
+              'Ver mis recojos' | t
+            }}</a>
           </app-empty-state>
         }
       </div>
     }
 
     <app-dialogo
-      titulo="¿Rechazar esta donación?"
+      [titulo]="'¿Rechazar esta donación?' | t"
       [abierto]="!!aRechazar()"
       (cerrar)="aRechazar.set(null)"
     >
       @if (aRechazar(); as d) {
         <p>
-          <strong>{{ d.cantidad }} × {{ d.ofertaTitulo }}</strong> de {{ d.comercioNombre }}.
+          <strong>{{ d.cantidad }} × {{ d.ofertaTitulo }}</strong> {{ 'de' | t }}
+          {{ d.comercioNombre }}.
         </p>
         <p class="texto-suave">
-          Se ofrecerá a otra organización cercana. No podrás volver a aceptarla.
+          {{ 'Se ofrecerá a otra organización cercana. No podrás volver a aceptarla.' | t }}
         </p>
         <div class="dlg-acciones">
           <button type="button" class="btn btn--secundario" (click)="aRechazar.set(null)">
-            Cancelar
+            {{ 'Cancelar' | t }}
           </button>
-          <button type="button" class="btn btn--peligro" (click)="rechazar(d)">Sí, rechazar</button>
+          <button type="button" class="btn btn--peligro" (click)="rechazar(d)">
+            {{ 'Sí, rechazar' | t }}
+          </button>
         </div>
       }
     </app-dialogo>
@@ -117,6 +129,7 @@ import { TarjetaDonacionComponent } from '../components/tarjeta-donacion.compone
   `,
 })
 export class DonacionesDisponiblesPage {
+  private readonly i18nTxt = inject(I18nService);
   private readonly api = inject(DonacionesApiService);
   private readonly notificador = inject(NotificadorService);
 
@@ -135,7 +148,10 @@ export class DonacionesDisponiblesPage {
     this.api.aceptar(d.id).subscribe({
       next: () => {
         this.notificador.exito(
-          `Aceptaste "${d.ofertaTitulo}". Recógela antes del cierre y confirma con el código del comercio.`,
+          this.i18nTxt.f(
+            'Aceptaste "{titulo}". Recógela antes del cierre y confirma con el código del comercio.',
+            { titulo: d.ofertaTitulo },
+          ),
         );
         this.procesando.set(null);
         this.donaciones.reload();

@@ -13,6 +13,8 @@ import { PageHeaderComponent } from '@shared/ui/page-header.component';
 import { SpinnerComponent } from '@shared/ui/spinner.component';
 import { contarPorEstado } from '../components/contar-por-estado';
 import { FiltroEstado, FiltroEstadoComponent } from '../components/filtro-estado.component';
+import { TPipe } from '@shared/pipes/t.pipe';
+import { I18nService } from '@core/i18n/i18n.service';
 
 /**
  * PARTE 6 · US18 + US19 — Validación de organizaciones sociales con calificación SUNAT
@@ -21,6 +23,7 @@ import { FiltroEstado, FiltroEstadoComponent } from '../components/filtro-estado
 @Component({
   selector: 'app-validar-organizaciones-page',
   imports: [
+    TPipe,
     FormsModule,
     PageHeaderComponent,
     SpinnerComponent,
@@ -35,6 +38,7 @@ import { FiltroEstado, FiltroEstadoComponent } from '../components/filtro-estado
   styleUrl: '../admin.scss',
 })
 export class ValidarOrganizacionesPage {
+  private readonly i18nTxt = inject(I18nService);
   private readonly api = inject(OrganizacionesApiService);
   private readonly notificador = inject(NotificadorService);
 
@@ -72,7 +76,12 @@ export class ValidarOrganizacionesPage {
       next: (r) =>
         this.actualizar(
           r,
-          `${r.nombre} fue validada${r.deducibleSunat ? ' con calificación SUNAT' : ''}.`,
+          this.i18nTxt.f(
+            r.deducibleSunat
+              ? '{nombre} fue validada con calificación SUNAT.'
+              : '{nombre} fue validada.',
+            { nombre: r.nombre },
+          ),
         ),
       error: () => this.procesando.set(null),
     });
@@ -90,7 +99,8 @@ export class ValidarOrganizacionesPage {
     this.aRechazar.set(null);
     this.procesando.set(o.id);
     this.api.rechazar(o.id, motivo).subscribe({
-      next: (r) => this.actualizar(r, `${r.nombre} fue rechazada.`),
+      next: (r) =>
+        this.actualizar(r, this.i18nTxt.f('{nombre} fue rechazada.', { nombre: r.nombre })),
       error: () => this.procesando.set(null),
     });
   }

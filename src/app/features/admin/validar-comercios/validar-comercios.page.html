@@ -1,14 +1,14 @@
 <app-page-header
-  titulo="Validación de comercios"
-  subtitulo="Revisa el RUC y la dirección antes de habilitar la publicación de ofertas."
+  [titulo]="'Validación de comercios' | t"
+  [subtitulo]="'Revisa el RUC y la dirección antes de habilitar la publicación de ofertas.' | t"
 >
   <input
     class="buscar"
     type="search"
-    placeholder="Buscar por nombre, RUC o distrito"
+    [placeholder]="'Buscar por nombre, RUC o distrito' | t"
     [ngModel]="busqueda()"
     (ngModelChange)="busqueda.set($event)"
-    aria-label="Buscar comercio"
+    [attr.aria-label]="'Buscar comercio' | t"
   />
 </app-page-header>
 
@@ -32,7 +32,7 @@
               <dd class="mono">{{ c.ruc ?? '—' }}</dd>
             </div>
             <div>
-              <dt>Dirección</dt>
+              <dt>{{ 'Dirección' | t }}</dt>
               <dd>
                 {{ c.direccion ?? '—' }}
                 @if (c.distrito) {
@@ -41,7 +41,7 @@
               </dd>
             </div>
             <div>
-              <dt>Ubicación</dt>
+              <dt>{{ 'Ubicación' | t }}</dt>
               <dd>
                 <a
                   [href]="
@@ -56,19 +56,19 @@
                   "
                   target="_blank"
                   rel="noopener"
-                  >Ver en mapa</a
+                  >{{ 'Ver en mapa' | t }}</a
                 >
               </dd>
             </div>
             @if (c.creadoEn) {
               <div>
-                <dt>Solicitud</dt>
+                <dt>{{ 'Solicitud' | t }}</dt>
                 <dd>{{ c.creadoEn | fechaExacta }}</dd>
               </div>
             }
           </dl>
           @if (c.motivoRechazo) {
-            <p class="motivo">Motivo de rechazo: {{ c.motivoRechazo }}</p>
+            <p class="motivo">{{ 'Motivo de rechazo:' | t }} {{ c.motivoRechazo }}</p>
           }
         </div>
         <div class="solicitud__acciones">
@@ -79,7 +79,7 @@
               (click)="validar(c)"
               [disabled]="procesando() === c.id"
             >
-              ✔ Validar
+              {{ '✔ Validar' | t }}
             </button>
           }
           @if (c.estado !== 'RECHAZADA') {
@@ -89,17 +89,17 @@
               (click)="abrirRechazo(c)"
               [disabled]="procesando() === c.id"
             >
-              ✖ Rechazar
+              {{ '✖ Rechazar' | t }}
             </button>
           }
           <label class="plan">
-            <span>Plan</span>
+            <span>{{ 'Plan' | t }}</span>
             <select
               [ngModel]="c.plan"
               (ngModelChange)="cambiarPlan(c, $event)"
               [disabled]="procesando() === c.id"
             >
-              <option value="GRATIS">Gratis</option>
+              <option value="GRATIS">{{ 'Gratis' | t }}</option>
               <option value="PREMIUM">Premium</option>
             </select>
           </label>
@@ -108,33 +108,38 @@
     } @empty {
       <app-empty-state
         icono="🏪"
-        titulo="No hay comercios en esta lista"
+        [titulo]="'No hay comercios en esta lista' | t"
         [texto]="filtro() === 'PENDIENTE' ? '¡Al día! No hay solicitudes por revisar.' : undefined"
       />
     }
   </div>
 }
 
-<app-dialogo titulo="Rechazar comercio" [abierto]="!!aRechazar()" (cerrar)="aRechazar.set(null)">
+<app-dialogo
+  [titulo]="'Rechazar comercio' | t"
+  [abierto]="!!aRechazar()"
+  (cerrar)="aRechazar.set(null)"
+>
   @if (aRechazar(); as c) {
     <p>
-      Indica el motivo. <strong>{{ c.nombre }}</strong> lo verá en sus notificaciones.
+      {{ 'Indica el motivo.' | t }} <strong>{{ c.nombre }}</strong>
+      {{ 'lo verá en sus notificaciones.' | t }}
     </p>
     <div class="motivos">
       @for (m of motivosRapidos; track m) {
-        <button type="button" class="chip" (click)="motivo.set(m)">{{ m }}</button>
+        <button type="button" class="chip" (click)="motivo.set(m)">{{ m | t }}</button>
       }
     </div>
     <textarea
       rows="3"
       [ngModel]="motivo()"
       (ngModelChange)="motivo.set($event)"
-      placeholder="Motivo del rechazo"
-      aria-label="Motivo del rechazo"
+      [placeholder]="'Motivo del rechazo' | t"
+      [attr.aria-label]="'Motivo del rechazo' | t"
     ></textarea>
     <div class="dlg-acciones">
       <button type="button" class="btn btn--secundario" (click)="aRechazar.set(null)">
-        Cancelar
+        {{ 'Cancelar' | t }}
       </button>
       <button
         type="button"
@@ -142,7 +147,7 @@
         (click)="confirmarRechazo()"
         [disabled]="!motivo().trim()"
       >
-        Rechazar
+        {{ 'Rechazar' | t }}
       </button>
     </div>
   }

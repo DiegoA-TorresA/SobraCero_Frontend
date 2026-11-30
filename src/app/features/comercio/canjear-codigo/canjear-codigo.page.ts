@@ -6,6 +6,7 @@ import { ReservaVista } from '@core/models';
 import { mensajeDeError } from '@core/utils/errores';
 import { SolesPipe } from '@shared/pipes/soles.pipe';
 import { PageHeaderComponent } from '@shared/ui/page-header.component';
+import { TPipe } from '@shared/pipes/t.pipe';
 
 /**
  * PARTE 4 · US09 — El comercio confirma el recojo con el código de reserva del consumidor.
@@ -13,7 +14,7 @@ import { PageHeaderComponent } from '@shared/ui/page-header.component';
  */
 @Component({
   selector: 'app-canjear-codigo-page',
-  imports: [FormsModule, PageHeaderComponent, SolesPipe],
+  imports: [TPipe, FormsModule, PageHeaderComponent, SolesPipe],
   templateUrl: './canjear-codigo.page.html',
   styleUrl: './canjear-codigo.page.scss',
 })

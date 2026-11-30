@@ -3,15 +3,18 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { SesionService } from '@core/auth/sesion.service';
 import { NotificadorService } from '@core/utils/notificador.service';
+import { TPipe } from '@shared/pipes/t.pipe';
+import { I18nService } from '@core/i18n/i18n.service';
 
 /** TS01 — Inicio de sesión con JWT. Redirige al inicio del rol o a la URL ?volver=. */
 @Component({
   selector: 'app-login-page',
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [TPipe, ReactiveFormsModule, RouterLink],
   templateUrl: './login.page.html',
   styleUrl: '../auth-form.scss',
 })
 export class LoginPage {
+  private readonly i18nTxt = inject(I18nService);
   private readonly fb = inject(FormBuilder);
   private readonly sesion = inject(SesionService);
   private readonly router = inject(Router);
@@ -46,7 +49,7 @@ export class LoginPage {
     this.enviando.set(true);
     this.sesion.login(this.form.getRawValue()).subscribe({
       next: (r) => {
-        this.notificador.exito(`¡Hola, ${r.usuario.nombre}!`);
+        this.notificador.exito(this.i18nTxt.f('¡Hola, {nombre}!', { nombre: r.usuario.nombre }));
         const volver = this.route.snapshot.queryParamMap.get('volver');
         this.router.navigateByUrl(
           volver && volver.startsWith('/') ? volver : this.sesion.rutaInicio(),

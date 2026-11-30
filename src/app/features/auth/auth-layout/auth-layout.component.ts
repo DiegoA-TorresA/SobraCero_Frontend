@@ -1,24 +1,29 @@
 import { Component } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
+import { TPipe } from '@shared/pipes/t.pipe';
 
 /** Marco de las pantallas de login y registro: panel de marca + tarjeta del formulario. */
 @Component({
   selector: 'app-auth-layout',
-  imports: [RouterOutlet, RouterLink],
+  imports: [TPipe, RouterOutlet, RouterLink],
   template: `
     <div class="al">
       <aside class="al__marca">
-        <a routerLink="/" class="al__logo">🍃 Sobra<strong>Cero</strong></a>
-        <h2>Lo que sobra hoy, alimenta a alguien.</h2>
-        <p>Compra excedentes con descuento o recíbelos como donación. Nada se pierde.</p>
+        <a routerLink="/" class="al__logo">{{ '🍃 Sobra' | t }}<strong>Cero</strong></a>
+        <h2>{{ 'Lo que sobra hoy, alimenta a alguien.' | t }}</h2>
+        <p>
+          {{ 'Compra excedentes con descuento o recíbelos como donación. Nada se pierde.' | t }}
+        </p>
         <ul>
-          <li>🛒 Ahorra hasta 60% en comida en buen estado</li>
-          <li>🤝 Lo no vendido se dona automáticamente</li>
-          <li>🌱 Mide los kilos rescatados y el CO₂ evitado</li>
+          <li>{{ '🛒 Ahorra hasta 60% en comida en buen estado' | t }}</li>
+          <li>{{ '🤝 Lo no vendido se dona automáticamente' | t }}</li>
+          <li>{{ '🌱 Mide los kilos rescatados y el CO₂ evitado' | t }}</li>
         </ul>
       </aside>
       <main class="al__form">
-        <a routerLink="/" class="al__logo al__logo--movil">🍃 Sobra<strong>Cero</strong></a>
+        <a routerLink="/" class="al__logo al__logo--movil"
+          >{{ '🍃 Sobra' | t }}<strong>Cero</strong></a
+        >
         <router-outlet />
       </main>
     </div>

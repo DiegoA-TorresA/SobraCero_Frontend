@@ -3,11 +3,12 @@ import { DonacionVista } from '@core/models';
 import { FechaExactaPipe } from '@shared/pipes/fecha-exacta.pipe';
 import { KgPipe } from '@shared/pipes/kg.pipe';
 import { EstadoBadgeComponent } from '@shared/ui/estado-badge.component';
+import { TPipe } from '@shared/pipes/t.pipe';
 
 /** Tarjeta de una donación: qué es, cuánto pesa, dónde recogerla y hasta cuándo. Las acciones van proyectadas. */
 @Component({
   selector: 'app-tarjeta-donacion',
-  imports: [EstadoBadgeComponent, KgPipe, FechaExactaPipe],
+  imports: [TPipe, EstadoBadgeComponent, KgPipe, FechaExactaPipe],
   template: `
     <article class="td">
       <div class="td__info">
@@ -16,7 +17,7 @@ import { EstadoBadgeComponent } from '@shared/ui/estado-badge.component';
           <app-estado-badge [estado]="d().estado" />
         </div>
         <p class="td__peso">
-          {{ d().categoria }} · <strong>{{ d().pesoKg | kg }}</strong>
+          {{ d().categoria | t }} · <strong>{{ d().pesoKg | kg }}</strong>
         </p>
         <p>
           🏪 {{ d().comercioNombre }}
@@ -41,14 +42,14 @@ import { EstadoBadgeComponent } from '@shared/ui/estado-badge.component';
             "
             target="_blank"
             rel="noopener"
-            >Cómo llegar ↗</a
+            >{{ 'Cómo llegar ↗' | t }}</a
           >
         </p>
         @if (d().estado === 'COMPLETADA' && d().completadaEn) {
-          <p class="td__meta">✔ Recogida {{ d().completadaEn | fechaExacta }}</p>
+          <p class="td__meta">{{ '✔ Recogida' | t }} {{ d().completadaEn | fechaExacta }}</p>
         } @else {
           <p class="td__recojo">
-            ⏰ Recojo {{ d().recojoDesde | fechaExacta }} –
+            {{ '⏰ Recojo' | t }} {{ d().recojoDesde | fechaExacta }} –
             {{ d().recojoHasta | fechaExacta: 'hora' }}
           </p>
         }

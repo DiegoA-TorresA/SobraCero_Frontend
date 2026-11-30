@@ -5,6 +5,7 @@ import { RouterLink } from '@angular/router';
 import { ImpactoApiService } from '@core/api';
 import { ContadorAnimadoComponent } from './contador-animado.component';
 import { SeccionTituloComponent } from './seccion-titulo.component';
+import { TPipe } from '@shared/pipes/t.pipe';
 
 /**
  * US20 (vista pública) — Cifras en vivo de GET /api/impacto/plataforma.
@@ -12,40 +13,42 @@ import { SeccionTituloComponent } from './seccion-titulo.component';
  */
 @Component({
   selector: 'app-impacto-resumen',
-  imports: [RevelarDirective, RouterLink, ContadorAnimadoComponent, SeccionTituloComponent],
+  imports: [TPipe, RevelarDirective, RouterLink, ContadorAnimadoComponent, SeccionTituloComponent],
   template: `
     @if (impacto.value(); as i) {
       <section class="ir" id="impacto" aria-labelledby="ir-titulo">
         <div class="contenedor">
           <app-seccion-titulo
             idTitulo="ir-titulo"
-            eyebrow="Impacto en vivo"
-            titulo="Lo que ya rescatamos juntos"
+            [eyebrow]="'Impacto en vivo' | t"
+            [titulo]="'Lo que ya rescatamos juntos' | t"
           />
           <dl class="ir__grid" appRevelar="grupo">
             <div class="m m--principal">
-              <dt>Kilos rescatados</dt>
+              <dt>{{ 'Kilos rescatados' | t }}</dt>
               <dd>
                 <app-contador-animado [valor]="i.rescatadoKg" [decimales]="1" /> <small>kg</small>
               </dd>
             </div>
             <div class="m">
-              <dt>CO₂ evitado</dt>
+              <dt>{{ 'CO₂ evitado' | t }}</dt>
               <dd>
                 <app-contador-animado [valor]="i.co2EvitadoKg" [decimales]="1" /> <small>kg</small>
               </dd>
             </div>
             <div class="m">
-              <dt>Comercios activos</dt>
+              <dt>{{ 'Comercios activos' | t }}</dt>
               <dd><app-contador-animado [valor]="i.comerciosActivos" /></dd>
             </div>
             <div class="m">
-              <dt>Organizaciones sociales</dt>
+              <dt>{{ 'Organizaciones sociales' | t }}</dt>
               <dd><app-contador-animado [valor]="i.organizacionesActivas" /></dd>
             </div>
           </dl>
           @if (conEnlace()) {
-            <p class="ir__mas"><a routerLink="/nuestro-impacto">Ver el detalle del impacto →</a></p>
+            <p class="ir__mas">
+              <a routerLink="/nuestro-impacto">{{ 'Ver el detalle del impacto →' | t }}</a>
+            </p>
           }
         </div>
       </section>

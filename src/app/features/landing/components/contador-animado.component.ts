@@ -1,12 +1,14 @@
 import { Component, effect, input, signal } from '@angular/core';
+import { TPipe } from '@shared/pipes/t.pipe';
 
 /**
  * Número que sube de 0 al valor con una animación corta.
  * Respeta "prefers-reduced-motion". <app-contador-animado [valor]="1234.5" [decimales]="1" />
  */
 @Component({
+  imports: [TPipe],
   selector: 'app-contador-animado',
-  template: `{{ texto() }}`,
+  template: `{{ texto() | t }}`,
 })
 export class ContadorAnimadoComponent {
   readonly valor = input.required<number>();

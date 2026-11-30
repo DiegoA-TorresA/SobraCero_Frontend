@@ -1,14 +1,16 @@
 import { Component, input } from '@angular/core';
+import { TPipe } from '@shared/pipes/t.pipe';
 
 /** Encabezado de página: <app-page-header titulo="Mis ofertas" subtitulo="..."> [acciones] </app-page-header> */
 @Component({
+  imports: [TPipe],
   selector: 'app-page-header',
   template: `
     <header class="ph">
       <div>
-        <h1>{{ titulo() }}</h1>
+        <h1>{{ titulo() | t }}</h1>
         @if (subtitulo()) {
-          <p class="texto-suave">{{ subtitulo() }}</p>
+          <p class="texto-suave">{{ subtitulo() | t }}</p>
         }
       </div>
       <div class="ph__acciones"><ng-content /></div>

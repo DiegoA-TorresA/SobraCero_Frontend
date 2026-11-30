@@ -2,27 +2,31 @@ import { RevelarDirective } from '@shared/ui/revelar.directive';
 import { Component } from '@angular/core';
 import { CIFRAS_PROBLEMA } from '../data/contenido-landing';
 import { SeccionTituloComponent } from './seccion-titulo.component';
+import { TPipe } from '@shared/pipes/t.pipe';
 
 /** Contexto del problema con las cifras del informe. */
 @Component({
   selector: 'app-problema',
-  imports: [RevelarDirective, SeccionTituloComponent],
+  imports: [TPipe, RevelarDirective, SeccionTituloComponent],
   template: `
     <section class="pr" aria-labelledby="pr-titulo">
       <div class="contenedor">
         <app-seccion-titulo
           claro
           idTitulo="pr-titulo"
-          eyebrow="El problema"
-          titulo="El Perú bota comida mientras 3 de cada 10 personas no acceden a ella"
-          bajada="Gran parte se pierde en la distribución: alimento ya listo, a pocos metros del consumidor, que se descarta solo por acercarse a su fecha límite."
+          [eyebrow]="'El problema' | t"
+          [titulo]="'El Perú bota comida mientras 3 de cada 10 personas no acceden a ella' | t"
+          [bajada]="
+            'Gran parte se pierde en la distribución: alimento ya listo, a pocos metros del consumidor, que se descarta solo por acercarse a su fecha límite.'
+              | t
+          "
         />
         <ul class="pr__cifras" appRevelar="grupo">
           @for (c of cifras; track c.valor) {
             <li>
-              <p class="pr__valor">{{ c.valor }}</p>
-              <p class="pr__texto">{{ c.texto }}</p>
-              <p class="pr__fuente">{{ c.fuente }}</p>
+              <p class="pr__valor">{{ c.valor | t }}</p>
+              <p class="pr__texto">{{ c.texto | t }}</p>
+              <p class="pr__fuente">{{ c.fuente | t }}</p>
             </li>
           }
         </ul>

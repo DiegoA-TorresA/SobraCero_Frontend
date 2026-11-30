@@ -12,6 +12,7 @@ import { EstadoBadgeComponent } from '@shared/ui/estado-badge.component';
 import { PageHeaderComponent } from '@shared/ui/page-header.component';
 import { SpinnerComponent } from '@shared/ui/spinner.component';
 import { AvisoCuentaComponent } from '../components/aviso-cuenta.component';
+import { TPipe } from '@shared/pipes/t.pipe';
 
 type Periodo = 'hoy' | '7' | '30' | 'todo';
 
@@ -22,6 +23,7 @@ type Periodo = 'hoy' | '7' | '30' | 'todo';
 @Component({
   selector: 'app-mis-ofertas-page',
   imports: [
+    TPipe,
     FormsModule,
     RouterLink,
     PageHeaderComponent,

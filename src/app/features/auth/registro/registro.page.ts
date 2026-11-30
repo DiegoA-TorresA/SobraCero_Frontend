@@ -7,6 +7,7 @@ import { RegistroRequest, Rol } from '@core/models';
 import { Coordenadas } from '@core/utils/geolocalizacion';
 import { NotificadorService } from '@core/utils/notificador.service';
 import { MapaSelectorComponent } from '@shared/ui/mapa-selector.component';
+import { TPipe } from '@shared/pipes/t.pipe';
 
 type RolRegistrable = Exclude<Rol, 'ADMINISTRADOR'>;
 
@@ -41,7 +42,7 @@ const DISTRITOS = [
  */
 @Component({
   selector: 'app-registro-page',
-  imports: [ReactiveFormsModule, RouterLink, MapaSelectorComponent],
+  imports: [TPipe, ReactiveFormsModule, RouterLink, MapaSelectorComponent],
   templateUrl: './registro.page.html',
   styleUrl: '../auth-form.scss',
 })

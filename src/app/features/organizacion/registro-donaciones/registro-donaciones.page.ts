@@ -7,8 +7,8 @@ import { KgPipe } from '@shared/pipes/kg.pipe';
 import { EmptyStateComponent } from '@shared/ui/empty-state.component';
 import { PageHeaderComponent } from '@shared/ui/page-header.component';
 import { SpinnerComponent } from '@shared/ui/spinner.component';
-
-const fechaHora = new Intl.DateTimeFormat('es-PE', { dateStyle: 'short', timeStyle: 'short' });
+import { TPipe } from '@shared/pipes/t.pipe';
+import { I18nService } from '@core/i18n/i18n.service';
 
 /**
  * PARTE 5 · US13 + US33 — Registro de donaciones recibidas (formato pensado para la Ley 30498)
@@ -16,14 +16,16 @@ const fechaHora = new Intl.DateTimeFormat('es-PE', { dateStyle: 'short', timeSty
  */
 @Component({
   selector: 'app-registro-donaciones-page',
-  imports: [PageHeaderComponent, SpinnerComponent, EmptyStateComponent, KgPipe],
+  imports: [TPipe, PageHeaderComponent, SpinnerComponent, EmptyStateComponent, KgPipe],
   template: `
     <app-page-header
-      titulo="Registro de donaciones"
-      subtitulo="Donaciones recibidas y confirmadas, listas para sustentar ante SUNAT (Ley 30498)."
+      [titulo]="'Registro de donaciones' | t"
+      [subtitulo]="
+        'Donaciones recibidas y confirmadas, listas para sustentar ante SUNAT (Ley 30498).' | t
+      "
     >
       <button type="button" class="btn btn--secundario btn--sm" (click)="filas.reload()">
-        ↻ Actualizar
+        {{ '↻ Actualizar' | t }}
       </button>
       <button
         type="button"
@@ -31,7 +33,7 @@ const fechaHora = new Intl.DateTimeFormat('es-PE', { dateStyle: 'short', timeSty
         (click)="descargar()"
         [disabled]="!filas.value()?.length"
       >
-        ⬇ Descargar CSV
+        {{ '⬇ Descargar CSV' | t }}
       </button>
     </app-page-header>
 
@@ -40,21 +42,21 @@ const fechaHora = new Intl.DateTimeFormat('es-PE', { dateStyle: 'short', timeSty
     } @else if (!filas.value()?.length) {
       <app-empty-state
         icono="📋"
-        titulo="Aún no hay donaciones registradas"
-        texto="Cada recojo que confirmes con su código se agregará automáticamente aquí."
+        [titulo]="'Aún no hay donaciones registradas' | t"
+        [texto]="'Cada recojo que confirmes con su código se agregará automáticamente aquí.' | t"
       />
     } @else {
       <dl class="resumen">
         <div>
-          <dt>Donaciones</dt>
+          <dt>{{ 'Donaciones' | t }}</dt>
           <dd>{{ totales().n }}</dd>
         </div>
         <div>
-          <dt>Kilos recibidos</dt>
+          <dt>{{ 'Kilos recibidos' | t }}</dt>
           <dd>{{ totales().kg | kg }}</dd>
         </div>
         <div>
-          <dt>Unidades</dt>
+          <dt>{{ 'Unidades' | t }}</dt>
           <dd>{{ totales().unidades }}</dd>
         </div>
       </dl>
@@ -62,14 +64,14 @@ const fechaHora = new Intl.DateTimeFormat('es-PE', { dateStyle: 'short', timeSty
         <table class="tabla">
           <thead>
             <tr>
-              <th>Fecha</th>
-              <th>Donante</th>
+              <th>{{ 'Fecha' | t }}</th>
+              <th>{{ 'Donante' | t }}</th>
               <th>RUC</th>
-              <th>Tipo de alimento</th>
-              <th>Cant.</th>
-              <th>Peso</th>
-              <th>Deducible</th>
-              <th>Código</th>
+              <th>{{ 'Tipo de alimento' | t }}</th>
+              <th>{{ 'Cant.' | t }}</th>
+              <th>{{ 'Peso' | t }}</th>
+              <th>{{ 'Deducible' | t }}</th>
+              <th>{{ 'Código' | t }}</th>
             </tr>
           </thead>
           <tbody>
@@ -78,14 +80,14 @@ const fechaHora = new Intl.DateTimeFormat('es-PE', { dateStyle: 'short', timeSty
                 <td>{{ formatear(f.fecha) }}</td>
                 <td>{{ f.donante }}</td>
                 <td>{{ f.donanteRuc ?? '—' }}</td>
-                <td>{{ f.tipoAlimento }}</td>
+                <td>{{ f.tipoAlimento | t }}</td>
                 <td>{{ f.cantidad }}</td>
                 <td>{{ f.pesoKg | kg }}</td>
                 <td>
                   @if (f.deducible) {
-                    <span class="si">Sí</span>
+                    <span class="si">{{ 'Sí' | t }}</span>
                   } @else {
-                    <span class="no">No</span>
+                    <span class="no">{{ 'No' | t }}</span>
                   }
                 </td>
                 <td class="mono">{{ f.codigo }}</td>
@@ -96,8 +98,10 @@ const fechaHora = new Intl.DateTimeFormat('es-PE', { dateStyle: 'short', timeSty
       </div>
       @if (hayNoDeducibles()) {
         <p class="aviso">
-          Tu organización aún no tiene la calificación SUNAT registrada: las donaciones no figuran
-          como deducibles para el donante.
+          {{
+            'Tu organización aún no tiene la calificación SUNAT registrada: las donaciones no figuran como deducibles para el donante.'
+              | t
+          }}
         </p>
       }
     }
@@ -153,6 +157,7 @@ const fechaHora = new Intl.DateTimeFormat('es-PE', { dateStyle: 'short', timeSty
   `,
 })
 export class RegistroDonacionesPage {
+  private readonly i18nFecha = inject(I18nService);
   private readonly api = inject(DonacionesApiService);
   protected readonly filas = rxResource({ stream: () => this.api.registro() });
   protected readonly totales = computed(() => {
@@ -169,7 +174,10 @@ export class RegistroDonacionesPage {
   );
 
   formatear(iso: string): string {
-    return fechaHora.format(aDate(iso));
+    return new Intl.DateTimeFormat(this.i18nFecha.locale(), {
+      dateStyle: 'short',
+      timeStyle: 'short',
+    }).format(aDate(iso));
   }
 
   descargar(): void {

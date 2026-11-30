@@ -1,19 +1,21 @@
 import { Component, inject } from '@angular/core';
 import { NotificadorService } from '@core/utils/notificador.service';
+import { TPipe } from '@shared/pipes/t.pipe';
 
 /** Contenedor de toasts. Se coloca una sola vez en el App/layout. */
 @Component({
+  imports: [TPipe],
   selector: 'app-toasts',
   template: `
     <div class="toasts" aria-live="polite">
       @for (t of notificador.toasts(); track t.id) {
         <div class="toast" [class]="'toast toast--' + t.tipo" role="status">
-          <span>{{ t.mensaje }}</span>
+          <span>{{ t.mensaje | t }}</span>
           <button
             type="button"
             class="toast__cerrar"
             (click)="notificador.cerrar(t.id)"
-            aria-label="Cerrar"
+            [attr.aria-label]="'Cerrar' | t"
           >
             ×
           </button>

@@ -1,14 +1,16 @@
 import { Component, input } from '@angular/core';
+import { TPipe } from '@shared/pipes/t.pipe';
 
 /** Estado vacío: <app-empty-state icono="🥐" titulo="Aún no hay ofertas" texto="..."> [botón] </app-empty-state> */
 @Component({
+  imports: [TPipe],
   selector: 'app-empty-state',
   template: `
     <div class="vacio">
       <div class="vacio__icono" aria-hidden="true">{{ icono() }}</div>
-      <h2>{{ titulo() }}</h2>
+      <h2>{{ titulo() | t }}</h2>
       @if (texto()) {
-        <p class="texto-suave">{{ texto() }}</p>
+        <p class="texto-suave">{{ texto() | t }}</p>
       }
       <ng-content />
     </div>

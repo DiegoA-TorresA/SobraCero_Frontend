@@ -7,6 +7,7 @@ import { FechaExactaPipe } from '@shared/pipes/fecha-exacta.pipe';
 import { PageHeaderComponent } from '@shared/ui/page-header.component';
 import { SpinnerComponent } from '@shared/ui/spinner.component';
 import { BannerPremiumComponent } from '../components/banner-premium.component';
+import { TPipe } from '@shared/pipes/t.pipe';
 
 const MIN_DIAS = 15;
 
@@ -17,6 +18,7 @@ const MIN_DIAS = 15;
 @Component({
   selector: 'app-prediccion-page',
   imports: [
+    TPipe,
     RouterLink,
     PageHeaderComponent,
     SpinnerComponent,

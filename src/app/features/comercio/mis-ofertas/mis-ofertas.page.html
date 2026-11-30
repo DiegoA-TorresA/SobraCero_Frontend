@@ -1,30 +1,33 @@
-<app-page-header titulo="Mis ofertas" subtitulo="Tu historial de ventas y donaciones.">
-  <a class="btn btn--primario" routerLink="/comercio/publicar">+ Publicar oferta</a>
+<app-page-header
+  [titulo]="'Mis ofertas' | t"
+  [subtitulo]="'Tu historial de ventas y donaciones.' | t"
+>
+  <a class="btn btn--primario" routerLink="/comercio/publicar">{{ '+ Publicar oferta' | t }}</a>
 </app-page-header>
 
 <app-aviso-cuenta [comercio]="comercio.value()" />
 
 <dl class="resumen">
   <div>
-    <dt>Ofertas</dt>
+    <dt>{{ 'Ofertas' | t }}</dt>
     <dd>{{ resumen().publicadas }}</dd>
   </div>
   <div>
-    <dt>Activas ahora</dt>
+    <dt>{{ 'Activas ahora' | t }}</dt>
     <dd>{{ resumen().activas }}</dd>
   </div>
   <div>
-    <dt>Unidades reservadas</dt>
+    <dt>{{ 'Unidades reservadas' | t }}</dt>
     <dd>{{ resumen().vendidas }}</dd>
   </div>
   <div>
-    <dt>Ventas</dt>
+    <dt>{{ 'Ventas' | t }}</dt>
     <dd>{{ resumen().ingresos | soles }}</dd>
   </div>
 </dl>
 
 <div class="filtros">
-  <div class="chips" role="group" aria-label="Filtrar por estado">
+  <div class="chips" role="group" [attr.aria-label]="'Filtrar por estado' | t">
     @for (e of estados; track e.valor) {
       <button
         type="button"
@@ -32,17 +35,17 @@
         [class.chip--activo]="estado() === e.valor"
         (click)="estado.set(e.valor)"
       >
-        {{ e.texto }}
+        {{ e.texto | t }}
       </button>
     }
   </div>
   <label class="periodo">
-    <span class="visually-hidden">Periodo</span>
+    <span class="visually-hidden">{{ 'Periodo' | t }}</span>
     <select [ngModel]="periodo()" (ngModelChange)="periodo.set($event)">
-      <option value="hoy">Hoy</option>
-      <option value="7">Últimos 7 días</option>
-      <option value="30">Últimos 30 días</option>
-      <option value="todo">Todo el historial</option>
+      <option value="hoy">{{ 'Hoy' | t }}</option>
+      <option value="7">{{ 'Últimos 7 días' | t }}</option>
+      <option value="30">{{ 'Últimos 30 días' | t }}</option>
+      <option value="todo">{{ 'Todo el historial' | t }}</option>
     </select>
   </label>
 </div>
@@ -52,22 +55,22 @@
 } @else if (filtradas().length === 0) {
   <app-empty-state
     icono="🥖"
-    titulo="No hay ofertas en este filtro"
-    texto="Publica lo que te sobró hoy y empieza a recuperar costos."
+    [titulo]="'No hay ofertas en este filtro' | t"
+    [texto]="'Publica lo que te sobró hoy y empieza a recuperar costos.' | t"
   >
-    <a class="btn btn--primario" routerLink="/comercio/publicar">Publicar oferta</a>
+    <a class="btn btn--primario" routerLink="/comercio/publicar">{{ 'Publicar oferta' | t }}</a>
   </app-empty-state>
 } @else {
   <div class="tabla-scroll tarjeta tabla-caja">
     <table class="tabla">
       <thead>
         <tr>
-          <th>Producto</th>
-          <th>Estado</th>
-          <th>Reservadas</th>
-          <th>Precio</th>
-          <th>Recojo</th>
-          <th>Vence</th>
+          <th>{{ 'Producto' | t }}</th>
+          <th>{{ 'Estado' | t }}</th>
+          <th>{{ 'Reservadas' | t }}</th>
+          <th>{{ 'Precio' | t }}</th>
+          <th>{{ 'Recojo' | t }}</th>
+          <th>{{ 'Vence' | t }}</th>
         </tr>
       </thead>
       <tbody>
@@ -75,7 +78,7 @@
           <tr>
             <td>
               <strong>{{ o.titulo }}</strong
-              ><br /><span class="texto-suave">{{ o.categoria }}</span>
+              ><br /><span class="texto-suave">{{ o.categoria | t }}</span>
             </td>
             <td><app-estado-badge [estado]="o.estado" /></td>
             <td>

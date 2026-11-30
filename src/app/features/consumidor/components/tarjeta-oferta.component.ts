@@ -5,6 +5,7 @@ import { minutosHasta } from '@core/utils/fechas';
 import { FechaExactaPipe } from '@shared/pipes/fecha-exacta.pipe';
 import { PorcentajeDescuentoPipe } from '@shared/pipes/porcentaje-descuento.pipe';
 import { SolesPipe } from '@shared/pipes/soles.pipe';
+import { TPipe } from '@shared/pipes/t.pipe';
 
 const EMOJI_CATEGORIA: Record<string, string> = {
   Panadería: '🥖',
@@ -19,7 +20,7 @@ const EMOJI_CATEGORIA: Record<string, string> = {
 /** Tarjeta de resultado (Searching Systems): comercio, precio con descuento, vencimiento exacto y distancia. */
 @Component({
   selector: 'app-tarjeta-oferta',
-  imports: [RouterLink, SolesPipe, FechaExactaPipe, PorcentajeDescuentoPipe],
+  imports: [TPipe, RouterLink, SolesPipe, FechaExactaPipe, PorcentajeDescuentoPipe],
   template: `
     <a class="to" [class.to--activa]="activa()" [routerLink]="['/consumidor/ofertas', oferta().id]">
       <div class="to__foto" aria-hidden="true">{{ emoji() }}</div>
@@ -35,10 +36,10 @@ const EMOJI_CATEGORIA: Record<string, string> = {
         <p class="to__precio">
           <strong>{{ oferta().precioDescuento | soles }}</strong>
           <s>{{ oferta().precioOriginal | soles }}</s>
-          <span class="to__quedan">· quedan {{ oferta().cantidad }}</span>
+          <span class="to__quedan">{{ '· quedan' | t }} {{ oferta().cantidad }}</span>
         </p>
         <p class="to__recojo" [class.to__recojo--urgente]="urgente()">
-          ⏰ Recojo hasta {{ oferta().recojoHasta | fechaExacta }}
+          {{ '⏰ Recojo hasta' | t }} {{ oferta().recojoHasta | fechaExacta }}
         </p>
       </div>
     </a>

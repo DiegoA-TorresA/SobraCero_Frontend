@@ -1,24 +1,24 @@
 <section class="tarjeta af">
-  <h1>Inicia sesión</h1>
-  <p class="texto-suave">Ingresa para reservar, publicar o recoger donaciones.</p>
+  <h1>{{ 'Inicia sesión' | t }}</h1>
+  <p class="texto-suave">{{ 'Ingresa para reservar, publicar o recoger donaciones.' | t }}</p>
 
   <form [formGroup]="form" (ngSubmit)="enviar()" novalidate>
     <div class="campo">
-      <label for="correo">Correo</label>
+      <label for="correo">{{ 'Correo' | t }}</label>
       <input
         id="correo"
         type="email"
         formControlName="correo"
         autocomplete="email"
-        placeholder="tucorreo@ejemplo.pe"
+        [placeholder]="'tucorreo@ejemplo.pe' | t"
       />
       @if (form.controls.correo.touched && form.controls.correo.invalid) {
-        <small class="error">Ingresa un correo válido.</small>
+        <small class="error">{{ 'Ingresa un correo válido.' | t }}</small>
       }
     </div>
 
     <div class="campo">
-      <label for="clave">Contraseña</label>
+      <label for="clave">{{ 'Contraseña' | t }}</label>
       <div class="con-accion">
         <input
           id="clave"
@@ -27,27 +27,30 @@
           autocomplete="current-password"
         />
         <button type="button" class="enlace" (click)="verClave.set(!verClave())">
-          {{ verClave() ? 'Ocultar' : 'Ver' }}
+          {{ (verClave() ? 'Ocultar' : 'Ver') | t }}
         </button>
       </div>
       @if (form.controls.clave.touched && form.controls.clave.invalid) {
-        <small class="error">La contraseña es obligatoria.</small>
+        <small class="error">{{ 'La contraseña es obligatoria.' | t }}</small>
       }
     </div>
 
     <button type="submit" class="btn btn--primario btn--bloque" [disabled]="enviando()">
-      {{ enviando() ? 'Ingresando…' : 'Ingresar' }}
+      {{ (enviando() ? 'Ingresando…' : 'Ingresar') | t }}
     </button>
   </form>
 
-  <p class="af__pie">¿No tienes cuenta? <a routerLink="/autenticacion/registro">Regístrate</a></p>
+  <p class="af__pie">
+    {{ '¿No tienes cuenta?' | t }}
+    <a routerLink="/autenticacion/registro">{{ 'Regístrate' | t }}</a>
+  </p>
 
   <details class="demo">
-    <summary>Cuentas de demostración</summary>
+    <summary>{{ 'Cuentas de demostración' | t }}</summary>
     <div class="demo__lista">
       @for (c of cuentasDemo; track c.correo) {
         <button type="button" class="btn btn--secundario btn--sm" (click)="usarDemo(c)">
-          {{ c.rol }}
+          {{ c.rol | t }}
         </button>
       }
     </div>

@@ -11,6 +11,7 @@ import { SpinnerComponent } from '@shared/ui/spinner.component';
 import { GuiaConsumidorComponent } from '../components/guia-consumidor.component';
 import { MapaOfertasComponent } from '../components/mapa-ofertas.component';
 import { TarjetaOfertaComponent } from '../components/tarjeta-oferta.component';
+import { TPipe } from '@shared/pipes/t.pipe';
 
 type FranjaRecojo = 'todas' | 'tarde' | 'noche';
 type OrdenOfertas = 'distancia' | 'precio' | 'descuento' | 'cierre';
@@ -30,6 +31,7 @@ function normalizarTexto(texto: string): string {
 @Component({
   selector: 'app-ofertas-cercanas-page',
   imports: [
+    TPipe,
     FormsModule,
     PageHeaderComponent,
     SpinnerComponent,

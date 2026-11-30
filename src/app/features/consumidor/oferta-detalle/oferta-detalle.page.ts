@@ -24,6 +24,8 @@ import { PorcentajeDescuentoPipe } from '@shared/pipes/porcentaje-descuento.pipe
 import { SolesPipe } from '@shared/pipes/soles.pipe';
 import { SpinnerComponent } from '@shared/ui/spinner.component';
 import { lanzarCelebracion } from '@shared/ui/celebracion';
+import { TPipe } from '@shared/pipes/t.pipe';
+import { I18nService } from '@core/i18n/i18n.service';
 
 interface OpcionPago {
   valor: MetodoPago;
@@ -52,6 +54,7 @@ const FACTOR_CO2_POR_KG = 2.5;
 @Component({
   selector: 'app-oferta-detalle-page',
   imports: [
+    TPipe,
     RouterLink,
     SpinnerComponent,
     SolesPipe,
@@ -63,6 +66,7 @@ const FACTOR_CO2_POR_KG = 2.5;
   styleUrl: './oferta-detalle.page.scss',
 })
 export class OfertaDetallePage {
+  private readonly i18nTxt = inject(I18nService);
   private readonly ofertasApi = inject(OfertasApiService);
   private readonly reservasApi = inject(ReservasApiService);
   private readonly notificador = inject(NotificadorService);
@@ -168,7 +172,7 @@ export class OfertaDetallePage {
     navigator.clipboard?.writeText(codigo).then(
       () => {
         this.copiado.set(true);
-        this.notificador.info(`Código ${codigo} copiado`);
+        this.notificador.info(this.i18nTxt.f('Código {codigo} copiado', { codigo }));
         setTimeout(() => this.copiado.set(false), 2500);
       },
       () => {},

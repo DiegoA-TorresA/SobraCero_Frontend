@@ -22,7 +22,7 @@
         type="button"
         class="pp__cerrar"
         (click)="cerrar()"
-        aria-label="Cerrar perfil"
+        [attr.aria-label]="'Cerrar perfil' | t"
         autofocus
       >
         ×
@@ -33,7 +33,7 @@
         <h2 id="pp-nombre" class="pp__nombre">{{ sesion.usuario()?.nombre }}</h2>
         <p class="pp__correo">{{ sesion.usuario()?.correo }}</p>
         <div class="pp__chips">
-          <span class="pp__rol">{{ nombreRol() }}</span>
+          <span class="pp__rol">{{ nombreRol() | t }}</span>
           @if (estadoCuenta(); as e) {
             <app-estado-badge [estado]="e" />
           }
@@ -43,11 +43,11 @@
 
     <div class="pp__cuerpo">
       @if (resumen(); as r) {
-        <p class="pp__bio">{{ r.bio }}</p>
+        <p class="pp__bio">{{ r.bio | t }}</p>
         <dl class="pp__stats">
           @for (s of r.estadisticas; track s.etiqueta) {
             <div class="pp__stat">
-              <dt>{{ s.etiqueta }}</dt>
+              <dt>{{ s.etiqueta | t }}</dt>
               <dd>{{ s.valor }}</dd>
             </div>
           }
@@ -56,14 +56,14 @@
           <dl class="pp__datos">
             @for (d of r.datos; track d.etiqueta) {
               <div>
-                <dt>{{ d.etiqueta }}</dt>
-                <dd>{{ d.valor }}</dd>
+                <dt>{{ d.etiqueta | t }}</dt>
+                <dd>{{ d.valor | t }}</dd>
               </div>
             }
           </dl>
         }
       } @else if (cargando()) {
-        <div class="pp__esqueleto" aria-label="Cargando perfil">
+        <div class="pp__esqueleto" [attr.aria-label]="'Cargando perfil' | t">
           <span></span><span></span><span></span>
         </div>
       }
@@ -77,8 +77,10 @@
       >
         <span class="pp__tema-icono" aria-hidden="true">{{ tema.oscuro() ? '🌙' : '☀️' }}</span>
         <span class="pp__tema-texto">
-          <span class="pp__tema-titulo">Modo oscuro</span>
-          <span class="pp__tema-estado">{{ tema.oscuro() ? 'Activado' : 'Desactivado' }}</span>
+          <span class="pp__tema-titulo">{{ 'Modo oscuro' | t }}</span>
+          <span class="pp__tema-estado">{{
+            (tema.oscuro() ? 'Activado' : 'Desactivado') | t
+          }}</span>
         </span>
         <span class="pp__interruptor" aria-hidden="true"></span>
       </button>
@@ -87,16 +89,16 @@
           class="btn btn--primario btn--bloque"
           [routerLink]="sesion.rutaInicio()"
           (click)="cerrar()"
-          >Ir a mi panel</a
+          >{{ 'Ir a mi panel' | t }}</a
         >
         <a class="btn btn--secundario btn--bloque" routerLink="/notificaciones" (click)="cerrar()">
-          Notificaciones
+          {{ 'Notificaciones' | t }}
           @if (notificacionesSinLeer() > 0) {
             <span class="pp__contador">{{ notificacionesSinLeer() }}</span>
           }
         </a>
         <button type="button" class="btn btn--peligro btn--bloque" (click)="cerrarSesion()">
-          Cerrar sesión
+          {{ 'Cerrar sesión' | t }}
         </button>
       </div>
     </div>

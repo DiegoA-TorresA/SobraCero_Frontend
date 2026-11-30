@@ -1,19 +1,19 @@
-<nav class="migas" aria-label="Pasos de la reserva">
-  <a routerLink="/consumidor/ofertas">Ofertas</a>
+<nav class="migas" [attr.aria-label]="'Pasos de la reserva' | t">
+  <a routerLink="/consumidor/ofertas">{{ 'Ofertas' | t }}</a>
   <span aria-hidden="true">›</span>
-  <span [class.actual]="paso() === 'oferta'">Detalle</span>
+  <span [class.actual]="paso() === 'oferta'">{{ 'Detalle' | t }}</span>
   <span aria-hidden="true">›</span>
-  <span [class.actual]="paso() === 'pago'">Pago</span>
+  <span [class.actual]="paso() === 'pago'">{{ 'Pago' | t }}</span>
   <span aria-hidden="true">›</span>
-  <span [class.actual]="paso() === 'listo'">Código</span>
+  <span [class.actual]="paso() === 'listo'">{{ 'Código' | t }}</span>
 </nav>
 
 @if (oferta.isLoading()) {
   <app-spinner />
 } @else if (oferta.error()) {
   <div class="tarjeta centro">
-    <p>No encontramos esta oferta. Puede que ya no esté disponible.</p>
-    <a class="btn btn--primario" routerLink="/consumidor/ofertas">Ver otras ofertas</a>
+    <p>{{ 'No encontramos esta oferta. Puede que ya no esté disponible.' | t }}</p>
+    <a class="btn btn--primario" routerLink="/consumidor/ofertas">{{ 'Ver otras ofertas' | t }}</a>
   </div>
 } @else if (oferta.value(); as o) {
   @switch (paso()) {
@@ -39,23 +39,23 @@
 
           <dl class="datos">
             <div>
-              <dt>Categoría</dt>
-              <dd>{{ o.categoria }}</dd>
+              <dt>{{ 'Categoría' | t }}</dt>
+              <dd>{{ o.categoria | t }}</dd>
             </div>
             <div>
-              <dt>Disponibles</dt>
-              <dd>{{ o.cantidad }} {{ o.cantidad === 1 ? 'unidad' : 'unidades' }}</dd>
+              <dt>{{ 'Disponibles' | t }}</dt>
+              <dd>{{ o.cantidad }} {{ (o.cantidad === 1 ? 'unidad' : 'unidades') | t }}</dd>
             </div>
             <div>
-              <dt>Peso aprox.</dt>
-              <dd>{{ o.pesoUnitarioKg | kg }} c/u</dd>
+              <dt>{{ 'Peso aprox.' | t }}</dt>
+              <dd>{{ o.pesoUnitarioKg | kg }} {{ 'c/u' | t }}</dd>
             </div>
             <div>
-              <dt>Vence</dt>
+              <dt>{{ 'Vence' | t }}</dt>
               <dd class="texto-alerta">{{ o.venceEl | fechaExacta: 'dia' }}</dd>
             </div>
             <div class="datos__ancho">
-              <dt>Ventana de recojo</dt>
+              <dt>{{ 'Ventana de recojo' | t }}</dt>
               <dd [class.texto-alerta]="minutosParaCerrar() <= 60">
                 {{ o.recojoDesde | fechaExacta }} – {{ o.recojoHasta | fechaExacta: 'hora' }}
               </dd>
@@ -64,13 +64,13 @@
 
           @if (disponible()) {
             <div class="cantidad">
-              <span>Cantidad</span>
+              <span>{{ 'Cantidad' | t }}</span>
               <div class="stepper">
                 <button
                   type="button"
                   (click)="cambiarCantidad(-1)"
                   [disabled]="cantidad() <= 1"
-                  aria-label="Quitar uno"
+                  [attr.aria-label]="'Quitar uno' | t"
                 >
                   −
                 </button>
@@ -79,22 +79,24 @@
                   type="button"
                   (click)="cambiarCantidad(1)"
                   [disabled]="cantidad() >= o.cantidad"
-                  aria-label="Agregar uno"
+                  [attr.aria-label]="'Agregar uno' | t"
                 >
                   +
                 </button>
               </div>
             </div>
             <button type="button" class="btn btn--primario btn--bloque" (click)="irAPago()">
-              Reservar por {{ total() | soles }}
+              {{ 'Reservar por' | t }} {{ total() | soles }}
             </button>
-            <p class="ahorro">Ahorras {{ ahorro() | soles }} 🎉</p>
+            <p class="ahorro">{{ 'Ahorras' | t }} {{ ahorro() | soles }} 🎉</p>
             <p class="impacto-estimado">
-              🌱 Rescatas {{ pesoTotalKg() | kg }} de comida (≈ {{ co2EvitadoKg() | kg }} de CO₂
-              evitados)
+              {{ '🌱 Rescatas' | t }} {{ pesoTotalKg() | kg }} {{ 'de comida (≈' | t }}
+              {{ co2EvitadoKg() | kg }} {{ 'de CO₂ evitados)' | t }}
             </p>
           } @else {
-            <p class="no-disponible">Esta oferta ya no está disponible para reservar.</p>
+            <p class="no-disponible">
+              {{ 'Esta oferta ya no está disponible para reservar.' | t }}
+            </p>
           }
         </div>
       </article>
@@ -102,14 +104,14 @@
 
     @case ('pago') {
       <section class="tarjeta pago">
-        <h1>Pago</h1>
+        <h1>{{ 'Pago' | t }}</h1>
         <div class="resumen">
           <span>{{ cantidad() }} × {{ o.titulo }}</span>
           <strong>{{ total() | soles }}</strong>
         </div>
 
         <fieldset class="metodos">
-          <legend>Método de pago</legend>
+          <legend>{{ 'Método de pago' | t }}</legend>
           @for (m of metodos; track m.valor) {
             <label class="metodo" [class.metodo--activo]="metodo() === m.valor">
               <input
@@ -119,7 +121,7 @@
                 [checked]="metodo() === m.valor"
                 (change)="metodo.set(m.valor)"
               />
-              <span aria-hidden="true">{{ m.icono }}</span> {{ m.nombre }}
+              <span aria-hidden="true">{{ m.icono }}</span> {{ m.nombre | t }}
             </label>
           }
         </fieldset>
@@ -135,13 +137,13 @@
             (click)="paso.set('oferta')"
             [disabled]="pagando()"
           >
-            Volver
+            {{ 'Volver' | t }}
           </button>
           <button type="button" class="btn btn--primario" (click)="pagar()" [disabled]="pagando()">
-            {{ pagando() ? 'Procesando…' : 'Pagar ' + (total() | soles) }}
+            {{ pagando() ? ('Procesando…' | t) : ('Pagar' | t) + ' ' + (total() | soles) }}
           </button>
         </div>
-        <p class="texto-suave nota">Pago de prueba: no se realiza ningún cobro real.</p>
+        <p class="texto-suave nota">{{ 'Pago de prueba: no se realiza ningún cobro real.' | t }}</p>
       </section>
     }
 
@@ -149,31 +151,37 @@
       @if (reserva(); as r) {
         <section class="tarjeta listo">
           <p class="listo__icono" aria-hidden="true">🎉</p>
-          <h1>¡Reserva confirmada!</h1>
+          <h1>{{ '¡Reserva confirmada!' | t }}</h1>
           <p>
-            Muestra este código en <strong>{{ r.comercioNombre }}</strong> para recoger tu pedido.
+            {{ 'Muestra este código en' | t }} <strong>{{ r.comercioNombre }}</strong>
+            {{ 'para recoger tu pedido.' | t }}
           </p>
           <button
             #codigoEl
             type="button"
             class="codigo"
             (click)="copiarCodigo(r.codigo)"
-            title="Copiar código"
+            [attr.title]="'Copiar código' | t"
           >
             <span>{{ r.codigo }}</span>
             <span class="codigo__ayuda">
-              {{ copiado() ? '✓ Copiado al portapapeles' : 'Toca para copiar el código' }}
+              {{ (copiado() ? '✓ Copiado al portapapeles' : 'Toca para copiar el código') | t }}
             </span>
           </button>
           <p class="texto-alerta">
-            Recoge {{ r.recojoDesde | fechaExacta }} – {{ r.recojoHasta | fechaExacta: 'hora' }}
+            {{ 'Recoge' | t }} {{ r.recojoDesde | fechaExacta }} –
+            {{ r.recojoHasta | fechaExacta: 'hora' }}
           </p>
           <p class="texto-suave">
-            Pagaste {{ r.monto | soles }} · {{ r.cantidad }} × {{ r.ofertaTitulo }}
+            {{ 'Pagaste' | t }} {{ r.monto | soles }} · {{ r.cantidad }} × {{ r.ofertaTitulo }}
           </p>
           <div class="listo__acciones">
-            <a class="btn btn--primario" routerLink="/consumidor/reservas">Ver mis reservas</a>
-            <a class="btn btn--secundario" routerLink="/consumidor/ofertas">Seguir buscando</a>
+            <a class="btn btn--primario" routerLink="/consumidor/reservas">{{
+              'Ver mis reservas' | t
+            }}</a>
+            <a class="btn btn--secundario" routerLink="/consumidor/ofertas">{{
+              'Seguir buscando' | t
+            }}</a>
           </div>
         </section>
       }

@@ -1,8 +1,10 @@
 import { Component, input } from '@angular/core';
+import { TPipe } from '@shared/pipes/t.pipe';
 
 @Component({
+  imports: [TPipe],
   selector: 'app-spinner',
-  template: `<div class="sp" role="status"><span class="sp__rueda"></span>{{ texto() }}</div>`,
+  template: `<div class="sp" role="status"><span class="sp__rueda"></span>{{ texto() | t }}</div>`,
   styles: `
     .sp {
       display: flex;

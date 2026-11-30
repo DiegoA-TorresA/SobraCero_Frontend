@@ -7,22 +7,26 @@ import {
   input,
   output,
   viewChild,
+  inject,
 } from '@angular/core';
 import * as L from 'leaflet';
 import { OfertaVista } from '@core/models';
 import { Coordenadas } from '@core/utils/geolocalizacion';
+import { TPipe } from '@shared/pipes/t.pipe';
+import { I18nService } from '@core/i18n/i18n.service';
 
 /**
  * Mapa de ofertas (Leaflet + OpenStreetMap). Un marcador con el precio por oferta,
  * tu ubicación y el círculo del radio de búsqueda.
  */
 @Component({
+  imports: [TPipe],
   selector: 'app-mapa-ofertas',
   template: `<div
     #contenedor
     class="mo"
     role="region"
-    aria-label="Mapa de ofertas cercanas"
+    [attr.aria-label]="'Mapa de ofertas cercanas' | t"
   ></div>`,
   styles: `
     :host {
@@ -60,6 +64,7 @@ import { Coordenadas } from '@core/utils/geolocalizacion';
   `,
 })
 export class MapaOfertasComponent implements AfterViewInit, OnDestroy {
+  private readonly i18nTxt = inject(I18nService);
   readonly centro = input.required<Coordenadas>();
   readonly radioKm = input(1);
   readonly ofertas = input<OfertaVista[]>([]);
@@ -121,7 +126,7 @@ export class MapaOfertasComponent implements AfterViewInit, OnDestroy {
       fillColor: '#3b82f6',
       fillOpacity: 1,
     })
-      .bindTooltip('Tú estás aquí')
+      .bindTooltip(this.i18nTxt.t('Tú estás aquí'))
       .addTo(this.mapa);
     if (this.contenedor().nativeElement.clientWidth > 0)
       this.mapa.fitBounds(this.circulo.getBounds(), { padding: [16, 16] });
@@ -138,7 +143,9 @@ export class MapaOfertasComponent implements AfterViewInit, OnDestroy {
       const primera = grupo[0];
       const desde = Math.min(...grupo.map((o) => o.precioDescuento)).toFixed(2);
       const texto =
-        grupo.length === 1 ? `S/ ${desde}` : `${grupo.length} ofertas · desde S/ ${desde}`;
+        grupo.length === 1
+          ? `S/ ${desde}`
+          : this.i18nTxt.f('{n} ofertas · desde S/ {desde}', { n: grupo.length, desde });
       const esActiva = grupo.some((o) => o.id === activa);
       const icono = L.divIcon({
         className: 'pin-precio' + (esActiva ? ' pin-precio--activo' : ''),

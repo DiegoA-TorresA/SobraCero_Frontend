@@ -1,8 +1,8 @@
 <section class="tarjeta af af--ancho">
-  <h1>Crea tu cuenta</h1>
-  <p class="texto-suave">Elige cómo vas a usar SobraCero.</p>
+  <h1>{{ 'Crea tu cuenta' | t }}</h1>
+  <p class="texto-suave">{{ 'Elige cómo vas a usar SobraCero.' | t }}</p>
 
-  <div class="roles" role="radiogroup" aria-label="Tipo de cuenta">
+  <div class="roles" role="radiogroup" [attr.aria-label]="'Tipo de cuenta' | t">
     @for (r of roles; track r.valor) {
       <button
         type="button"
@@ -13,34 +13,34 @@
         (click)="elegirRol(r.valor)"
       >
         <span class="rol__icono" aria-hidden="true">{{ r.icono }}</span>
-        <span class="rol__nombre">{{ r.nombre }}</span>
-        <span class="rol__desc">{{ r.desc }}</span>
+        <span class="rol__nombre">{{ r.nombre | t }}</span>
+        <span class="rol__desc">{{ r.desc | t }}</span>
       </button>
     }
   </div>
 
   <form [formGroup]="form" (ngSubmit)="enviar()" novalidate>
     <div class="campo">
-      <label for="nombre">{{ etiquetaNombre() }}</label>
+      <label for="nombre">{{ etiquetaNombre() | t }}</label>
       <input id="nombre" formControlName="nombre" autocomplete="name" />
       @if (form.controls.nombre.touched && form.controls.nombre.invalid) {
-        <small class="error">Este campo es obligatorio.</small>
+        <small class="error">{{ 'Este campo es obligatorio.' | t }}</small>
       }
     </div>
 
     <div class="fila">
       <div class="campo">
-        <label for="correo">Correo</label>
+        <label for="correo">{{ 'Correo' | t }}</label>
         <input id="correo" type="email" formControlName="correo" autocomplete="email" />
         @if (form.controls.correo.touched && form.controls.correo.invalid) {
-          <small class="error">Ingresa un correo válido.</small>
+          <small class="error">{{ 'Ingresa un correo válido.' | t }}</small>
         }
       </div>
       <div class="campo">
-        <label for="clave">Contraseña</label>
+        <label for="clave">{{ 'Contraseña' | t }}</label>
         <input id="clave" type="password" formControlName="clave" autocomplete="new-password" />
         @if (form.controls.clave.touched && form.controls.clave.invalid) {
-          <small class="error">Mínimo 8 caracteres.</small>
+          <small class="error">{{ 'Mínimo 8 caracteres.' | t }}</small>
         }
       </div>
     </div>
@@ -54,16 +54,16 @@
             formControlName="ruc"
             inputmode="numeric"
             maxlength="11"
-            placeholder="20xxxxxxxxx"
+            [placeholder]="'20xxxxxxxxx' | t"
           />
           @if (form.controls.ruc.touched && form.controls.ruc.invalid) {
-            <small class="error">El RUC debe tener 11 dígitos.</small>
+            <small class="error">{{ 'El RUC debe tener 11 dígitos.' | t }}</small>
           }
         </div>
         <div class="campo">
-          <label for="distrito">Distrito</label>
+          <label for="distrito">{{ 'Distrito' | t }}</label>
           <select id="distrito" formControlName="distrito">
-            <option [ngValue]="null">Selecciona…</option>
+            <option [ngValue]="null">{{ 'Selecciona…' | t }}</option>
             @for (d of distritos; track d) {
               <option [ngValue]="d">{{ d }}</option>
             }
@@ -74,27 +74,27 @@
 
     @if (esEmpresa()) {
       <div class="campo">
-        <label for="direccion">Dirección</label>
+        <label for="direccion">{{ 'Dirección' | t }}</label>
         <input
           id="direccion"
           formControlName="direccion"
           autocomplete="street-address"
-          placeholder="Av. La Marina 2355"
+          [placeholder]="'Av. La Marina 2355' | t"
         />
         @if (form.controls.direccion.touched && form.controls.direccion.invalid) {
-          <small class="error">La dirección es obligatoria.</small>
+          <small class="error">{{ 'La dirección es obligatoria.' | t }}</small>
         }
       </div>
 
       <div class="campo">
-        <label>Ubicación en el mapa</label>
+        <label>{{ 'Ubicación en el mapa' | t }}</label>
         <app-mapa-selector (cambio)="ubicacion.set($event)" />
         @if (ubicacion(); as u) {
           <p class="coords">📍 {{ u.lat }}, {{ u.lng }}</p>
         } @else if (intentoEnviar()) {
-          <small class="error">Marca la ubicación haciendo clic en el mapa.</small>
+          <small class="error">{{ 'Marca la ubicación haciendo clic en el mapa.' | t }}</small>
         } @else {
-          <p class="coords">Haz clic en el mapa para marcar tu local.</p>
+          <p class="coords">{{ 'Haz clic en el mapa para marcar tu local.' | t }}</p>
         }
       </div>
     }
@@ -102,7 +102,8 @@
     @if (rol() === 'ORGANIZACION') {
       <div class="campo">
         <label for="capacidad"
-          >Capacidad diaria de recojo (kg) <span class="texto-suave">— opcional</span></label
+          >{{ 'Capacidad diaria de recojo (kg)' | t }}
+          <span class="texto-suave">{{ '— opcional' | t }}</span></label
         >
         <input
           id="capacidad"
@@ -110,34 +111,39 @@
           min="0"
           step="1"
           formControlName="capacidadDiariaKg"
-          placeholder="Ej. 40"
+          [placeholder]="'Ej. 40' | t"
         />
       </div>
     }
 
     @if (esEmpresa()) {
       <p class="aviso">
-        Tu cuenta quedará <strong>pendiente</strong> hasta que un administrador valide tus datos.
+        {{ 'Tu cuenta quedará' | t }} <strong>{{ 'pendiente' | t }}</strong>
+        {{ 'hasta que un administrador valide tus datos.' | t }}
       </p>
     }
 
     <label class="check">
       <input type="checkbox" formControlName="aceptaTerminos" />
       <span>
-        Acepto los
-        <a routerLink="/terminos" target="_blank" rel="noopener noreferrer"
-          >términos de uso y la política de privacidad</a
+        {{ 'Acepto los' | t }}
+        <a routerLink="/terminos" target="_blank" rel="noopener noreferrer">{{
+          'términos de uso y la política de privacidad' | t
+        }}</a
         >.
       </span>
     </label>
     @if (form.controls.aceptaTerminos.touched && form.controls.aceptaTerminos.invalid) {
-      <small class="error">Debes aceptar los términos para continuar.</small>
+      <small class="error">{{ 'Debes aceptar los términos para continuar.' | t }}</small>
     }
 
     <button type="submit" class="btn btn--primario btn--bloque" [disabled]="enviando()">
-      {{ enviando() ? 'Creando cuenta…' : 'Crear cuenta' }}
+      {{ (enviando() ? 'Creando cuenta…' : 'Crear cuenta') | t }}
     </button>
   </form>
 
-  <p class="af__pie">¿Ya tienes cuenta? <a routerLink="/autenticacion/login">Inicia sesión</a></p>
+  <p class="af__pie">
+    {{ '¿Ya tienes cuenta?' | t }}
+    <a routerLink="/autenticacion/login">{{ 'Inicia sesión' | t }}</a>
+  </p>
 </section>

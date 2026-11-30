@@ -1,8 +1,8 @@
 <app-page-header
-  titulo="Ofertas cercanas"
-  subtitulo="Comida en buen estado con descuento, cerca de ti."
+  [titulo]="'Ofertas cercanas' | t"
+  [subtitulo]="'Comida en buen estado con descuento, cerca de ti.' | t"
 >
-  <div class="conmutador" role="tablist" aria-label="Vista">
+  <div class="conmutador" role="tablist" [attr.aria-label]="'Vista' | t">
     <button
       type="button"
       role="tab"
@@ -10,7 +10,7 @@
       [class.activo]="vista() === 'lista'"
       (click)="vista.set('lista')"
     >
-      ☰ Lista
+      {{ '☰ Lista' | t }}
     </button>
     <button
       type="button"
@@ -19,7 +19,7 @@
       [class.activo]="vista() === 'mapa'"
       (click)="vista.set('mapa')"
     >
-      🗺️ Mapa
+      {{ '🗺️ Mapa' | t }}
     </button>
   </div>
 </app-page-header>
@@ -31,8 +31,8 @@
   <input
     type="search"
     class="busqueda__input"
-    placeholder="Buscar por producto o comercio (ej. pan, menú, pastelería)…"
-    aria-label="Buscar ofertas por producto o comercio"
+    [placeholder]="'Buscar por producto o comercio (ej. pan, menú, pastelería)…' | t"
+    [attr.aria-label]="'Buscar ofertas por producto o comercio' | t"
     [ngModel]="busqueda()"
     (ngModelChange)="busqueda.set($event)"
   />
@@ -40,7 +40,7 @@
     <button
       type="button"
       class="busqueda__limpiar"
-      aria-label="Borrar búsqueda"
+      [attr.aria-label]="'Borrar búsqueda' | t"
       (click)="busqueda.set('')"
     >
       ×
@@ -48,80 +48,82 @@
   }
 </div>
 
-<section class="filtros" aria-label="Filtros">
+<section class="filtros" [attr.aria-label]="'Filtros' | t">
   <label class="filtro">
-    <span>Distancia</span>
+    <span>{{ 'Distancia' | t }}</span>
     <select [ngModel]="radioKm()" (ngModelChange)="radioKm.set(+$event)">
       @for (r of radios; track r) {
-        <option [ngValue]="r">Hasta {{ etiquetaRadio(r) }}</option>
+        <option [ngValue]="r">{{ 'Hasta' | t }} {{ etiquetaRadio(r) | t }}</option>
       }
     </select>
   </label>
   <label class="filtro">
-    <span>Categoría</span>
+    <span>{{ 'Categoría' | t }}</span>
     <select [ngModel]="categoria()" (ngModelChange)="categoria.set($event)">
-      <option value="">Todas</option>
+      <option value="">{{ 'Todas' | t }}</option>
       @for (c of categorias; track c) {
-        <option [value]="c">{{ c }}</option>
+        <option [value]="c">{{ c | t }}</option>
       }
     </select>
   </label>
   <label class="filtro">
-    <span>Descuento</span>
+    <span>{{ 'Descuento' | t }}</span>
     <select [ngModel]="descuentoMin()" (ngModelChange)="descuentoMin.set(+$event)">
       @for (d of descuentos; track d) {
-        <option [ngValue]="d">{{ d === 0 ? 'Cualquiera' : 'Desde ' + d + '%' }}</option>
+        <option [ngValue]="d">
+          {{ d === 0 ? ('Cualquiera' | t) : ('Desde' | t) + ' ' + d + '%' }}
+        </option>
       }
     </select>
   </label>
   <label class="filtro">
-    <span>Recojo</span>
+    <span>{{ 'Recojo' | t }}</span>
     <select [ngModel]="franja()" (ngModelChange)="franja.set($event)">
-      <option value="todas">Cualquier hora</option>
-      <option value="tarde">Hasta las 6 p. m.</option>
-      <option value="noche">Después de las 6 p. m.</option>
+      <option value="todas">{{ 'Cualquier hora' | t }}</option>
+      <option value="tarde">{{ 'Hasta las 6 p. m.' | t }}</option>
+      <option value="noche">{{ 'Después de las 6 p. m.' | t }}</option>
     </select>
   </label>
   <label class="filtro">
-    <span>Ordenar por</span>
+    <span>{{ 'Ordenar por' | t }}</span>
     <select [ngModel]="orden()" (ngModelChange)="orden.set($event)">
-      <option value="distancia">Más cercanas</option>
-      <option value="precio">Menor precio</option>
-      <option value="descuento">Mayor descuento</option>
-      <option value="cierre">Cierra pronto</option>
+      <option value="distancia">{{ 'Más cercanas' | t }}</option>
+      <option value="precio">{{ 'Menor precio' | t }}</option>
+      <option value="descuento">{{ 'Mayor descuento' | t }}</option>
+      <option value="cierre">{{ 'Cierra pronto' | t }}</option>
     </select>
   </label>
   @if (hayFiltros()) {
     <button type="button" class="enlace filtros__limpiar" (click)="limpiarFiltros()">
-      Limpiar filtros
+      {{ 'Limpiar filtros' | t }}
     </button>
   }
 </section>
 
 @if (aproximada()) {
   <p class="aviso-ubicacion">
-    📍 No pudimos usar tu ubicación; mostramos ofertas alrededor de San Miguel, Lima.
+    {{ '📍 No pudimos usar tu ubicación; mostramos ofertas alrededor de San Miguel, Lima.' | t }}
   </p>
 }
 
 @if (!ubicacion() || ofertas.isLoading()) {
-  <app-spinner texto="Buscando ofertas cerca de ti…" />
+  <app-spinner [texto]="'Buscando ofertas cerca de ti…' | t" />
 } @else if (ofertas.error()) {
   <app-empty-state
     icono="⚠️"
-    titulo="No pudimos cargar las ofertas"
-    texto="Revisa tu conexión e inténtalo de nuevo."
+    [titulo]="'No pudimos cargar las ofertas' | t"
+    [texto]="'Revisa tu conexión e inténtalo de nuevo.' | t"
   >
     <button type="button" class="btn btn--primario" (click)="ofertas.reload()">
-      Reintentar
+      {{ 'Reintentar' | t }}
     </button>
   </app-empty-state>
 } @else {
   <div class="resultados" [class.resultados--mapa]="vista() === 'mapa'">
     <div class="resultados__lista">
       <p class="conteo" aria-live="polite">
-        {{ filtradas().length }} {{ filtradas().length === 1 ? 'oferta' : 'ofertas' }} a
-        {{ etiquetaRadio(radioKm()) }} o menos
+        {{ filtradas().length }} {{ (filtradas().length === 1 ? 'oferta' : 'ofertas') | t }} a
+        {{ etiquetaRadio(radioKm()) | t }} {{ 'o menos' | t }}
       </p>
       @for (o of filtradas(); track o.id) {
         <app-tarjeta-oferta
@@ -132,18 +134,21 @@
       } @empty {
         <app-empty-state
           icono="🔎"
-          titulo="No hay ofertas con estos filtros"
-          texto="Prueba ampliando el radio de búsqueda o quitando algún filtro. Los comercios publican sobre todo por la tarde."
+          [titulo]="'No hay ofertas con estos filtros' | t"
+          [texto]="
+            'Prueba ampliando el radio de búsqueda o quitando algún filtro. Los comercios publican sobre todo por la tarde.'
+              | t
+          "
         >
           <div class="vacio__acciones">
             @if (radioKm() < 10) {
               <button type="button" class="btn btn--primario" (click)="ampliarRadio()">
-                Ampliar radio
+                {{ 'Ampliar radio' | t }}
               </button>
             }
             @if (hayFiltros()) {
               <button type="button" class="btn btn--secundario" (click)="limpiarFiltros()">
-                Quitar filtros
+                {{ 'Quitar filtros' | t }}
               </button>
             }
           </div>

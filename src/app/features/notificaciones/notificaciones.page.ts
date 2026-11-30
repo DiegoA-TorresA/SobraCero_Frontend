@@ -6,19 +6,22 @@ import {
   PageHeaderComponent,
   SpinnerComponent,
 } from '@shared/index';
+import { TPipe } from '@shared/pipes/t.pipe';
 
 /** US27 — Centro de notificaciones con contador de no leídas. */
 @Component({
   selector: 'app-notificaciones-page',
-  imports: [PageHeaderComponent, EmptyStateComponent, SpinnerComponent, FechaExactaPipe],
+  imports: [TPipe, PageHeaderComponent, EmptyStateComponent, SpinnerComponent, FechaExactaPipe],
   template: `
     <app-page-header
-      titulo="Notificaciones"
-      [subtitulo]="estado.sinLeer() ? estado.sinLeer() + ' sin leer' : 'Estás al día'"
+      [titulo]="'Notificaciones' | t"
+      [subtitulo]="
+        estado.sinLeer() ? estado.sinLeer() + ' ' + ('sin leer' | t) : ('Estás al día' | t)
+      "
     >
       @if (estado.sinLeer() > 0) {
         <button type="button" class="btn btn--secundario" (click)="marcarTodas()">
-          Marcar todas como leídas
+          {{ 'Marcar todas como leídas' | t }}
         </button>
       }
     </app-page-header>
@@ -28,8 +31,10 @@ import {
     } @else if (estado.items().length === 0) {
       <app-empty-state
         icono="🔔"
-        titulo="No tienes notificaciones"
-        texto="Aquí verás recordatorios de recojo, avisos de donación y cambios en tu cuenta."
+        [titulo]="'No tienes notificaciones' | t"
+        [texto]="
+          'Aquí verás recordatorios de recojo, avisos de donación y cambios en tu cuenta.' | t
+        "
       />
     } @else {
       <ul class="lista">

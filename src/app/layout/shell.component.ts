@@ -6,6 +6,7 @@ import { I18nService } from '@core/i18n/i18n.service';
 import { SelectorIdiomaComponent } from '@shared/ui/selector-idioma.component';
 import { NotificacionesEstadoService } from './notificaciones-estado.service';
 import { PerfilPanelComponent } from './perfil/perfil-panel.component';
+import { TPipe } from '@shared/pipes/t.pipe';
 
 /**
  * Layout de la zona privada: barra superior global (logo, idioma, notificaciones, perfil),
@@ -13,7 +14,14 @@ import { PerfilPanelComponent } from './perfil/perfil-panel.component';
  */
 @Component({
   selector: 'app-shell',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, PerfilPanelComponent, SelectorIdiomaComponent],
+  imports: [
+    TPipe,
+    RouterOutlet,
+    RouterLink,
+    RouterLinkActive,
+    PerfilPanelComponent,
+    SelectorIdiomaComponent,
+  ],
   templateUrl: './shell.component.html',
   styleUrl: './shell.component.scss',
 })

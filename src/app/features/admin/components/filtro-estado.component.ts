@@ -1,13 +1,15 @@
 import { Component, input, model } from '@angular/core';
 import { EstadoCuenta } from '@core/models';
+import { TPipe } from '@shared/pipes/t.pipe';
 
 export type FiltroEstado = EstadoCuenta | 'TODOS';
 
 /** Pestañas Pendientes / Validadas / Rechazadas / Todas con contador. */
 @Component({
+  imports: [TPipe],
   selector: 'app-filtro-estado',
   template: `
-    <div class="fe" role="tablist" aria-label="Filtrar por estado">
+    <div class="fe" role="tablist" [attr.aria-label]="'Filtrar por estado' | t">
       @for (o of opciones; track o.valor) {
         <button
           type="button"
@@ -16,7 +18,7 @@ export type FiltroEstado = EstadoCuenta | 'TODOS';
           [class.activo]="valor() === o.valor"
           (click)="valor.set(o.valor)"
         >
-          {{ o.texto }}
+          {{ o.texto | t }}
           @if (conteos()[o.valor] !== undefined) {
             <span class="n">{{ conteos()[o.valor] }}</span>
           }

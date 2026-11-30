@@ -1,16 +1,17 @@
 import { RevelarDirective } from '@shared/ui/revelar.directive';
 import { booleanAttribute, Component, input } from '@angular/core';
+import { TPipe } from '@shared/pipes/t.pipe';
 
 /** Encabezado centrado de cada sección de la landing. */
 @Component({
   selector: 'app-seccion-titulo',
-  imports: [RevelarDirective],
+  imports: [TPipe, RevelarDirective],
   template: `
     <div class="st" [class.st--claro]="claro()" appRevelar>
-      <p class="st__eyebrow">{{ eyebrow() }}</p>
-      <h2 [id]="idTitulo()">{{ titulo() }}</h2>
+      <p class="st__eyebrow">{{ eyebrow() | t }}</p>
+      <h2 [id]="idTitulo()">{{ titulo() | t }}</h2>
       @if (bajada()) {
-        <p class="st__bajada">{{ bajada() }}</p>
+        <p class="st__bajada">{{ bajada() | t }}</p>
       }
     </div>
   `,

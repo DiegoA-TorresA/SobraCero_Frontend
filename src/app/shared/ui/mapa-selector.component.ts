@@ -9,12 +9,14 @@ import {
 } from '@angular/core';
 import * as L from 'leaflet';
 import { COORDENADAS_LIMA, Coordenadas, obtenerUbicacion } from '@core/utils/geolocalizacion';
+import { TPipe } from '@shared/pipes/t.pipe';
 
 /**
  * Mapa (Leaflet + OpenStreetMap) para elegir una ubicación con un clic.
  * <app-mapa-selector [inicial]="coords" (cambio)="onCoords($event)" />
  */
 @Component({
+  imports: [TPipe],
   selector: 'app-mapa-selector',
   template: `
     <div class="ms">
@@ -22,10 +24,10 @@ import { COORDENADAS_LIMA, Coordenadas, obtenerUbicacion } from '@core/utils/geo
         #contenedor
         class="ms__mapa"
         role="application"
-        aria-label="Mapa para elegir la ubicación"
+        [attr.aria-label]="'Mapa para elegir la ubicación' | t"
       ></div>
       <button type="button" class="btn btn--secundario btn--sm ms__gps" (click)="usarMiUbicacion()">
-        📍 Usar mi ubicación
+        {{ '📍 Usar mi ubicación' | t }}
       </button>
     </div>
   `,

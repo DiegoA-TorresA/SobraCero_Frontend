@@ -31,7 +31,7 @@
         <span class="avatar">{{ iniciales() }}</span>
         <span class="perfil__texto">
           <span class="perfil__nombre">{{ sesion.usuario()?.nombre }}</span>
-          <span class="perfil__rol">{{ nombreRol() }}</span>
+          <span class="perfil__rol">{{ nombreRol() | t }}</span>
         </span>
       </button>
     </div>

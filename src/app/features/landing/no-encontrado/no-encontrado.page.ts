@@ -2,27 +2,34 @@ import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { SesionService } from '@core/auth/sesion.service';
 import { LandingHeaderComponent } from '../components/landing-header.component';
+import { TPipe } from '@shared/pipes/t.pipe';
 
 /** PARTE 2 · Página 404 (montada como '**' en app.routes.ts). */
 @Component({
   selector: 'app-no-encontrado-page',
-  imports: [RouterLink, LandingHeaderComponent],
+  imports: [TPipe, RouterLink, LandingHeaderComponent],
   template: `
     <app-landing-header />
     <main class="ne contenedor">
       <p class="ne__codigo" aria-hidden="true">4<span>🥐</span>4</p>
-      <h1>Página no encontrada</h1>
+      <h1>{{ 'Página no encontrada' | t }}</h1>
       <p class="texto-suave">
-         La página que buscas no existe o fue movida, como el pan de ayer. Pero hay ofertas
-        frescas esperándote.
+        {{
+          'La página que buscas no existe o fue movida, como el pan de ayer. Pero hay ofertas frescas esperándote.'
+            | t
+        }}
       </p>
       <div class="ne__ctas">
         @if (sesion.autenticado()) {
-          <a class="btn btn--primario" [routerLink]="sesion.rutaInicio()">Ir a mi panel</a>
+          <a class="btn btn--primario" [routerLink]="sesion.rutaInicio()">{{
+            'Ir a mi panel' | t
+          }}</a>
         } @else {
-          <a class="btn btn--primario" routerLink="/">Volver al inicio</a>
+          <a class="btn btn--primario" routerLink="/">{{ 'Volver al inicio' | t }}</a>
         }
-        <a class="btn btn--secundario" routerLink="/nuestro-impacto">Ver nuestro impacto</a>
+        <a class="btn btn--secundario" routerLink="/nuestro-impacto">{{
+          'Ver nuestro impacto' | t
+        }}</a>
       </div>
     </main>
   `,

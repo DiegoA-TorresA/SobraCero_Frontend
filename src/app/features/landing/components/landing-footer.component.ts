@@ -1,15 +1,16 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { I18nService } from '@core/i18n/i18n.service';
+import { TPipe } from '@shared/pipes/t.pipe';
 
 @Component({
   selector: 'app-landing-footer',
-  imports: [RouterLink],
+  imports: [TPipe, RouterLink],
   template: `
     <footer class="lf">
       <div class="contenedor lf__grid">
         <div>
-          <p class="lf__logo">🍃 Sobra<strong>Cero</strong></p>
+          <p class="lf__logo">{{ '🍃 Sobra' | t }}<strong>Cero</strong></p>
           <p class="lf__mision">{{ i18n.t('footer.mision') }}</p>
         </div>
         <nav [attr.aria-label]="i18n.t('footer.plataforma')">

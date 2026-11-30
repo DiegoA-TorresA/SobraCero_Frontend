@@ -10,6 +10,8 @@ import { EmptyStateComponent } from '@shared/ui/empty-state.component';
 import { PageHeaderComponent } from '@shared/ui/page-header.component';
 import { SpinnerComponent } from '@shared/ui/spinner.component';
 import { TarjetaDonacionComponent } from '../components/tarjeta-donacion.component';
+import { TPipe } from '@shared/pipes/t.pipe';
+import { I18nService } from '@core/i18n/i18n.service';
 
 /**
  * PARTE 5 · US12 — Mis recojos: donaciones aceptadas y confirmación del recojo con el código de donación.
@@ -18,6 +20,7 @@ import { TarjetaDonacionComponent } from '../components/tarjeta-donacion.compone
 @Component({
   selector: 'app-mis-recojos-page',
   imports: [
+    TPipe,
     FormsModule,
     PageHeaderComponent,
     SpinnerComponent,
@@ -26,24 +29,24 @@ import { TarjetaDonacionComponent } from '../components/tarjeta-donacion.compone
   ],
   template: `
     <app-page-header
-      titulo="Mis recojos"
-      subtitulo="Confirma cada recojo con el código de donación que te da el comercio."
+      [titulo]="'Mis recojos' | t"
+      [subtitulo]="'Confirma cada recojo con el código de donación que te da el comercio.' | t"
     />
 
     <form class="tarjeta confirmar" (ngSubmit)="completar()">
-      <label for="codigo">Código de donación</label>
+      <label for="codigo">{{ 'Código de donación' | t }}</label>
       <div class="confirmar__fila">
         <input
           id="codigo"
           name="codigo"
-          placeholder="DON-XXXXX"
+          [placeholder]="'DON-XXXXX' | t"
           autocomplete="off"
           maxlength="9"
           [ngModel]="codigo()"
           (ngModelChange)="codigo.set($event.toUpperCase().trim()); error.set(null)"
         />
         <button type="submit" class="btn btn--primario" [disabled]="!codigo() || enviando()">
-          {{ enviando() ? 'Confirmando…' : 'Confirmar recojo' }}
+          {{ (enviando() ? 'Confirmando…' : 'Confirmar recojo') | t }}
         </button>
       </div>
       @if (error(); as e) {
@@ -51,7 +54,7 @@ import { TarjetaDonacionComponent } from '../components/tarjeta-donacion.compone
       }
     </form>
 
-    <div class="chips" role="group" aria-label="Filtrar por estado">
+    <div class="chips" role="group" [attr.aria-label]="'Filtrar por estado' | t">
       @for (f of filtros; track f.valor) {
         <button
           type="button"
@@ -59,7 +62,7 @@ import { TarjetaDonacionComponent } from '../components/tarjeta-donacion.compone
           [class.chip--activo]="filtro() === f.valor"
           (click)="filtro.set(f.valor)"
         >
-          {{ f.texto }}
+          {{ f.texto | t }}
           @if (!donaciones.isLoading()) {
             ({{ conteos()[f.valor] ?? 0 }})
           }
@@ -76,8 +79,8 @@ import { TarjetaDonacionComponent } from '../components/tarjeta-donacion.compone
         } @empty {
           <app-empty-state
             icono="🚚"
-            titulo="Nada por aquí"
-            texto="Las donaciones que aceptes aparecerán en esta lista."
+            [titulo]="'Nada por aquí' | t"
+            [texto]="'Las donaciones que aceptes aparecerán en esta lista.' | t"
           />
         }
       </div>
@@ -141,6 +144,7 @@ import { TarjetaDonacionComponent } from '../components/tarjeta-donacion.compone
   `,
 })
 export class MisRecojosPage {
+  private readonly i18nTxt = inject(I18nService);
   private readonly api = inject(DonacionesApiService);
   private readonly notificador = inject(NotificadorService);
 
@@ -178,7 +182,10 @@ export class MisRecojosPage {
     this.api.completar({ codigo: c }).subscribe({
       next: (d) => {
         this.notificador.exito(
-          `¡Recojo confirmado! ${d.cantidad} × ${d.ofertaTitulo} ya está en tu registro.`,
+          this.i18nTxt.f('¡Recojo confirmado! {cantidad} × {titulo} ya está en tu registro.', {
+            cantidad: d.cantidad,
+            titulo: d.ofertaTitulo,
+          }),
         );
         this.codigo.set('');
         this.enviando.set(false);

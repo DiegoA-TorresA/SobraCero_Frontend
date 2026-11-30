@@ -1,5 +1,6 @@
 import { Injectable, effect, signal } from '@angular/core';
 import { Idioma, TRADUCCIONES } from './traducciones';
+import { TEXTOS_EN } from './textos-en';
 
 const CLAVE_IDIOMA = 'sobracero.idioma';
 
@@ -28,9 +29,34 @@ export class I18nService {
     this.idioma.set(idioma);
   }
 
+  /**
+   * Devuelve el texto en el idioma activo. Acepta claves ('nav.login') o el texto en español
+   * ('Mis reservas'): en inglés se busca en TEXTOS_EN y, si no está, se deja en español.
+   */
   t(clave: string): string {
-    const dic = TRADUCCIONES[this.idioma()];
-    return dic[clave] ?? TRADUCCIONES['es-419'][clave] ?? clave;
+    const idioma = this.idioma();
+    const dic = TRADUCCIONES[idioma];
+    return (
+      dic[clave] ??
+      (idioma === 'en-US' ? TEXTOS_EN[clave] : undefined) ??
+      TRADUCCIONES['es-419'][clave] ??
+      clave
+    );
+  }
+
+  /**
+   * Traduce un texto con valores: f('{nombre} fue validado.', { nombre }) -> "Panadería Rosa was approved."
+   * La clave es el texto en español con {marcadores}.
+   */
+  f(clave: string, valores: Record<string, string | number>): string {
+    let texto = this.t(clave);
+    for (const [k, v] of Object.entries(valores)) texto = texto.split(`{${k}}`).join(String(v));
+    return texto;
+  }
+
+  /** Locale para Intl (fechas y números). */
+  locale(): string {
+    return this.idioma() === 'en-US' ? 'en-US' : 'es-PE';
   }
 
   private leerIdiomaInicial(): Idioma {

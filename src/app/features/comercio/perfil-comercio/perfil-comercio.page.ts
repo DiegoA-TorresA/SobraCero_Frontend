@@ -8,11 +8,13 @@ import { EstadoBadgeComponent } from '@shared/ui/estado-badge.component';
 import { PageHeaderComponent } from '@shared/ui/page-header.component';
 import { SpinnerComponent } from '@shared/ui/spinner.component';
 import { AvisoCuentaComponent } from '../components/aviso-cuenta.component';
+import { TPipe } from '@shared/pipes/t.pipe';
 
 /** PARTE 4 · US18 + US26 — Datos del comercio, estado de validación y plan. */
 @Component({
   selector: 'app-perfil-comercio-page',
   imports: [
+    TPipe,
     RouterLink,
     PageHeaderComponent,
     SpinnerComponent,
@@ -21,7 +23,7 @@ import { AvisoCuentaComponent } from '../components/aviso-cuenta.component';
     FechaExactaPipe,
   ],
   template: `
-    <app-page-header titulo="Mi comercio" />
+    <app-page-header [titulo]="'Mi comercio' | t" />
     @if (comercio.isLoading()) {
       <app-spinner />
     } @else if (comercio.value(); as c) {
@@ -34,7 +36,7 @@ import { AvisoCuentaComponent } from '../components/aviso-cuenta.component';
           </div>
           <dl class="datos">
             <div>
-              <dt>Correo</dt>
+              <dt>{{ 'Correo' | t }}</dt>
               <dd>{{ sesion.usuario()?.correo }}</dd>
             </div>
             <div>
@@ -42,20 +44,20 @@ import { AvisoCuentaComponent } from '../components/aviso-cuenta.component';
               <dd>{{ c.ruc ?? '—' }}</dd>
             </div>
             <div>
-              <dt>Dirección</dt>
+              <dt>{{ 'Dirección' | t }}</dt>
               <dd>{{ c.direccion ?? '—' }}</dd>
             </div>
             <div>
-              <dt>Distrito</dt>
+              <dt>{{ 'Distrito' | t }}</dt>
               <dd>{{ c.distrito ?? '—' }}</dd>
             </div>
             <div>
-              <dt>Ubicación</dt>
+              <dt>{{ 'Ubicación' | t }}</dt>
               <dd>{{ c.latitud.toFixed(5) }}, {{ c.longitud.toFixed(5) }}</dd>
             </div>
             @if (c.creadoEn) {
               <div>
-                <dt>Registrado</dt>
+                <dt>{{ 'Registrado' | t }}</dt>
                 <dd>{{ c.creadoEn | fechaExacta: 'dia' }}</dd>
               </div>
             }
@@ -63,22 +65,28 @@ import { AvisoCuentaComponent } from '../components/aviso-cuenta.component';
         </section>
 
         <section class="tarjeta plan" [class.plan--premium]="c.plan === 'PREMIUM'">
-          <p class="plan__etiqueta">Tu plan</p>
-          <h2>{{ c.plan === 'PREMIUM' ? '⭐ Plan Premium' : 'Plan Gratis' }}</h2>
+          <p class="plan__etiqueta">{{ 'Tu plan' | t }}</p>
+          <h2>{{ (c.plan === 'PREMIUM' ? '⭐ Plan Premium' : 'Plan Gratis') | t }}</h2>
           @if (c.plan === 'PREMIUM') {
             <p>
-              Tienes predicción de excedentes, reporte CSV de impacto y el distintivo de empresa
-              comprometida.
+              {{
+                'Tienes predicción de excedentes, reporte CSV de impacto y el distintivo de empresa comprometida.'
+                  | t
+              }}
             </p>
-            <a class="btn btn--acento" routerLink="/impacto/prediccion">Ver predicción</a>
+            <a class="btn btn--acento" routerLink="/impacto/prediccion">{{
+              'Ver predicción' | t
+            }}</a>
           } @else {
-            <p>Publica ofertas y deriva donaciones sin costo. Con el Plan Premium sumas:</p>
+            <p>
+              {{ 'Publica ofertas y deriva donaciones sin costo. Con el Plan Premium sumas:' | t }}
+            </p>
             <ul>
-              <li>📈 Predicción de excedentes por categoría</li>
-              <li>📄 Reporte de impacto descargable</li>
-              <li>🏅 Distintivo de empresa comprometida</li>
+              <li>{{ '📈 Predicción de excedentes por categoría' | t }}</li>
+              <li>{{ '📄 Reporte de impacto descargable' | t }}</li>
+              <li>{{ '🏅 Distintivo de empresa comprometida' | t }}</li>
             </ul>
-            <p class="texto-suave">Para activarlo, escribe al equipo de SobraCero.</p>
+            <p class="texto-suave">{{ 'Para activarlo, escribe al equipo de SobraCero.' | t }}</p>
           }
         </section>
       </div>

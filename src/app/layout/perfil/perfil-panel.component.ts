@@ -17,6 +17,7 @@ import { SesionService } from '@core/auth/sesion.service';
 import { TemaService } from '@core/utils/tema.service';
 import { EstadoBadgeComponent } from '@shared/ui/estado-badge.component';
 import { PerfilDatosService, ResumenPerfil } from './perfil-datos.service';
+import { TPipe } from '@shared/pipes/t.pipe';
 
 type Estado = 'cerrado' | 'entrando' | 'abierto' | 'cerrando';
 
@@ -37,7 +38,7 @@ const UMBRAL_VELOCIDAD = 0.45;
  */
 @Component({
   selector: 'app-perfil-panel',
-  imports: [RouterLink, EstadoBadgeComponent],
+  imports: [TPipe, RouterLink, EstadoBadgeComponent],
   templateUrl: './perfil-panel.component.html',
   styleUrl: './perfil-panel.component.scss',
 })

@@ -1,4 +1,5 @@
 import { Component, computed, input } from '@angular/core';
+import { TPipe } from '@shared/pipes/t.pipe';
 
 type Tono = 'verde' | 'naranja' | 'rojo' | 'gris' | 'azul';
 
@@ -30,8 +31,9 @@ const ETIQUETA: Record<string, string> = {
 
 /** <app-estado-badge [estado]="oferta.estado" /> */
 @Component({
+  imports: [TPipe],
   selector: 'app-estado-badge',
-  template: `<span class="badge" [class]="'badge badge--' + tono()">{{ texto() }}</span>`,
+  template: `<span class="badge" [class]="'badge badge--' + tono()">{{ texto() | t }}</span>`,
   styles: `
     .badge {
       display: inline-block;

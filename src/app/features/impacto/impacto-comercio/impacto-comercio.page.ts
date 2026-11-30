@@ -8,6 +8,7 @@ import { SpinnerComponent } from '@shared/ui/spinner.component';
 import { BannerPremiumComponent } from '../components/banner-premium.component';
 import { fmtKg, fmtNum, fmtSoles } from '../components/formato';
 import { TarjetaMetricaComponent } from '../components/tarjeta-metrica.component';
+import { TPipe } from '@shared/pipes/t.pipe';
 
 /**
  * PARTE 6 · US05 + US16 + US17 — Impacto del comercio: kilos vendidos, donados y perdidos, ingresos,
@@ -15,7 +16,13 @@ import { TarjetaMetricaComponent } from '../components/tarjeta-metrica.component
  */
 @Component({
   selector: 'app-impacto-comercio-page',
-  imports: [PageHeaderComponent, SpinnerComponent, TarjetaMetricaComponent, BannerPremiumComponent],
+  imports: [
+    TPipe,
+    PageHeaderComponent,
+    SpinnerComponent,
+    TarjetaMetricaComponent,
+    BannerPremiumComponent,
+  ],
   templateUrl: './impacto-comercio.page.html',
   styleUrl: './impacto-comercio.page.scss',
 })

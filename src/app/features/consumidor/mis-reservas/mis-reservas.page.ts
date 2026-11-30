@@ -11,6 +11,8 @@ import { EmptyStateComponent } from '@shared/ui/empty-state.component';
 import { EstadoBadgeComponent } from '@shared/ui/estado-badge.component';
 import { PageHeaderComponent } from '@shared/ui/page-header.component';
 import { SpinnerComponent } from '@shared/ui/spinner.component';
+import { TPipe } from '@shared/pipes/t.pipe';
+import { I18nService } from '@core/i18n/i18n.service';
 
 type FiltroHistorial = 'todas' | 'RECOGIDA' | 'NO_RECOGIDA';
 
@@ -22,6 +24,7 @@ type FiltroHistorial = 'todas' | 'RECOGIDA' | 'NO_RECOGIDA';
 @Component({
   selector: 'app-mis-reservas-page',
   imports: [
+    TPipe,
     RouterLink,
     PageHeaderComponent,
     SpinnerComponent,
@@ -34,6 +37,7 @@ type FiltroHistorial = 'todas' | 'RECOGIDA' | 'NO_RECOGIDA';
   styleUrl: './mis-reservas.page.scss',
 })
 export class MisReservasPage {
+  private readonly i18nTxt = inject(I18nService);
   private readonly api = inject(ReservasApiService);
   private readonly notificador = inject(NotificadorService);
 
@@ -83,7 +87,7 @@ export class MisReservasPage {
     navigator.clipboard?.writeText(codigo).then(
       () => {
         this.codigoCopiado.set(codigo);
-        this.notificador.info(`Código ${codigo} copiado`);
+        this.notificador.info(this.i18nTxt.f('Código {codigo} copiado', { codigo }));
         setTimeout(() => {
           if (this.codigoCopiado() === codigo) this.codigoCopiado.set(null);
         }, 2500);

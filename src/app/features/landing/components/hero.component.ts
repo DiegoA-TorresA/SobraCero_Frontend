@@ -2,6 +2,7 @@ import { RevelarDirective } from '@shared/ui/revelar.directive';
 import { AfterViewInit, Component, ElementRef, inject, OnDestroy, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { I18nService } from '@core/i18n/i18n.service';
+import { TPipe } from '@shared/pipes/t.pipe';
 
 /** Curvas de la escena (las mismas de styles.scss). El rebote se reserva para este momento de "deleite". */
 const EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
@@ -17,7 +18,7 @@ const RESORTE = 'cubic-bezier(0.34, 1.56, 0.64, 1)';
  */
 @Component({
   selector: 'app-hero',
-  imports: [RevelarDirective, RouterLink],
+  imports: [TPipe, RevelarDirective, RouterLink],
   template: `
     <section class="hero" id="propuesta" aria-labelledby="hero-titulo">
       <div class="contenedor hero__grid" appRevelar="grupo">
@@ -56,7 +57,7 @@ const RESORTE = 'cubic-bezier(0.34, 1.56, 0.64, 1)';
           #escena
           class="hero__visual"
           aria-hidden="true"
-          title="Toca para ver de nuevo"
+          [attr.title]="'Toca para ver de nuevo' | t"
           (click)="reproducir()"
         >
           <article #oferta class="demo-oferta">
@@ -66,26 +67,28 @@ const RESORTE = 'cubic-bezier(0.34, 1.56, 0.64, 1)';
                 <span #chip class="chip chip--verde">-60%</span>
                 <span class="demo-oferta__dist">📍 350 m</span>
               </div>
-              <p class="demo-oferta__titulo">Pan francés (bolsa x10)</p>
-              <p class="demo-oferta__comercio">Panadería Doña Rosa · San Miguel</p>
+              <p class="demo-oferta__titulo">{{ 'Pan francés (bolsa x10)' | t }}</p>
+              <p class="demo-oferta__comercio">{{ 'Panadería Doña Rosa · San Miguel' | t }}</p>
               <p class="demo-oferta__precio">
                 <strong #precio>S/ 4.00</strong> <s #precioViejo>S/ 10.00</s>
               </p>
-              <p #vence class="demo-oferta__vence">⏰ Vence hoy a las 9:00 p. m.</p>
+              <p #vence class="demo-oferta__vence">{{ '⏰ Vence hoy a las 9:00 p. m.' | t }}</p>
             </div>
           </article>
           <div class="flujo">
             <span #linea class="flujo__linea"></span>
             <span #viajero class="flujo__viajero">🥖</span>
-            <span #aviso class="flujo__texto">¿No se vendió a las <b #hora>8:45</b> p. m.?</span>
+            <span #aviso class="flujo__texto"
+              >{{ '¿No se vendió a las' | t }} <b #hora>8:45</b> p. m.?</span
+            >
           </div>
           <article #donacion class="demo-donacion">
             <span #mano class="demo-donacion__icono">🤝</span>
-            <span #rescate class="demo-donacion__rescate">+1,2 kg rescatados</span>
+            <span #rescate class="demo-donacion__rescate">{{ '+1,2 kg rescatados' | t }}</span>
             <div>
-              <p class="demo-donacion__titulo">Donación derivada</p>
+              <p class="demo-donacion__titulo">{{ 'Donación derivada' | t }}</p>
               <p class="demo-donacion__texto">
-                Comedor Las Palmeras · 1,2 km · código de recojo enviado
+                {{ 'Comedor Las Palmeras · 1,2 km · código de recojo enviado' | t }}
               </p>
             </div>
           </article>

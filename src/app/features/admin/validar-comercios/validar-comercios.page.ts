@@ -12,6 +12,8 @@ import { PageHeaderComponent } from '@shared/ui/page-header.component';
 import { SpinnerComponent } from '@shared/ui/spinner.component';
 import { contarPorEstado } from '../components/contar-por-estado';
 import { FiltroEstado, FiltroEstadoComponent } from '../components/filtro-estado.component';
+import { TPipe } from '@shared/pipes/t.pipe';
+import { I18nService } from '@core/i18n/i18n.service';
 
 /**
  * PARTE 6 · US18 + US26 — Validación de comercios (aprobar / rechazar con motivo) y gestión del plan.
@@ -20,6 +22,7 @@ import { FiltroEstado, FiltroEstadoComponent } from '../components/filtro-estado
 @Component({
   selector: 'app-validar-comercios-page',
   imports: [
+    TPipe,
     FormsModule,
     PageHeaderComponent,
     SpinnerComponent,
@@ -33,6 +36,7 @@ import { FiltroEstado, FiltroEstadoComponent } from '../components/filtro-estado
   styleUrl: '../admin.scss',
 })
 export class ValidarComerciosPage {
+  private readonly i18nTxt = inject(I18nService);
   private readonly api = inject(ComerciosApiService);
   private readonly notificador = inject(NotificadorService);
 
@@ -67,7 +71,8 @@ export class ValidarComerciosPage {
   validar(c: Comercio): void {
     this.procesando.set(c.id);
     this.api.validar(c.id).subscribe({
-      next: (r) => this.actualizar(r, `${r.nombre} fue validado.`),
+      next: (r) =>
+        this.actualizar(r, this.i18nTxt.f('{nombre} fue validado.', { nombre: r.nombre })),
       error: () => this.procesando.set(null),
     });
   }
@@ -84,7 +89,8 @@ export class ValidarComerciosPage {
     this.aRechazar.set(null);
     this.procesando.set(c.id);
     this.api.rechazar(c.id, motivo).subscribe({
-      next: (r) => this.actualizar(r, `${r.nombre} fue rechazado.`),
+      next: (r) =>
+        this.actualizar(r, this.i18nTxt.f('{nombre} fue rechazado.', { nombre: r.nombre })),
       error: () => this.procesando.set(null),
     });
   }
@@ -96,7 +102,12 @@ export class ValidarComerciosPage {
       next: (r) =>
         this.actualizar(
           r,
-          `${r.nombre} ahora tiene Plan ${plan === 'PREMIUM' ? 'Premium' : 'Gratis'}.`,
+          this.i18nTxt.f(
+            plan === 'PREMIUM'
+              ? '{nombre} ahora tiene Plan Premium.'
+              : '{nombre} ahora tiene Plan Gratis.',
+            { nombre: r.nombre },
+          ),
         ),
       error: () => this.procesando.set(null),
     });
