@@ -112,6 +112,14 @@ export const TRADUCCIONES: Record<Idioma, Record<string, string>> = {
       'La pasarela de pagos integrada en el entorno actual opera en modo de demostración académica y no realiza cargos financieros reales. Al utilizar SobraCero, el usuario declara conocer estas condiciones y hacer un uso responsable de la plataforma.',
     'legal.volver': 'Volver al inicio',
     'legal.crearCuenta': 'Crear cuenta',
+
+    // Aviso de servidor despertando
+    'servidor.despertando': 'Despertando el servidor…',
+    'servidor.despertandoSub': 'La primera vez puede tardar hasta un minuto. No cierres la página.',
+    'servidor.listo': '¡Servidor listo!',
+    'servidor.sinConexion': 'No pudimos conectar con el servidor',
+    'servidor.sinConexionSub': 'Revisa tu conexión e inténtalo otra vez.',
+    'servidor.reintentar': 'Reintentar',
   },
   'en-US': {
     // Landing header
@@ -224,5 +232,12 @@ export const TRADUCCIONES: Record<Idioma, Record<string, string>> = {
       'The integrated payment gateway runs in academic sandbox mode and does not process real financial charges. By using SobraCero, users acknowledge these conditions and agree to responsible use.',
     'legal.volver': 'Back to home',
     'legal.crearCuenta': 'Create account',
+    // Server wake-up notice
+    'servidor.despertando': 'Waking up the server…',
+    'servidor.despertandoSub': 'The first time can take up to a minute. Please keep this page open.',
+    'servidor.listo': 'Server ready!',
+    'servidor.sinConexion': "We couldn't reach the server",
+    'servidor.sinConexionSub': 'Check your connection and try again.',
+    'servidor.reintentar': 'Try again',
   },
 };
