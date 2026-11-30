@@ -5,11 +5,13 @@
   </a>
 
   <div class="topbar__acciones">
+    <app-selector-idioma />
+
     <button
       type="button"
       class="icono-btn"
       (click)="irANotificaciones()"
-      [attr.aria-label]="'Notificaciones, ' + notis.sinLeer() + ' sin leer'"
+      [attr.aria-label]="i18n.t('shell.notificaciones') + ' (' + notis.sinLeer() + ')'"
     >
       🔔
       @if (notis.sinLeer() > 0) {
@@ -24,7 +26,7 @@
         (click)="perfilAbierto.set(true)"
         aria-haspopup="dialog"
         [attr.aria-expanded]="perfilAbierto()"
-        aria-label="Ver mi perfil"
+        [attr.aria-label]="i18n.t('shell.verPerfil')"
       >
         <span class="avatar">{{ iniciales() }}</span>
         <span class="perfil__texto">
@@ -43,27 +45,31 @@
 </header>
 
 <div class="cuerpo">
-  <nav class="lateral" aria-label="Menú principal">
+  <nav class="lateral" [attr.aria-label]="i18n.t('nav.menuPrincipal')">
     @for (item of menu(); track item.ruta) {
       <a [routerLink]="item.ruta" routerLinkActive="activo">
-        <span aria-hidden="true">{{ item.icono }}</span> {{ item.etiqueta }}
+        <span aria-hidden="true">{{ item.icono }}</span> {{ i18n.t('menu.' + item.ruta) }}
       </a>
     }
     <a routerLink="/notificaciones" routerLinkActive="activo">
-      <span aria-hidden="true">🔔</span> Notificaciones
+      <span aria-hidden="true">🔔</span> {{ i18n.t('shell.notificaciones') }}
     </a>
   </nav>
 
   <main class="contenido">
     <router-outlet />
+    <footer class="app-footer" [attr.aria-label]="i18n.t('shell.infoLegal')">
+      <span>© {{ anio }} SobraCero</span>
+      <a routerLink="/terminos">{{ i18n.t('footer.terminos') }}</a>
+    </footer>
   </main>
 </div>
 
-<nav class="inferior" aria-label="Menú móvil">
+<nav class="inferior" [attr.aria-label]="i18n.t('shell.menuMovil')">
   @for (item of menu().slice(0, 4); track item.ruta) {
     <a [routerLink]="item.ruta" routerLinkActive="activo">
       <span class="inferior__icono" aria-hidden="true">{{ item.icono }}</span>
-      <span class="inferior__texto">{{ item.etiqueta }}</span>
+      <span class="inferior__texto">{{ i18n.t('menu.' + item.ruta) }}</span>
     </a>
   }
 </nav>
