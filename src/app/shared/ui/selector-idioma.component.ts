@@ -37,6 +37,7 @@ import { TPipe } from '@shared/pipes/t.pipe';
       background: var(--gris-claro);
     }
     button {
+      position: relative;
       min-width: 34px;
       height: 28px;
       padding: 0 0.5rem;
@@ -47,6 +48,12 @@ import { TPipe } from '@shared/pipes/t.pipe';
       font: 700 0.75rem/1 var(--fuente);
       cursor: pointer;
       touch-action: manipulation;
+    }
+    /* Zona táctil de 44 px de alto (el botón visible mide 28 px). */
+    button::before {
+      content: '';
+      position: absolute;
+      inset: -8px 0;
     }
     button.activo {
       background: var(--superficie);

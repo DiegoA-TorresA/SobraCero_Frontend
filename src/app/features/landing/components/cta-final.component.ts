@@ -77,6 +77,18 @@ import { I18nService } from '@core/i18n/i18n.service';
         font-size: clamp(0.75rem, 3.2vw, 0.9375rem);
       }
     }
+    /* En teléfonos angostos (y con textos más largos, como en inglés) los botones van uno debajo del otro. */
+    @media (max-width: 400px) {
+      .cta__botones {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .cta__btn {
+        flex: none;
+        white-space: normal;
+        font-size: 1rem;
+      }
+    }
     @media (min-width: 900px) {
       .cta__caja {
         grid-template-columns: 1fr auto;

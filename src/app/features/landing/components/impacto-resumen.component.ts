@@ -73,18 +73,23 @@ import { TPipe } from '@shared/pipes/t.pipe';
       margin: 0;
     }
     .m {
-      padding: 1.5rem;
+      min-width: 0;
+      container-type: inline-size;
+      padding: clamp(1rem, 4vw, 1.5rem);
       border-radius: var(--radio-lg);
       background: rgba(255, 255, 255, 0.12);
       border: 1px solid rgba(255, 255, 255, 0.2);
     }
     dt {
+      overflow-wrap: anywhere;
+      hyphens: auto;
       font-size: 0.9375rem;
       opacity: 0.9;
     }
     dd {
       margin: 0.25rem 0 0;
-      font-size: clamp(1.5rem, 6.5vw, 2.75rem);
+      /* Relativo al ancho de la tarjeta (no de la ventana): no se sale en tablet ni en 320 px. */
+      font-size: clamp(1.25rem, 15cqi, 2.75rem);
       font-weight: 800;
       letter-spacing: -0.02em;
       font-variant-numeric: tabular-nums;

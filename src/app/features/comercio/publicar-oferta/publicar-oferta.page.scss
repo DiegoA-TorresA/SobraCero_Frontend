@@ -37,6 +37,16 @@ h2:first-child {
   display: grid;
   gap: 1rem;
 }
+/* Los inputs de fecha/hora tienen un ancho mínimo propio: sin esto empujan la fila fuera de la pantalla. */
+.fila > *,
+.fila input,
+.fila select {
+  min-width: 0;
+}
+.fila input,
+.fila select {
+  width: 100%;
+}
 .atajos {
   display: flex;
   flex-wrap: wrap;
@@ -69,9 +79,10 @@ h2:first-child {
 }
 @media (min-width: 640px) {
   .fila {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  /* Fecha + 2 horas: 3 columnas solo si cada una tiene al menos 12 rem; si no, bajan solas. */
   .fila--3 {
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
   }
 }

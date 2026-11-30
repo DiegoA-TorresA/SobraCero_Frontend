@@ -92,13 +92,17 @@ import { TPipe } from '@shared/pipes/t.pipe';
     }
   `,
   styles: `
+    :host {
+      container: resumen / inline-size;
+    }
     .resumen {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 0.75rem;
       margin: 0 0 1.25rem;
     }
     .resumen > div {
+      min-width: 0;
       padding: 1rem;
       background: var(--superficie);
       border: 1px solid var(--borde);
@@ -109,6 +113,8 @@ import { TPipe } from '@shared/pipes/t.pipe';
       color: var(--texto-suave);
     }
     .resumen dd {
+      overflow-wrap: anywhere;
+      font-variant-numeric: tabular-nums;
       margin: 0.25rem 0 0;
       font-size: 1.375rem;
       font-weight: 800;
@@ -124,6 +130,7 @@ import { TPipe } from '@shared/pipes/t.pipe';
     }
     .don__cabecera {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       gap: 0.75rem;
     }
@@ -162,10 +169,20 @@ import { TPipe } from '@shared/pipes/t.pipe';
     .codigo small {
       color: var(--texto-suave);
     }
-    @media (min-width: 768px) {
+    /* El código va a la derecha solo cuando hay espacio real (con el menú lateral, desde ~1000 px). */
+    @media (min-width: 1000px) {
       .don {
-        grid-template-columns: 1fr 240px;
+        grid-template-columns: minmax(0, 1fr) minmax(12rem, 240px);
         align-items: center;
+      }
+    }
+    /* En contenedores angostos: 2 columnas y la última tarjeta (montos) ocupa toda la fila. */
+    @container resumen (max-width: 440px) {
+      .resumen {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .resumen > :last-child {
+        grid-column: 1 / -1;
       }
     }
   `,

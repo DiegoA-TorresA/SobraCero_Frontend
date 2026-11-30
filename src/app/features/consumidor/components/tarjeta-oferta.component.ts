@@ -90,6 +90,15 @@ const EMOJI_CATEGORIA: Record<string, string> = {
       justify-content: space-between;
       align-items: center;
     }
+    @media (max-width: 359px) {
+      .to__foto {
+        width: 72px;
+        font-size: 1.875rem;
+      }
+      .to__cuerpo {
+        padding: 0.75rem;
+      }
+    }
     .to__desc {
       padding: 0.125rem 0.5rem;
       border-radius: 999px;

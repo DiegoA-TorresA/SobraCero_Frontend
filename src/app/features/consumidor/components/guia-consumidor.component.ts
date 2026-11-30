@@ -97,9 +97,9 @@ interface PasoGuia {
       padding: 0;
       list-style: none;
     }
-    @media (min-width: 720px) {
+    @media (min-width: 900px) {
       .guia__pasos {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
     }
     .paso {

@@ -8,20 +8,22 @@
 </app-page-header>
 
 @if (!reservas.isLoading() && (reservas.value()?.length ?? 0) > 0) {
-  <section class="resumen-kpi" [attr.aria-label]="'Resumen de mis reservas' | t">
-    <div class="kpi">
-      <span class="kpi__etiqueta">{{ 'Por recoger' | t }}</span>
-      <strong class="kpi__valor">{{ activas().length }}</strong>
-    </div>
-    <div class="kpi">
-      <span class="kpi__etiqueta">{{ 'Recogidas' | t }}</span>
-      <strong class="kpi__valor kpi__valor--verde">{{ recogidas().length }}</strong>
-    </div>
-    <div class="kpi">
-      <span class="kpi__etiqueta">{{ 'Rescatado' | t }}</span>
-      <strong class="kpi__valor kpi__valor--verde">{{ ahorroRecogidas() | soles }}</strong>
-    </div>
-  </section>
+  <div class="resumen-kpi-envoltura">
+    <section class="resumen-kpi" [attr.aria-label]="'Resumen de mis reservas' | t">
+      <div class="kpi">
+        <span class="kpi__etiqueta">{{ 'Por recoger' | t }}</span>
+        <strong class="kpi__valor">{{ activas().length }}</strong>
+      </div>
+      <div class="kpi">
+        <span class="kpi__etiqueta">{{ 'Recogidas' | t }}</span>
+        <strong class="kpi__valor kpi__valor--verde">{{ recogidas().length }}</strong>
+      </div>
+      <div class="kpi">
+        <span class="kpi__etiqueta">{{ 'Rescatado' | t }}</span>
+        <strong class="kpi__valor kpi__valor--verde">{{ ahorroRecogidas() | soles }}</strong>
+      </div>
+    </section>
+  </div>
 }
 
 <div class="pestanas" role="tablist">

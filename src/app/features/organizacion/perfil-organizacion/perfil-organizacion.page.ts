@@ -134,13 +134,17 @@ import { I18nService } from '@core/i18n/i18n.service';
       background: var(--tinte-rojo-bg);
       color: var(--tinte-rojo-texto);
     }
+    :host {
+      container: resumen / inline-size;
+    }
     .impacto {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 0.75rem;
       margin: 0 0 1rem;
     }
     .impacto > div {
+      min-width: 0;
       padding: 1rem;
       border-radius: var(--radio);
       background: var(--tinte-verde-bg);
@@ -151,6 +155,8 @@ import { I18nService } from '@core/i18n/i18n.service';
       color: var(--verde-oscuro);
     }
     .impacto dd {
+      overflow-wrap: anywhere;
+      font-variant-numeric: tabular-nums;
       margin: 0.25rem 0 0;
       font-size: 1.375rem;
       font-weight: 800;
@@ -199,6 +205,15 @@ import { I18nService } from '@core/i18n/i18n.service';
       .po {
         grid-template-columns: 1.3fr 1fr;
         align-items: start;
+      }
+    }
+    /* En contenedores angostos: 2 columnas y la última tarjeta (montos) ocupa toda la fila. */
+    @container resumen (max-width: 440px) {
+      .impacto {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .impacto > :last-child {
+        grid-column: 1 / -1;
       }
     }
   `,

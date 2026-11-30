@@ -55,6 +55,7 @@ export const TEXTOS_EN: Record<string, string> = {
   mañana: 'tomorrow',
   '{dia} a las {hora}': '{dia} at {hora}',
   Hasta: 'Up to',
+  a: 'within',
   'o menos': 'or less',
   de: 'of',
   Para: 'For',

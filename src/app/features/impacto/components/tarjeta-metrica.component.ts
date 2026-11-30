@@ -17,9 +17,14 @@ import { TPipe } from '@shared/pipes/t.pipe';
     </div>
   `,
   styles: `
+    :host {
+      display: block;
+      min-width: 0;
+      container-type: inline-size;
+    }
     .tm {
       height: 100%;
-      padding: 1.25rem;
+      padding: clamp(0.875rem, 8cqi, 1.25rem);
       border-radius: var(--radio-lg);
       background: var(--superficie);
       border: 1px solid var(--borde);
@@ -37,6 +42,8 @@ import { TPipe } from '@shared/pipes/t.pipe';
       border-color: var(--tinte-rojo-borde);
     }
     .tm__etiqueta {
+      overflow-wrap: anywhere;
+      hyphens: auto;
       margin: 0;
       font-size: 0.875rem;
       font-weight: 600;
@@ -44,7 +51,9 @@ import { TPipe } from '@shared/pipes/t.pipe';
     }
     .tm__valor {
       margin: 0.375rem 0 0;
-      font-size: 1.75rem;
+      /* Escala con el ancho de la tarjeta: "3,211.5 kg" cabe incluso en 2 columnas a 320 px. */
+      font-size: clamp(1.125rem, 15cqi, 1.75rem);
+      overflow-wrap: anywhere;
       font-weight: 800;
       letter-spacing: -0.01em;
       font-variant-numeric: tabular-nums;

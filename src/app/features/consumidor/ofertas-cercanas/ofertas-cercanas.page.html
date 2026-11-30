@@ -122,8 +122,8 @@
   <div class="resultados" [class.resultados--mapa]="vista() === 'mapa'">
     <div class="resultados__lista">
       <p class="conteo" aria-live="polite">
-        {{ filtradas().length }} {{ (filtradas().length === 1 ? 'oferta' : 'ofertas') | t }} a
-        {{ etiquetaRadio(radioKm()) | t }} {{ 'o menos' | t }}
+        {{ filtradas().length }} {{ (filtradas().length === 1 ? 'oferta' : 'ofertas') | t }}
+        {{ 'a' | t }} {{ etiquetaRadio(radioKm()) | t }} {{ 'o menos' | t }}
       </p>
       @for (o of filtradas(); track o.id) {
         <app-tarjeta-oferta

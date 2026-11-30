@@ -99,6 +99,8 @@
 }
 .resultados__lista {
   display: grid;
+  /* minmax(0, 1fr): sin esto las tarjetas toman su ancho mínimo de contenido y se salen a 320 px. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
   align-content: start;
 }
