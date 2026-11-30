@@ -1,1 +1,0 @@
-var t=[{path:``,title:`Notificaciones · SobraCero`,loadComponent:()=>import(`./chunk-D753hRPZ.js`).then(o=>o.NotificacionesPage)}];export{t as NOTIFICACIONES_ROUTES};
