@@ -43,7 +43,11 @@
   color: var(--texto);
   font: inherit;
 }
-.busqueda__input:focus {
+/* Oculta la "x" nativa del navegador: ya hay un botón propio para limpiar */
+.busqueda .busqueda__input::-webkit-search-cancel-button {
+  appearance: none;
+}
+.busqueda .busqueda__input:focus {
   outline: 2px solid var(--verde);
   outline-offset: -1px;
 }
