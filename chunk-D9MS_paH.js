@@ -1,1 +1,0 @@
-import{J as Tb}from"./chunk-CAZULat9.js";var u=class r{transform(e,n){return!e||n==null||e<=0?0:Math.round((1-n/e)*100)}static ɵfac=function(n){return new(n||r)};static ɵpipe=Tb({name:`descuento`,type:r,pure:!0})};export{u as t};
