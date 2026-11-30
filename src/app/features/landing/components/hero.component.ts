@@ -1,6 +1,7 @@
 import { RevelarDirective } from '@shared/ui/revelar.directive';
-import { AfterViewInit, Component, ElementRef, OnDestroy, viewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, inject, OnDestroy, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { I18nService } from '@core/i18n/i18n.service';
 
 /** Curvas de la escena (las mismas de styles.scss). El rebote se reserva para este momento de "deleite". */
 const EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
@@ -21,32 +22,33 @@ const RESORTE = 'cubic-bezier(0.34, 1.56, 0.64, 1)';
     <section class="hero" id="propuesta" aria-labelledby="hero-titulo">
       <div class="contenedor hero__grid" appRevelar="grupo">
         <div class="hero__texto">
-          <p class="eyebrow">Rescate de alimentos en Lima</p>
+          <p class="eyebrow">{{ i18n.t('hero.eyebrow') }}</p>
           <h1 id="hero-titulo">
-            Lo que sobra hoy, <span class="resaltado">alimenta a alguien</span>.
+            {{ i18n.t('hero.titulo1')
+            }}<span class="resaltado">{{ i18n.t('hero.tituloResaltado') }}</span
+            >.
           </h1>
           <p class="hero__sub">
-            Compra excedentes de panaderías, restaurantes y minimarkets cerca de ti con descuento. Y
-            si nadie los compra, se donan automáticamente a una organización social.
-            <strong>Nada se pierde.</strong>
+            {{ i18n.t('hero.sub') }}
+            <strong>{{ i18n.t('hero.nadaSePierde') }}</strong>
           </p>
           <div class="hero__ctas">
             <a
               class="btn btn--primario hero__btn"
               routerLink="/autenticacion/registro"
               [queryParams]="{ rol: 'CONSUMIDOR' }"
-              >Pide tu oferta</a
+              >{{ i18n.t('hero.ctaConsumidor') }}</a
             >
             <a
               class="btn btn--secundario hero__btn"
               routerLink="/autenticacion/registro"
               [queryParams]="{ rol: 'COMERCIO' }"
-              >Tengo un comercio</a
+              >{{ i18n.t('hero.ctaComercio') }}</a
             >
           </div>
           <ul class="hero__garantias">
-            <li><span aria-hidden="true">✓</span> Producto identificado, sin cajas sorpresa</li>
-            <li><span aria-hidden="true">✓</span> Fecha y hora exactas de vencimiento</li>
+            <li><span aria-hidden="true">✓</span> {{ i18n.t('hero.garantia1') }}</li>
+            <li><span aria-hidden="true">✓</span> {{ i18n.t('hero.garantia2') }}</li>
           </ul>
         </div>
 
@@ -350,6 +352,7 @@ const RESORTE = 'cubic-bezier(0.34, 1.56, 0.64, 1)';
   `,
 })
 export class HeroComponent implements AfterViewInit, OnDestroy {
+  protected readonly i18n = inject(I18nService);
   private readonly escena = viewChild.required<ElementRef<HTMLElement>>('escena');
   private readonly oferta = viewChild.required<ElementRef<HTMLElement>>('oferta');
   private readonly chip = viewChild.required<ElementRef<HTMLElement>>('chip');

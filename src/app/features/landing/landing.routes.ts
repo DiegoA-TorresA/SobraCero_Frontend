@@ -25,4 +25,10 @@ export const LANDING_ROUTES: Routes = [
     loadComponent: () =>
       import('./impacto-publico/impacto-publico.page').then((m) => m.ImpactoPublicoPage),
   },
+  {
+    path: 'terminos',
+    title: 'Términos y condiciones · SobraCero',
+    data: { parte: 2, titulo: 'Términos y condiciones de servicio', historias: 'Ética ACM/IEEE y CIP' },
+    loadComponent: () => import('./terminos/terminos.page').then((m) => m.TerminosPage),
+  },
 ];

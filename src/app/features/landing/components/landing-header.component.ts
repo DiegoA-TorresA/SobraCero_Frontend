@@ -1,11 +1,13 @@
 import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { SesionService } from '@core/auth/sesion.service';
+import { I18nService } from '@core/i18n/i18n.service';
+import { SelectorIdiomaComponent } from '@shared/ui/selector-idioma.component';
 
 /** Barra superior de las páginas públicas (Navigation Systems → Visitante). */
 @Component({
   selector: 'app-landing-header',
-  imports: [RouterLink],
+  imports: [RouterLink, SelectorIdiomaComponent],
   template: `
     <header class="lh" [class.lh--abierto]="abierto()">
       <div class="lh__barra contenedor">
@@ -19,26 +21,31 @@ import { SesionService } from '@core/auth/sesion.service';
           (click)="abierto.set(!abierto())"
           [attr.aria-expanded]="abierto()"
           aria-controls="menu-publico"
-          aria-label="Abrir menú"
+          [attr.aria-label]="i18n.t('nav.abrirMenu')"
         >
           <span></span><span></span><span></span>
         </button>
 
-        <nav id="menu-publico" class="lh__nav" aria-label="Menú principal">
+        <nav id="menu-publico" class="lh__nav" [attr.aria-label]="i18n.t('nav.menuPrincipal')">
           @for (l of enlaces; track l.ancla) {
-            <a routerLink="/" [fragment]="l.ancla" (click)="abierto.set(false)">{{ l.texto }}</a>
+            <a routerLink="/" [fragment]="l.ancla" (click)="abierto.set(false)">{{
+              i18n.t(l.clave)
+            }}</a>
           }
-          <a routerLink="/nuestro-impacto" (click)="abierto.set(false)">Impacto</a>
+          <a routerLink="/nuestro-impacto" (click)="abierto.set(false)">{{
+            i18n.t('nav.impacto')
+          }}</a>
           <span class="lh__sep"></span>
+          <app-selector-idioma class="lh__lang" />
           @if (sesion.autenticado()) {
-            <a class="btn btn--primario btn--sm" [routerLink]="sesion.rutaInicio()"
-              >Ir a mi panel</a
-            >
+            <a class="btn btn--primario btn--sm" [routerLink]="sesion.rutaInicio()">{{
+              i18n.t('nav.panel')
+            }}</a>
           } @else {
-            <a class="lh__login" routerLink="/autenticacion/login">Iniciar sesión</a>
-            <a class="btn btn--primario btn--sm" routerLink="/autenticacion/registro"
-              >Registrarse</a
-            >
+            <a class="lh__login" routerLink="/autenticacion/login">{{ i18n.t('nav.login') }}</a>
+            <a class="btn btn--primario btn--sm" routerLink="/autenticacion/registro">{{
+              i18n.t('nav.registro')
+            }}</a>
           }
         </nav>
       </div>
@@ -151,6 +158,10 @@ import { SesionService } from '@core/auth/sesion.service';
       background: var(--borde);
       margin: 0.25rem 0;
     }
+    .lh__lang {
+      align-self: flex-start;
+      margin: 0.25rem 0;
+    }
     @media (min-width: 960px) {
       .lh__hamburguesa {
         display: none;
@@ -176,6 +187,10 @@ import { SesionService } from '@core/auth/sesion.service';
         height: 24px;
         margin: 0 0.5rem;
       }
+      .lh__lang {
+        align-self: center;
+        margin: 0 0.25rem;
+      }
       .lh__login {
         font-weight: 600 !important;
       }
@@ -184,11 +199,12 @@ import { SesionService } from '@core/auth/sesion.service';
 })
 export class LandingHeaderComponent {
   protected readonly sesion = inject(SesionService);
+  protected readonly i18n = inject(I18nService);
   protected readonly abierto = signal(false);
   protected readonly enlaces = [
-    { ancla: 'propuesta', texto: 'Propuesta de valor' },
-    { ancla: 'como-funciona', texto: 'Cómo funciona' },
-    { ancla: 'para-quien', texto: 'Para quién' },
-    { ancla: 'diferenciadores', texto: 'Por qué SobraCero' },
+    { ancla: 'propuesta', clave: 'nav.propuesta' },
+    { ancla: 'como-funciona', clave: 'nav.comoFunciona' },
+    { ancla: 'para-quien', clave: 'nav.paraQuien' },
+    { ancla: 'diferenciadores', clave: 'nav.diferenciadores' },
   ];
 }
